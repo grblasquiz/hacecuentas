@@ -39,11 +39,11 @@ async function getCotizaciones(): Promise<Record<string, number>> {
     // Fallback con valores estimados si falla la API
     return {
       blue: 1695,
-      bolsa: 1659, // MEP
-      contadoconliqui: 1752,
+      bolsa: 1662, // MEP
+      contadoconliqui: 1751,
       oficial: 1625,
       tarjeta: 2113, // oficial × 1,30: percepción 30% que subsiste sólo para turismo/transporte en pesos (PAÍS derogado; percepción sobre consumo directo eliminada 02/01/2026)
-      cripto: 1749,
+      cripto: 1744,
     };
   }
 }
