@@ -43,7 +43,7 @@ async function getCotizaciones(): Promise<Record<string, number>> {
       contadoconliqui: 1751,
       oficial: 1625,
       tarjeta: 2113, // oficial × 1,30: percepción 30% que subsiste sólo para turismo/transporte en pesos (PAÍS derogado; percepción sobre consumo directo eliminada 02/01/2026)
-      cripto: 1744,
+      cripto: 1741,
     };
   }
 }
