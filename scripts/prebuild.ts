@@ -35,11 +35,6 @@ function mjsTask(name: string, script: string): Task {
   return { name, cmd: NODE, args: [`scripts/${script}.mjs`] };
 }
 
-// Scripts python (sin build step).
-function pyTask(name: string, script: string): Task {
-  return { name, cmd: 'python3', args: [`scripts/${script}.py`] };
-}
-
 /**
  * ¿Los gates abortan el build o sólo avisan?
  *
@@ -205,12 +200,6 @@ async function main() {
     task('og-manifest', 'generate-og-manifest'),
     task('page-feed', 'generate-page-feed'),
   ];
-  // llms-full.txt (~1.5MB) refleja el contenido de TODAS las calcs para que los
-  // LLMs lo ingieran fresco (#59). Solo tiene sentido regenerarlo en full build;
-  // en incremental se reutiliza el del último deploy.
-  if (!incremental) {
-    phase3Tasks.push(pyTask('llms-full', 'generate-llms-full'));
-  }
   await Promise.all(phase3Tasks.map((t) => run(t)));
 
   const total = ((Date.now() - t0) / 1000).toFixed(1);

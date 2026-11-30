@@ -724,7 +724,7 @@ const editorialHtml = _isReviewed
           {v3QuickHtml && (
             <aside class="v3-quick-dark" data-speakable="true" aria-label={V3.quickTitle}>
               <span class="v3-quick-eyebrow">⚡ {V3.quickTitle}</span>
-              <div class="v3-quick-dark-body" set:html={md(v3QuickHtml)}></div>
+              <div id="respuesta-rapida" class="v3-quick-dark-body" data-calculation-reference data-calculation-summary set:html={md(v3QuickHtml)}></div>
             </aside>
           )}
         </div>
@@ -761,15 +761,15 @@ const editorialHtml = _isReviewed
 
   <!-- Respuesta rápida (keyTakeaway / AEO) — visible, fuera de tabs -->
   {!redesign && !calcIsRestricted && keyTakeaway && (
-    <aside id="respuesta-rapida" class="v2-quick" data-speakable="true" aria-label={L.ariaQuick}>
+    <aside id="respuesta-rapida" class="v2-quick" data-calculation-reference data-speakable="true" aria-label={L.ariaQuick}>
       <div class="v2-quick-h">{L.quickAnswer}</div>
-      <div set:html={md(keyTakeaway)}></div>
+      <div data-calculation-summary set:html={md(keyTakeaway)}></div>
     </aside>
   )}
   {!redesign && !calcIsRestricted && !keyTakeaway && answerSnippet && (
-    <aside class="v2-quick" data-speakable="true" aria-label={L.ariaDirect}>
+    <aside id="respuesta-rapida" class="v2-quick" data-calculation-reference data-speakable="true" aria-label={L.ariaDirect}>
       <div class="v2-quick-h">{L.quickAnswer}</div>
-      <p set:html={mdInline(answerSnippet)}></p>
+      <p data-calculation-summary set:html={mdInline(answerSnippet)}></p>
     </aside>
   )}
 
@@ -878,7 +878,7 @@ const editorialHtml = _isReviewed
       )}
 
       {!calcIsRestricted && example && example.steps && (
-        <div class="v2-block" id="ejemplo">
+        <div class="v2-block" id="ejemplo" data-calculation-example>
           <h2>{example.title || L.example}</h2>
           <div class="v2-ledger">
             {example.steps.map((s: string) => (
@@ -952,7 +952,7 @@ const editorialHtml = _isReviewed
         </div>
       )}
       {sources.length > 0 && (
-        <div class="v2-block" id="fuentes">
+        <div class="v2-block" id="fuentes" data-calculation-sources>
           <h2>{L.sources}</h2>
           <ul class="v2-sources">
             {sources.map((s: any) => (
