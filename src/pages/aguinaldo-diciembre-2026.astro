@@ -10,7 +10,7 @@ import Newsletter from '../components/Newsletter.astro';
 import ActionCard from '../components/ui/ActionCard.astro';
 
 const title = 'Aguinaldo diciembre 2026: cuándo se cobra y cómo calcularlo';
-const description = 'Todo sobre el aguinaldo de diciembre 2026 en Argentina: fecha límite de pago (18/12), fórmula del SAC, tabla con ejemplos por sueldo, descuentos y qué hacer si no te pagan.';
+const description = 'El aguinaldo de diciembre 2026 vence el 18/12 en el régimen general argentino. Calculá el ajuste del SAC si el sueldo real difiere del estimado.';
 
 const siteUrl = 'https://hacecuentas.com';
 
@@ -28,6 +28,7 @@ const fmtAr = (n: number) => new Intl.NumberFormat('es-AR', { style: 'currency',
 // Countdown al 18-dic-2026 calculado en build (deploy diario → queda fresco en el HTML
 // estático) + re-cálculo client-side como enhancement.
 const DEADLINE_ISO = '2026-12-18';
+const adjustmentExplanation = 'El empleador estima la remuneración de diciembre para liquidar la segunda cuota. Si el importe real difiere, recalcula el aguinaldo y refleja la diferencia en el sueldo de diciembre, según el artículo 122 de la Ley de Contrato de Trabajo. Si otro mes sigue siendo el de mayor remuneración, el aguinaldo puede quedar igual.';
 const hoyAR = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }));
 hoyAR.setHours(0, 0, 0, 0);
 const deadline = new Date(2026, 11, 18);
@@ -77,6 +78,10 @@ const faqItems = [
   {
     q: '¿El aguinaldo se calcula sobre el sueldo bruto o el neto?',
     a: 'Siempre se calcula sobre el sueldo bruto (remuneración devengada). Después, al monto del aguinaldo bruto se le aplican los descuentos de ley (jubilación, obra social, PAMI). El resultado es el aguinaldo neto o "en mano".'
+  },
+  {
+    q: '¿Qué pasa con el aguinaldo si cambia el sueldo de diciembre?',
+    a: adjustmentExplanation
   }
 ];
 
@@ -92,7 +97,7 @@ const schema = {
       isPartOf: { '@id': `${siteUrl}/#website` },
       inLanguage: 'es-AR',
       datePublished: '2026-07-11',
-      dateModified: '2026-11-05',
+      dateModified: '2026-11-30',
     },
     {
       '@type': 'BreadcrumbList',
@@ -136,7 +141,7 @@ const schema = {
         Acá te explicamos la fórmula, los descuentos que se aplican, ejemplos con distintos sueldos y qué hacer si tu empleador se atrasa.
       </p>
       <div class="hero-meta">
-        <span>Revisado: 5 de noviembre de 2026</span>
+        <span>Revisado el 30 de noviembre de 2026</span>
         <span>Aplica a: trabajadores en relación de dependencia en Argentina</span>
       </div>
       {diasFaltan > 0 && (
@@ -144,6 +149,7 @@ const schema = {
           ⏳ Faltan <strong data-countdown-days>{diasFaltan}</strong> días para el 18 de diciembre de 2026.
         </p>
       )}
+      <p><a href="#ajuste-del-aguinaldo">Calculá el ajuste si cambió tu sueldo de diciembre</a></p>
     </header>
 
     <!-- FECHAS CLAVE -->
@@ -207,10 +213,32 @@ const schema = {
       </ul>
     </section>
 
+    <section class="section" id="ajuste-del-aguinaldo" aria-labelledby="sac-adjustment-heading">
+      <h2 id="sac-adjustment-heading">Cómo calcular el ajuste del aguinaldo de diciembre</h2>
+      <p>{adjustmentExplanation} <a href="https://www.argentina.gob.ar/normativa/nacional/ley-27073-241014/texto">Consultá el artículo 122 de la LCT</a>.</p>
+      <p><strong>Ejemplo.</strong> Si tu mejor sueldo de julio a noviembre fue $1.000.000, y diciembre se estimó en $1.080.000 pero quedó en $1.200.000, el SAC bruto pasa de $540.000 a $600.000. La diferencia bruta es de <strong>$60.000 a favor</strong>.</p>
+      <form id="sac-adjustment" class="formula-box adjustment-form" aria-describedby="sac-adjustment-scope" hidden>
+        <p id="sac-adjustment-scope">Ingresá las remuneraciones brutas en pesos. La cuenta es para el semestre completo en el régimen general y muestra importes antes de descuentos.</p>
+        <div class="adjustment-fields">
+          <label for="sac-previous-best">Mayor sueldo de julio a noviembre
+            <input id="sac-previous-best" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="0.01" required />
+          </label>
+          <label for="sac-december-estimate">Sueldo estimado de diciembre
+            <input id="sac-december-estimate" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="0.01" required />
+          </label>
+          <label for="sac-december-actual">Sueldo real de diciembre
+            <input id="sac-december-actual" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="0.01" required />
+          </label>
+        </div>
+        <button type="submit" class="cta-btn">Calcular ajuste</button>
+        <output class="adjustment-result" for="sac-previous-best sac-december-estimate sac-december-actual"></output>
+      </form>
+    </section>
+
     <!-- CTA CALCULADORA -->
     <div class="cta-box">
-      <h3>Calculá tu aguinaldo exacto ahora</h3>
-      <p>Ingresá tu mejor sueldo, los meses trabajados y obtené el resultado con descuentos incluidos.</p>
+      <h3>Estimá el aguinaldo según tu situación</h3>
+      <p>Ingresá tu mejor sueldo y el tiempo trabajado para estimar el bruto y el monto en mano.</p>
       <a href="/trabajo/aguinaldo" class="cta-btn">Ir a la calculadora de aguinaldo</a>
     </div>
 
@@ -367,6 +395,26 @@ const schema = {
       el.textContent = 'La fecha de referencia del régimen general LCT (18 de diciembre) ya pasó. Si no aparece el pago, revisá tu régimen y consultá orientación laboral.';
     }
   })();
+
+  const adjustmentForm = document.querySelector<HTMLFormElement>('#sac-adjustment');
+  if (adjustmentForm) {
+    const inputs = Array.from(adjustmentForm.querySelectorAll('input'));
+    const result = adjustmentForm.querySelector('output')!;
+    const formatCurrency = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
+    adjustmentForm.addEventListener('input', () => { result.value = ''; });
+    adjustmentForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const [previousBest, decemberEstimate, decemberActual] = inputs.map((input) => Math.round(input.valueAsNumber * 100));
+      const estimatedBonus = Math.round(Math.max(previousBest, decemberEstimate) / 2);
+      const finalBonus = Math.round(Math.max(previousBest, decemberActual) / 2);
+      const difference = finalBonus - estimatedBonus;
+      const adjustment = difference === 0
+        ? 'El aguinaldo queda igual.'
+        : `Diferencia bruta de ${formatCurrency.format(Math.abs(difference) / 100)} ${difference > 0 ? 'a favor' : 'en menos'}.`;
+      result.value = `SAC bruto estimado de ${formatCurrency.format(estimatedBonus / 100)}. SAC bruto recalculado de ${formatCurrency.format(finalBonus / 100)}. ${adjustment}`;
+    });
+    adjustmentForm.hidden = false;
+  }
 </script>
 
 <style>
@@ -442,6 +490,16 @@ const schema = {
     transition: background 0.15s, transform 0.15s;
   }
   .cta-btn:hover { background: var(--accent-strong); transform: translateY(-1px); color: #fff; }
+  .adjustment-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 1rem; margin: 1rem 0; }
+  .adjustment-fields label { display: grid; gap: 0.4rem; font-weight: 600; }
+  .adjustment-fields input {
+    width: 100%; min-width: 0; padding: 0.65rem; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: inherit;
+  }
+  .adjustment-result:not(:empty) {
+    display: block; margin-top: 1rem; padding: 0.75rem; font-weight: 600;
+    border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--text);
+  }
 
   /* Table */
   .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: var(--radius-lg); border: 1px solid var(--border); }
