@@ -3,7 +3,7 @@
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -19,6 +19,8 @@ MARKETS = {
     "uy": "Uruguay", "ve": "Venezuela", "do": "República Dominicana",
 }
 ANCHORS = {
+    "data-calculation-tool": "Abrir herramienta",
+    "data-calculation-method": "Cómo se calcula",
     "data-calculation-reference": "Metodología o respuesta",
     "data-calculation-example": "Ejemplo",
     "data-calculation-sources": "Fuentes",
@@ -41,7 +43,8 @@ class PublishedPage(HTMLParser):
         self.title = ""
         self.noindex = False
         self.has_application = False
-        self.anchors = {}
+        self.ids = Counter()
+        self.anchors = defaultdict(list)
         self.summaries = []
         self.in_head = False
         self.capture = ""
@@ -63,9 +66,12 @@ class PublishedPage(HTMLParser):
                     self.description = clean(content)
                 if name.lower() in {"robots", "oai-searchbot"} and re.search(r"\b(?:noindex|none)\b", content, re.I):
                     self.noindex = True
-        for marker in ANCHORS:
-            if marker in props and props.get("id"):
-                self.anchors.setdefault(marker, props["id"])
+        anchor = props.get("id")
+        if anchor:
+            self.ids[anchor] += 1
+            if "hidden" not in props and props.get("aria-hidden") != "true":
+                for marker in ANCHORS.keys() & props.keys():
+                    self.anchors[marker].append(anchor)
         if self.capture and tag == self.capture:
             self.depth += 1
         elif not self.capture and (
@@ -127,9 +133,12 @@ def listing(url, page):
     for excerpt in page.summaries[:2]:
         if excerpt.casefold() not in copy.casefold():
             parts.append(f"  {excerpt}")
-    if page.anchors:
-        links = [f"[{label}]({url}#{quote(page.anchors[name])})"
-                 for name, label in ANCHORS.items() if name in page.anchors]
+    links = []
+    for marker, label in ANCHORS.items():
+        anchor = next((value for value in page.anchors.get(marker, []) if page.ids[value] == 1), None)
+        if anchor:
+            links.append(f"[{label}]({url}#{quote(anchor)})")
+    if links:
         parts.append("  " + " · ".join(links))
     return "\n".join(parts)
 
@@ -164,7 +173,7 @@ def main():
     out = [
         "# Hacé Cuentas — Catálogo de calculadoras y herramientas",
         "",
-        "> Enlaces a las versiones canónicas de las herramientas y a sus respuestas, ejemplos o fuentes cuando están disponibles en las páginas.",
+        "> Enlaces a las versiones canónicas de las herramientas y a la herramienta, su metodología, ejemplos o fuentes cuando esas secciones están disponibles en la página.",
         "",
         f"Herramientas del catálogo principal: {len(primary)}. Aplicaciones y referencias de cálculo adicionales: {additional}.",
         "",

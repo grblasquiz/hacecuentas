@@ -3,12 +3,13 @@ import postcss from 'postcss';
 
 interface Props {
   source: string;
+  calculationTool?: boolean;
   baseStyles?: string;
   sharedScript?: string;
   seoTitle?: string;
 }
 
-const { source, baseStyles = '', sharedScript = '', seoTitle = '' } = Astro.props;
+const { source, baseStyles = '', sharedScript = '', seoTitle = '', calculationTool = false } = Astro.props;
 const styles = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
   .map((match) => match[1])
   .join('\n');
@@ -76,7 +77,7 @@ const scopedScripts = scripts
   .replace(/\bdocument\.addEventListener\b/g, 'root.addEventListener');
 ---
 
-<div class="approved-mockup-page" data-page={dataPage}>
+<div class="approved-mockup-page" data-page={dataPage} id={calculationTool ? "abrir-calculadora" : undefined} data-calculation-tool={calculationTool ? "" : undefined}>
   <div hidden set:html={headerControls}></div>
   <Fragment set:html={ssrContent} />
 </div>
