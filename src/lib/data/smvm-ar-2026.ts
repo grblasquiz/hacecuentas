@@ -40,7 +40,7 @@ export const SMVM_ULTIMA_REVISION = '2026-11-18';
 export const SMVM_COBERTURA = `${SMVM_CRONOGRAMA[0].periodo}/${SMVM_CRONOGRAMA.at(-1)!.periodo}`;
 
 // Lo actualiza el fetcher diario. Mantiene el mismo período en HTML, descargas y calculadoras.
-export const SMVM_PERIODO_PUBLICADO = '2026-11';
+export const SMVM_PERIODO_PUBLICADO = '2026-12';
 
 export function smvmMesLegible(periodo: string): string {
   return new Intl.DateTimeFormat('es-AR', { timeZone: 'UTC', month: 'long', year: 'numeric' })
