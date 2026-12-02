@@ -27,12 +27,13 @@ export function compute(i: Inputs): Outputs {
 
   const montoTxt = dolaresASoles ? fmtUSD(monto) : fmtPEN(monto);
   const convertidoTxt = dolaresASoles ? fmtPEN(convertido) : fmtUSD(convertido);
+  const tasaTxt = tc.toLocaleString('de-DE', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
   const _insight = {
     title: 'Conversión al tipo de cambio SUNAT',
     text: dolaresASoles
-      ? `**${fmtUSD(monto)}** al tipo de cambio SUNAT de **S/ ${tc.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}** equivalen a **${fmtPEN(convertido)}**. Para tus comprobantes y declaraciones usá el TC que SUNAT publica en la fecha exacta de la operación, no un promedio del mes.`
-      : `**${fmtPEN(monto)}** al tipo de cambio SUNAT de **S/ ${tc.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}** equivalen a **${fmtUSD(convertido)}**. Aplica el tipo de cambio de compra o venta que corresponda a tu operación.`,
+      ? `**${montoTxt}** al tipo de cambio SUNAT de **S/ ${tasaTxt}** equivalen a **${convertidoTxt}**. Para tus comprobantes y declaraciones, usa el tipo de cambio de compra o venta que corresponda a la fecha y a la regla de tu operación.`
+      : `**${montoTxt}** al tipo de cambio SUNAT de **S/ ${tasaTxt}** equivalen a **${convertidoTxt}**. Aplica el tipo de cambio de compra o venta que corresponda a tu operación.`,
     tone: 'neutral',
     icon: '💵',
   };
@@ -46,9 +47,9 @@ export function compute(i: Inputs): Outputs {
 
   return {
     resultado: convertidoTxt,
-    tipoCambioUsado: `S/ ${tc.toLocaleString('es-PE', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} por US$ 1`,
+    tipoCambioUsado: `S/ ${tasaTxt} por US$ 1`,
     equivalencia: `${montoTxt} = ${convertidoTxt}`,
-    detalle: `${montoTxt} ${dolaresASoles ? '×' : '÷'} TC ${tc.toLocaleString('es-PE', { maximumFractionDigits: 3 })} = ${convertidoTxt} (tipo de cambio referencial; usá el publicado por SUNAT en la fecha de tu operación).`,
+    detalle: `${montoTxt} ${dolaresASoles ? '×' : '÷'} TC ${tasaTxt} = ${convertidoTxt} (verifica la tasa y la fecha que correspondan a tu operación).`,
     _insight,
     _chart,
   };
