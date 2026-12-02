@@ -21,8 +21,7 @@ export interface Outputs {
 export function compute(i: Inputs): Outputs {
   // footgun-fix: selects "true"/"false" llegan como string; "false" es truthy → coercionar a boolean.
   (i as any).aplica_auxilio_transporte = (i as any).aplica_auxilio_transporte === true || (i as any).aplica_auxilio_transporte === 'true';
-  // Constantes 2026 desde la tabla maestra. SMLMV: Decreto 0159/2026 (transitorio,
-  // tras suspenderse el 1469/2025 por el Consejo de Estado). Auxilio: Decreto 1470/2025 (vigente).
+  // SMLMV: Decreto 1469/2025. Auxilio: Decreto 1470/2025. Valores desde la tabla maestra.
   const SMLMV_2026 = COLOMBIA_2026.smlmv; // $1.750.905
   const AUXILIO_TRANSPORTE_2026 = COLOMBIA_2026.auxilioTransporte; // $249.095
   const TOPE_AUXILIO = COLOMBIA_2026.topeAuxilioSmlmv * SMLMV_2026; // 2 × SMLMV = $3.501.810

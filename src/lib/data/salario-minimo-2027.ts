@@ -1,3 +1,5 @@
+import { COLOMBIA_2026_SALARY_SOURCES } from './colombia-2026';
+
 // Trackers "salario mínimo 2027" — fuente única verificada (2026-08-18).
 // Formato anti-especulación: lo vigente HOY + mecanismo legal + cronograma +
 // histórico verificable + SOLO anuncios reales publicados (nada inventado).
@@ -79,16 +81,15 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     slug2026: '/co/datos-salario-minimo-colombia-2026',
     nombreDelMinimo: 'SMLMV',
     vigenteHoy: '$1.750.905 + auxilio de transporte $249.095',
-    vigenteDetalle: 'Fijado por el Decreto 1469/2025 y restablecido de forma transitoria por el Decreto 0159/2026. Con auxilio: $2.000.000.',
-    estado2027: 'El SMLMV 2027 NO está definido: se concerta (o se decreta) en diciembre de 2026 y rige desde el 1 de enero de 2027.',
-    definicion: 'Diciembre de 2026 (mesa de concertación; si no hay acuerdo, decreto del Gobierno antes del 30-dic); vigencia 1-ene-2027.',
-    mecanismo: 'Lo negocia la Comisión Permanente de Concertación de Políticas Salariales y Laborales (Gobierno, gremios y centrales obreras). El plazo legal de concertación vence el 15 de diciembre; si no hay consenso, el Gobierno lo fija por decreto antes del 30 de diciembre, considerando inflación y productividad.',
+    vigenteDetalle: 'El Decreto 1469 de 2025 fija el salario mínimo de 2026. El Consejo de Estado revocó su suspensión provisional en julio de 2026. Con auxilio, cuando corresponde, el total es $2.000.000.',
+    estado2027: 'La mesa de concertación se instaló el 27 de noviembre de 2026. Al 1 de diciembre, el monto del salario mínimo 2027 sigue pendiente.',
+    definicion: 'La Comisión tiene hasta el 15 de diciembre para llegar a un acuerdo. Si no hay consenso, el Gobierno debe fijar el salario mínimo a más tardar el 30 de diciembre. El nuevo valor rige desde el 1 de enero de 2027.',
+    mecanismo: 'La Comisión Permanente de Concertación de Políticas Salariales y Laborales reúne al Gobierno, los gremios y los representantes de los trabajadores. Si no hay consenso, el Gobierno lo fija por decreto con los parámetros de la Ley 278 de 1996, entre ellos inflación, productividad y crecimiento.',
     cronograma: [
-      { fecha: '2º semestre 2026', hito: 'El DANE publica inflación y productividad, los insumos de la mesa' },
-      { fecha: 'primeras semanas de dic 2026', hito: 'Instalación de la mesa de concertación (fecha exacta aún no publicada)' },
-      { fecha: '15-dic-2026', hito: 'Plazo legal para concertar en la Comisión (Ley 278/1996)' },
-      { fecha: '15 al 30-dic-2026', hito: 'Ventana de salvedades y segundo intento de acuerdo' },
-      { fecha: 'a más tardar 30-dic-2026', hito: 'Si no hay consenso, el Gobierno fija SMLMV y auxilio 2027 por decreto' },
+      { fecha: '27 de noviembre de 2026', hito: 'Presidencia confirmó la instalación formal de la mesa de concertación en Bogotá.' },
+      { fecha: 'Hasta el 15 de diciembre', hito: 'Plazo inicial de la Comisión para decidir por consenso, según el artículo 8 de la Ley 278 de 1996.' },
+      { fecha: '48 horas después del plazo inicial', hito: 'Si no hay acuerdo, las partes en desacuerdo presentan sus salvedades por escrito.' },
+      { fecha: 'A más tardar el 30 de diciembre', hito: 'Si persiste la falta de consenso, el Gobierno fija el salario mínimo por decreto.' },
     ],
     historico: [
       { anio: '2019', valor: '$828.116', detalle: '+6%' },
@@ -101,19 +102,18 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
       { anio: '2026', valor: '$1.750.905', detalle: '+23%' },
     ],
     queSeSabe: [
-      'Analistas (Corficolombiana) proyectan un piso de negociación cercano al 7%, y ~8% si la inflación 2026 cierra alrededor del 7% más un punto de productividad. La inflación anualizada a junio de 2026 fue 6,14% (DANE).',
-      'Escenarios de prensa (no propuestas oficiales): con 8%, el mínimo con auxilio pasaría de $2.000.000 a ~$2.160.000; con 5-6%, el SMLMV quedaría entre ~$1.838.000 y ~$1.856.000.',
-      'El nuevo gobierno delineó como criterios inflación y productividad ("mantener el poder adquisitivo sin alejarse demasiado de la inflación"), y el Banco de la República advierte contra aumentos muy por encima de inflación + productividad — un tono distinto al +23% de 2026.',
-      'Centrales obreras y gremios todavía no publicaron cifras de propuesta; la mesa no está instalada.',
+      'La instalación reunió a representantes del Gobierno, trabajadores, empleadores y pensionados.',
+      'En la apertura se presentaron indicadores económicos y laborales para la discusión. La ministra de Trabajo señaló que el Gobierno buscaría un acuerdo entre las partes.',
+      'Por ahora, los cálculos de 2026 usan el salario base de $1.750.905 y el auxilio de $249.095 cuando corresponde.',
     ],
-    advertencia: 'No existe cifra oficial 2027: todo lo anterior son proyecciones de analistas y criterios declarados, no propuestas formales en mesa. La definición llega entre el 15 y el 30 de diciembre.',
-    proximaRevision: 'diciembre de 2026 (concertación y decreto)',
-    dataAsOf: '2026-08-18',
+    advertencia: 'El monto y el porcentaje de aumento para 2027 siguen pendientes de confirmación oficial.',
+    proximaRevision: 'cuando haya un anuncio oficial o al llegar el plazo del 15 de diciembre',
+    dataAsOf: '2026-12-01',
     fuentes: [
-      { nombre: 'Ley 278 de 1996 — Comisión de Concertación y plazos (Función Pública)', url: 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4928' },
-      { nombre: 'MinTrabajo — Comisión Permanente de Concertación', url: 'https://www.mintrabajo.gov.co/relaciones-laborales/comision-permanente-de-concertacion' },
-      { nombre: 'Noticias RCN — salario mínimo 2027: inflación y productividad', url: 'https://www.noticiasrcn.com/economia/salario-minimo-2027-colombia-aumento-inflacion-1042576' },
-      { nombre: 'El País Cali — escenarios del salario mínimo 2027', url: 'https://www.elpais.com.co/economia/salario-minimo-para-el-2027-en-colombia-cuanto-podria-ser-el-incremento-y-cuales-son-los-escenarios-1058.html' },
+      { nombre: 'Presidencia de Colombia · instalación de la mesa de concertación', url: 'https://www.presidencia.gov.co/prensa/Paginas/Gobierno-Nacional-instala-mesa-de-concertacion-en-Bogota-para-definir-el-salario-minimo-de-2027-20261127.aspx' },
+      { nombre: 'Ley 278 de 1996, artículo 8 · procedimiento y plazos', url: 'https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_0278_1996.htm' },
+      { nombre: 'Decreto 1469 de 2025 · salario mínimo de 2026', url: COLOMBIA_2026_SALARY_SOURCES.decree },
+      { nombre: 'Consejo de Estado · auto del 9 de julio de 2026', url: COLOMBIA_2026_SALARY_SOURCES.ruling },
     ],
     calcRelacionada: { href: '/co/trabajo/sueldo-neto', label: 'Calculadora de sueldo neto Colombia' },
   },

@@ -10,8 +10,9 @@ import { SALARIO_MINIMO_2027 } from '../lib/data/salario-minimo-2027';
 // autoridad al hub 2026 vigente (y viceversa).
 
 const PAISES = ['colombia', 'mexico', 'chile', 'peru', 'ecuador']
-  .map((k) => (SALARIO_MINIMO_2027 as Record<string, any>)[k])
+  .map((key) => SALARIO_MINIMO_2027[key])
   .filter(Boolean);
+const latestReview = PAISES.map((country) => country.dataAsOf).sort().at(-1);
 
 const canonical = 'https://hacecuentas.com/datos-salario-minimo-latam-2027';
 const title = 'Salario mínimo 2027 por país: qué se sabe y cuándo se define';
@@ -34,11 +35,11 @@ const faq = [
 ];
 
 const schema = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: 'es', dateModified: '2026-08-18', mainEntity: { '@id': `${canonical}#dataset` } },
+  { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: 'es', dateModified: latestReview, mainEntity: { '@id': `${canonical}#dataset` } },
   { '@type': 'Dataset', '@id': `${canonical}#dataset`,
     name: 'Salario mínimo 2027 por país — tracker regional',
     description: 'Estado de definición del salario mínimo 2027 en Colombia, México, Chile, Perú y Ecuador: valor vigente, fecha de definición y anuncios oficiales.',
-    url: canonical, dateModified: '2026-08-18', temporalCoverage: '2026/2027', spatialCoverage: 'Latinoamérica',
+    url: canonical, dateModified: latestReview, temporalCoverage: '2026/2027', spatialCoverage: 'Latinoamérica',
     license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: 'Hacé Cuentas', url: 'https://hacecuentas.com' } },
   { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

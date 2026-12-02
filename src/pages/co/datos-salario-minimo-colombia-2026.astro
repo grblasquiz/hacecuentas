@@ -5,7 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ResourceShare from '../../components/ResourceShare.astro';
 import TopPagesBoost from '../../components/TopPagesBoost.astro';
-import { COLOMBIA_2026 } from '../../lib/data/colombia-2026';
+import { COLOMBIA_2026, COLOMBIA_2026_SALARY_SOURCES } from '../../lib/data/colombia-2026';
 import '../../styles/calc-flagship.css';
 
 // Página-dato enlazable (autoridad) Colombia: salario mínimo, auxilio, UVT,
@@ -13,14 +13,14 @@ import '../../styles/calc-flagship.css';
 // CC-BY + "Cómo citar" → backlink editorial. Datos: src/lib/data/colombia-2026.ts
 // (SMLMV $1.750.905, auxilio $249.095, UVT $52.374) + CST/leyes citadas.
 
-const ULTIMA_REVISION = '2026-09-13';
+const ULTIMA_REVISION = '2026-12-01';
 const { smlmv: salarioMinimo, auxilioTransporte } = COLOMBIA_2026;
 const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 const primaCompleta = pesos.format((salarioMinimo + auxilioTransporte) / 2);
 const PAGE_URL = 'https://hacecuentas.com/co/datos-salario-minimo-colombia-2026';
 
 const valores = [
-  { c: 'Salario mínimo (SMLMV)', v: '$1.750.905', n: 'Decreto transitorio 0159/2026' },
+  { c: 'Salario mínimo (SMLMV)', v: '$1.750.905', n: 'Decreto 1469/2025' },
   { c: 'Salario mínimo diario', v: '$58.363,50', n: 'SMLMV ÷ 30' },
   { c: 'Auxilio de transporte', v: '$249.095', n: 'Decreto 1470/2025 · si ganás hasta 2 SMLMV' },
   { c: 'SMLMV + auxilio de transporte', v: '$2.000.000', n: 'el "mínimo" que se suele citar' },
@@ -34,7 +34,7 @@ const description = 'Salario mínimo Colombia 2026: $1.750.905; auxilio de trans
 const faq: Array<{ q: string; a: string; link?: { href: string; text: string } }> = [
   { q: '¿Cuánto son 2, 3 y 10 salarios mínimos en Colombia 2026?', a: 'Sin auxilio de transporte: 2 SMLMV son $3.501.810, 3 son $5.252.715 y 10 son $17.509.050. La conversión usa el salario base de $1.750.905, no el ingreso de $2.000.000 que incluye auxilio.' },
   { q: '¿Para convertir SMMLV uso $1.750.905 o $2.000.000?', a: 'Usá $1.750.905, que es el salario mínimo mensual. Los $2.000.000 incluyen $249.095 de auxilio de transporte cuando corresponde. Multiplicar $2.000.000 por la cantidad de SMMLV inflaría un tope expresado solo en salarios mínimos.' },
-  { q: '¿Cuál es el salario mínimo en Colombia 2026?', a: 'El salario mínimo legal mensual vigente (SMLMV) en 2026 es de $1.750.905. El Decreto 1469/2025 fijó inicialmente el monto y, tras su suspensión provisional, el Decreto 0159/2026 volvió a establecer el mismo valor de forma transitoria. Sumado al auxilio de transporte de $249.095, el total llega a $2.000.000 cuando corresponde ese auxilio.' },
+  { q: '¿Cuál es el salario mínimo en Colombia 2026?', a: 'El salario mínimo legal mensual vigente (SMLMV) en 2026 es de $1.750.905. El Decreto 1469 de 2025 fijó el monto. El Consejo de Estado revocó su suspensión provisional en el auto del 9 de julio de 2026. Sumado al auxilio de transporte de $249.095, el total llega a $2.000.000 cuando corresponde ese auxilio.' },
   { q: '¿SMLMV, SMMLV y SMLV son lo mismo?', a: 'Sí: las tres siglas nombran el mismo valor, el salario mínimo legal mensual vigente de $1.750.905 en 2026. SMLMV es la forma completa (salario mínimo legal mensual vigente); SMMLV y SMLV son variantes de uso corriente en decretos, liquidaciones y contratos. Cuando una norma dice "2 SMMLV" o "2 SMLV" se refiere a $3.501.810.' },
   { q: '¿Cuánto es un SMMLV en pesos en 2026?', a: 'Un SMMLV equivale a $1.750.905 mensuales. Dos SMMLV son $3.501.810 y cuatro SMMLV, $7.003.620. El tope de $249.095 de auxilio de transporte se paga a quienes ganan hasta 2 SMMLV.' },
   { q: '¿Cuánto es el salario mínimo por hora en Colombia 2026?', a: 'Hasta el 14 de julio la hora ordinaria del salario mínimo vale $7.958,66 ($1.750.905 ÷ 220). Desde el 15 de julio, con la jornada máxima de 42 horas, pasa a $8.337,64 ($1.750.905 ÷ 210). Ese divisor legal es la base para calcular horas extra y recargos.' },
@@ -71,7 +71,7 @@ const datasetSchema = {
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': `${PAGE_URL}#webpage`, name: title, description, url: PAGE_URL, inLanguage: 'es-CO', dateModified: '2026-11-25', mainEntity: { '@id': `${PAGE_URL}#dataset` } },
+    { '@type': 'WebPage', '@id': `${PAGE_URL}#webpage`, name: title, description, url: PAGE_URL, inLanguage: 'es-CO', dateModified: ULTIMA_REVISION, mainEntity: { '@id': `${PAGE_URL}#dataset` } },
     datasetSchema,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Colombia', item: 'https://hacecuentas.com/co' },
@@ -137,11 +137,11 @@ const schema = {
 
     <aside class="smc-legal" aria-label="Estado normativo del salario mínimo 2026">
       <strong>Estado normativo actualizado</strong>
-      <p>El monto no cambió: sigue en <b>$1.750.905</b>. El Decreto 1469/2025 fue suspendido provisionalmente y el <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?id=30056106" target="_blank" rel="noopener">Decreto 0159/2026</a> fijó transitoriamente el mismo valor mientras se decide el proceso de nulidad.</p>
+      <p>El <a href={COLOMBIA_2026_SALARY_SOURCES.decree}>Decreto 1469 de 2025</a> fija el salario mínimo de 2026 en <b>$1.750.905</b>. El <a href={COLOMBIA_2026_SALARY_SOURCES.ruling}>auto del 9 de julio del Consejo de Estado</a> revocó la suspensión provisional y dejó sin efecto el decreto transitorio que había mantenido el mismo valor.</p>
     </aside>
 
     <nav aria-label="Consultar salario mínimo Colombia" class="smc-otropais">
-      <a href="#smc-neto-title">Ver salario neto y descuentos</a> · <a href="#smmlv-a-pesos">Convertir SMLMV a pesos</a> · <a href="#prima-diciembre">Calcular prima de diciembre</a> · <a href="/co/trabajo/sueldo-neto">Calcular otro sueldo</a>
+      <a href="#smc-neto-title">Ver salario neto y descuentos</a> · <a href="#smmlv-a-pesos">Convertir SMLMV a pesos</a> · <a href="#prima-diciembre">Calcular prima de diciembre</a> · <a href="/co/trabajo/sueldo-neto">Calcular otro sueldo</a> · <a href="/co/datos-salario-minimo-colombia-2027">Consultar la negociación de 2027</a>
     </nav>
     <TopPagesBoost variant="salary-co" />
 
@@ -152,7 +152,7 @@ const schema = {
         <thead><tr><th scope="col">Salarios mínimos mensuales</th><th scope="col">Equivalencia en pesos colombianos</th></tr></thead>
         <tbody>{[1, 2, 3, 4, 5, 10].map(n => (<tr><th scope="row">{n} SMLMV / SMMLV</th><td>{(n * 1750905).toLocaleString('es-CO', {style:'currency',currency:'COP',maximumFractionDigits:0})}</td></tr>))}</tbody>
       </table></div>
-      <p>Ejemplo: un umbral de 2 SMMLV equivale a <strong>$3.501.810</strong>, no a $4.000.000. La base está fijada en el <a href="https://www.suin-juriscol.gov.co/viewDocument.asp?id=30056106">Decreto 159 de 2026</a>. Si lo que necesitás es cuánto recibís en el banco, seguí con el cálculo de neto y auxilio de abajo.</p>
+      <p>Ejemplo: un umbral de 2 SMMLV equivale a <strong>$3.501.810</strong>, no a $4.000.000. La base está fijada en el <a href={COLOMBIA_2026_SALARY_SOURCES.decree}>Decreto 1469 de 2025</a>. Si lo que necesitás es cuánto recibís en el banco, seguí con el cálculo de neto y auxilio de abajo.</p>
     </section>
 
     <section class="cf-section" aria-labelledby="smc-neto-title">
@@ -351,8 +351,8 @@ const schema = {
         <aside class="cf-side">
           <div class="cf-side-card cf-side-card--dark">
             <p class="cf-side-eyebrow">▤ Fuentes oficiales</p>
-            <a class="smc-src" href="https://www.suin-juriscol.gov.co/viewDocument.asp?id=30056106" target="_blank" rel="noopener"><strong>SUIN–Juriscol</strong><span>Decreto transitorio 0159 de 2026 · SMLMV</span></a>
-            <a class="smc-src" href="https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%200159%20DEL%2019%20DE%20FEBRERO%20DE%202026.pdf" target="_blank" rel="noopener"><strong>Presidencia de Colombia</strong><span>Texto oficial del Decreto 0159 de 2026</span></a>
+            <a class="smc-src" href={COLOMBIA_2026_SALARY_SOURCES.decree} target="_blank" rel="noopener"><strong>Cancillería de Colombia</strong><span>Decreto 1469 de 2025 · SMLMV 2026</span></a>
+            <a class="smc-src" href={COLOMBIA_2026_SALARY_SOURCES.ruling} target="_blank" rel="noopener"><strong>Consejo de Estado</strong><span>Auto del 9 de julio de 2026 · revocación de la suspensión</span></a>
             <a class="smc-src" href="https://www.presidencia.gov.co/Documents/251230-Decreto-1470-MinTrabajo.pdf" target="_blank" rel="noopener"><strong>Presidencia de Colombia</strong><span>Decreto 1470 de 2025 · auxilio de transporte 2026</span></a>
             <a class="smc-src" href="https://www.dian.gov.co/normatividad/Normatividad/Resoluci%C3%B3n%20000238%20de%2015-12-2025.pdf" target="_blank" rel="noopener"><strong>DIAN</strong><span>Resolución 000238 de 2025 · UVT</span></a>
             <p class="cf-side-desc" style="margin-top:0.8rem"><span aria-hidden="true">✓</span> Última revisión: {new Date(ULTIMA_REVISION).toLocaleDateString('es-CO', { timeZone: 'UTC' })}</p>

@@ -21,6 +21,7 @@
  */
 
 import { escalasConvenios } from '../src/lib/data/escalas-convenios-verificadas.ts';
+import { SALARIO_MINIMO_2027 } from '../src/lib/data/salario-minimo-2027.ts';
 import { readFileSync, writeFileSync, statSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +35,10 @@ import { DECISION_HUBS } from '../src/lib/decisions/hubs.ts';
 import { PRIORITY_DECISIONS } from '../src/lib/decisions/priority.ts';
 import { PRODUCTS } from '../src/lib/products/manifest.ts';
 import { VERTICALES } from '../src/lib/partners/verticales.ts';
+
+const minimumWageTrackerReviews = new Map(
+  Object.values(SALARIO_MINIMO_2027).map(({ slug, dataAsOf }) => [slug, dataAsOf]),
+);
 
 const PRUNED_SLUGS = new Set(Object.keys(PRUNING_REDIRECTS).map((p) => p.replace(/^\//, '')));
 
@@ -283,6 +288,7 @@ function getPageLastMod(pagePath: string, fallback: string): string {
   // pagePath ej: '/privacidad' → src/pages/privacidad.astro
   const pagesDir = join(ROOT, 'src', 'pages');
   const slug = pagePath.replace(/^\/|\/$/g, '') || 'index';
+  const trackerReview = minimumWageTrackerReviews.get(slug);
   const directCandidates = [
     join(pagesDir, `${slug}.astro`),
     join(pagesDir, slug, 'index.astro'),
@@ -322,6 +328,8 @@ function getPageLastMod(pagePath: string, fallback: string): string {
         .find((p) => existsSync(p));
       if (!resolved) continue;
       const rel = relative(ROOT, resolved).replace(/\\/g, '/');
+      // El archivo se comparte entre países. La revisión corresponde a cada ficha.
+      if (trackerReview && rel === 'src/lib/data/salario-minimo-2027.ts') continue;
       if (rel.startsWith('src/data/') || rel.startsWith('src/lib/data/')) {
         candidates.add(resolved);
       }
@@ -331,7 +339,7 @@ function getPageLastMod(pagePath: string, fallback: string): string {
   if (['simulador-jubilacion-anses','jubilacion/cuanto-voy-a-cobrar','jubilacion/cuando-me-jubilo','jubilacion/pensiones'].includes(slug)) {
     candidates.add(join(ROOT,'src/data/live/anses.json'));
   }
-  let best = '';
+  let best = trackerReview ?? '';
   for (const c of candidates) {
     if (!existsSync(c)) continue;
     const d = getLastMod(c, '');

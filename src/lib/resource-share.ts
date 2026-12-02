@@ -5,7 +5,7 @@ export const SHARE_RESOURCES = {
   'salario-colombia-2026': {
     path: '/co/datos-salario-minimo-colombia-2026',
     heading: 'Comparte el salario mínimo con su fuente',
-    summary: `Colombia 2026: salario mínimo mensual ${cop(COLOMBIA_2026.smlmv)} COP. Auxilio de transporte: ${cop(COLOMBIA_2026.auxilioTransporte)} si corresponde; total antes de descuentos ${cop(COLOMBIA_2026.smlmv + COLOMBIA_2026.auxilioTransporte)}. Fuentes: decretos 0159/2026 y 1470/2025. Consulta requisitos y descuentos en Hacé Cuentas.`,
+    summary: `Colombia 2026: salario mínimo mensual ${cop(COLOMBIA_2026.smlmv)} COP. Auxilio de transporte: ${cop(COLOMBIA_2026.auxilioTransporte)} si corresponde; total antes de descuentos ${cop(COLOMBIA_2026.smlmv + COLOMBIA_2026.auxilioTransporte)}. Fuentes: decretos 1469/2025 y 1470/2025. Consulta requisitos y descuentos en Hacé Cuentas.`,
     note: 'Envía el dato público y el enlace a las normas. No incluye lo que ingreses en la calculadora.',
   },
   'ganancias-2026': {
