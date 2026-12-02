@@ -24,8 +24,8 @@ import {
 // Patrón espejado de /datasets: schema Dataset + licencia CC-BY 4.0 + bloque "Cómo citar"
 // → cuando un medio o blog cita la tabla, atribuye con link = backlink editorial.
 
-const ULTIMA_REVISION = '2026-11-22';
-const ULTIMA_REVISION_LABEL = '22/11/2026';
+const ULTIMA_REVISION = '2026-12-02';
+const ULTIMA_REVISION_LABEL = '2/12/2026';
 const formatOfficialAmount = new Intl.NumberFormat('es-AR', {
   style: 'currency',
   currency: 'ARS',
@@ -70,7 +70,7 @@ const escalaAnterior = {
 
 const title = 'Categorías Monotributo 2026: tabla, topes y cuotas';
 const description =
-  'Tabla de categorías del Monotributo 2026: topes anuales y mensuales, cuotas A–K para servicios y bienes, y valores vigentes desde agosto.';
+  'Consultá la tabla oficial de ARCA con las 11 categorías del Monotributo 2026, los topes anuales y las cuotas mensuales para servicios y venta de bienes.';
 
 const PAGE_URL = 'https://hacecuentas.com/datos-monotributo-2026';
 
@@ -232,7 +232,7 @@ const schema = {
           <h1 class="cf-h1">Tabla de categorías del <span class="cf-yr">Monotributo 2026</span></h1>
           <p class="cf-sub"><strong>Categorías Monotributo 2026: de la A a la K.</strong> Consultá la tabla de topes de facturación y cuotas mensuales para servicios y venta de bienes. Escala vigente desde el 1 de agosto de 2026.</p>
           <nav aria-label="Consultar monotributo" class="mo-jumps">
-            <a href="#tabla-para-tu-web">Insertar tabla en mi web</a> · <a href="#tabla">Ver tabla A–K y cuotas</a> · <a href="#calcular-categoria">Calcular mi categoría</a> · <a href="#comparar-escalas">Comparar febrero y agosto</a>
+            <a href="#tabla">Ver tabla A–K y cuotas</a> · <a href="#calcular-categoria">Calcular mi categoría</a> · <a href="/impuestos/recategorizacion-monotributo">Simular mi recategorización</a> · <a href="#comparar-escalas">Comparar febrero y agosto</a> · <a href="#tabla-para-tu-web">Insertar tabla en mi web</a>
           </nav>
           <p>La categoría A permite facturar hasta <strong>{formatOfficialAmount(topeMin)} al año</strong> y su cuota general es <strong>{fmtARS(cuotaMin)} por mes</strong>. El promedio mensual es orientativo: la categoría se evalúa con los ingresos acumulados y los demás parámetros aplicables.</p>
           <ul class="cf-pills">
@@ -272,6 +272,37 @@ const schema = {
         a la K (tope {formatOfficialAmount(topeMax)}, cuota {fmtARS(cuotaMaxServ)} servicios). Valores oficiales de ARCA
         con aplicación desde el {VIGENCIA_LABEL}.
       </p>
+
+      <!-- Tabla maestra -->
+      <section class="cf-section" id="tabla">
+        <div class="cf-section__head">
+          <div>
+            <p class="cf-eyebrow">Tabla de referencia</p>
+            <h2 class="cf-section__title">Tabla de categorías del Monotributo 2026</h2>
+          </div>
+          <p class="cf-section__lead">El tope anual es el mismo para servicios y venta de bienes. Desde la categoría C, la cuota mensual depende de tu actividad.</p>
+        </div>
+        <div class="cf-tablewrap">
+          <table class="cf-table">
+            <caption class="cf-sr">Escala oficial del monotributo con aplicación desde agosto de 2026</caption>
+            <thead>
+              <tr><th>Cat.</th><th>Tope anual</th><th>Promedio mensual</th><th>Cuota servicios</th><th>Cuota bienes</th></tr>
+            </thead>
+            <tbody>
+              {filas.map((f) => (
+                <tr>
+                  <td><strong>{f.cat}</strong></td>
+                  <td>{formatOfficialAmount(f.topeAnual)}</td>
+                  <td>{fmtARS(f.topeMensual)}</td>
+                  <td class="cf-td-em">{formatOfficialAmount(f.cuotaServicios)}</td>
+                  <td>{formatOfficialAmount(f.cuotaBienes)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mo-table-note">El promedio mensual equivale al tope anual dividido por 12 y sirve como referencia. Las cuotas corresponden a un titular sin adherentes. El importe puede variar si aportás por otro régimen, alquilás inmuebles, sos jubilado o agregás familiares a la obra social.</p>
+      </section>
 
       <div class="cf-stats">
         <div class="cf-stat cf-stat--accent">
@@ -372,37 +403,6 @@ const schema = {
           ))}
         </div>
         <p class="mo-foot">Altura = tope anual de ingresos brutos. Las categorías I, J y K admiten servicios y venta de bienes.</p>
-      </section>
-
-      <!-- Tabla maestra -->
-      <section class="cf-section" id="tabla">
-        <div class="cf-section__head">
-          <div>
-            <p class="cf-eyebrow">Tabla de referencia</p>
-            <h2 class="cf-section__title">Tabla de categorías del Monotributo 2026</h2>
-          </div>
-          <p class="cf-section__lead">El tope es igual para ambas actividades. Desde la categoría C, la cuota cambia entre servicios y venta de bienes.</p>
-        </div>
-        <div class="cf-tablewrap">
-          <table class="cf-table">
-            <caption class="cf-sr">Escala oficial del monotributo con aplicación desde agosto de 2026</caption>
-            <thead>
-              <tr><th>Cat.</th><th>Tope anual</th><th>Promedio mensual</th><th>Cuota servicios</th><th>Cuota bienes</th></tr>
-            </thead>
-            <tbody>
-              {filas.map((f) => (
-                <tr>
-                  <td><strong>{f.cat}</strong></td>
-                  <td>{formatOfficialAmount(f.topeAnual)}</td>
-                  <td>{fmtARS(f.topeMensual)}</td>
-                  <td class="cf-td-em">{fmtARS(f.cuotaServicios)}</td>
-                  <td>{fmtARS(f.cuotaBienes)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="mo-table-note">Las cuotas corresponden a un titular sin adherentes. Puede variar si además aportás por otro régimen, alquilás inmuebles, sos jubilado o agregás familiares a la obra social.</p>
       </section>
 
       <section class="cf-section" id="comparar-escalas">
