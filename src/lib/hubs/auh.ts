@@ -1,54 +1,8 @@
 import type { HubData } from './types';
-import { ASIGNACIONES_ANSES_AGO_2026 as A } from '../data/argentina-2026';
+import { ASIGNACIONES_DIC_2026 as A } from '../data/asignaciones-anses-diciembre-2026';
 
-/**
- * Hub de decisión — "AUH y asignaciones familiares: ¿cuánto cobro?"
- *
- * Arquetipo: RAMIFICADO (`cases`). Cinco ramas, que son las cinco puertas
- * reales por las que ANSES paga por un hijo: AUH (sin trabajo registrado),
- * SUAF (trabajo en blanco o monotributo), el 20% retenido de la Libreta, la
- * ayuda escolar anual y el paquete de embarazo/lactancia.
- *
- * SILO: /familia, que ya existe con index propio y dos hubs hermanos (cuota
- * alimentaria y herencia). No se crea un silo /anses nuevo: tendría un solo
- * hub y sería un índice fino, mientras que /familia gana un tercer hub y las
- * asignaciones son, en el catálogo, categoría "familia".
- *
- * DE DÓNDE SALEN LOS NÚMEROS:
- *  · AUH, SUAF y ayuda escolar: `ASIGNACIONES_ANSES_AGO_2026` de
- *    src/lib/data/argentina-2026.ts
- *    — es el único dato de este grupo con fuente y fecha de verificación
- *    escritas (ANSES, movilidad +1,89% = IPC junio; valor vigente ago-2026).
- *    NO se hardcodea acá: si se actualiza ese archivo, el hub cambia solo.
- *  · AUH por hijo con discapacidad, tope de ingreso por integrante y bono:
- *    espejo de src/lib/formulas/asignacion-universal-hijo-auh-2026-monto.ts
- *  · Tramos SUAF (IGF y monto por hijo): espejo de
- *    src/lib/formulas/asignacion-familiar-anses-2026-tramos-ingreso.ts y
- *    src/lib/formulas/asignacion-familiar-empleado-registrado-anses.ts
- *    (las dos fórmulas coinciden en los cuatro tramos, jun-2026).
- *  · Complemento Leche: se informa sin importe general; debe consultarse en Mi ANSES.
- *  · AYUDA ESCOLAR: ver el comentario sobre la discrepancia, más abajo.
- */
-
-export const ASIGNACIONES = {
-  /** AUH bruta por hijo sin discapacidad. Fuente única del repo. */
-  auhGeneral: A.auhGeneral,
-  /** Se acredita el 80% y se retiene el 20% hasta presentar la Libreta AUH. */
-  pctRetenido: A.pctRetenido,
-  /** AUH por hijo con CUD (sin tope de cantidad). */
-  auhDiscapacidad: A.auhDiscapacidad,
-  /** Tope de hijos que paga la AUH general (los hijos con CUD no tienen tope). */
-  maxHijosGeneral: 5,
-  /** El bono previsional vigente no alcanza a AUH/AUE. */
-  bonoRefuerzo: 0,
-  /** Ayuda escolar anual, Res. ANSES 233/2026, Anexos I y V. */
-  ayudaEscolar: A.ayudaEscolar,
-  /** Tramos SUAF por ingreso del grupo familiar (IGF). */
-  tramos: A.suaf.tramos,
-  /** Tope de IGF por encima del cual no corresponde la asignación general. */
-  topeIgf: A.suaf.topeIgf,
-};
-
+// Escalas de diciembre 2026, zona general. SUAF según Anexo I.
+export const ASIGNACIONES = { ...A, tramos: A.suaf.tramos, topeIgf: A.suaf.topeIgf };
 export const CASE_MATH = ASIGNACIONES;
 
 const fmtArs = (n: number) => '$' + Math.round(n).toLocaleString('es-AR');
@@ -61,18 +15,18 @@ export const hub: HubData = {
   slug: 'familia/asignaciones-anses',
   title: 'AUH y asignaciones familiares: ¿cuánto cobro? — Montos, tramos y el 20% de la Libreta',
   description:
-    'Cuánto paga ANSES por hijo según tu situación: AUH si no tenés trabajo registrado, asignación familiar por tramo de ingreso si estás en blanco, el 20% retenido que se libera con la Libreta, la ayuda escolar y el Complemento Leche.',
+    'Cuánto paga ANSES por hijo según tu situación: AUH si no tenés trabajo registrado, asignación familiar por tramo de ingreso si estás en blanco, cómo se acredita el 20% de AUH, la ayuda escolar y el Complemento Leche.',
   silo: 'Familia',
   siloHref: '/familia',
 
   eyebrow: 'Guía ANSES · asignaciones',
   h1: 'AUH y asignaciones familiares: ¿cuánto cobro?',
   lede:
-    'ANSES paga por un hijo de formas distintas y por ventanillas distintas, y de ahí viene casi toda la confusión: si no tenés trabajo registrado cobrás AUH y te retienen el 20% hasta que presentás la Libreta; si estás en blanco cobrás asignación familiar y el monto baja a medida que sube el ingreso del grupo. Elegí tu caso y mirá el número que te toca.',
+    'ANSES paga por un hijo de formas distintas y por ventanillas distintas, y de ahí viene casi toda la confusión: sin trabajo registrado puede corresponder AUH, y el 20% se acredita al validar los requisitos; si estás en blanco cobrás asignación familiar y el monto baja a medida que sube el ingreso del grupo. Elegí tu caso y mirá el número que te toca.',
   stamps: [
     `AUH ${fmtArs(ASIGNACIONES.auhGeneral)} por hijo`,
     `Cobro mensual ${fmtArs(ASIGNACIONES.auhGeneral * 0.8)} (80%)`,
-    `Retenido ${fmtArs(ASIGNACIONES.auhGeneral * ASIGNACIONES.pctRetenido)} hasta la Libreta`,
+    `Retenido ${fmtArs(ASIGNACIONES.auhGeneral * ASIGNACIONES.pctRetenido)}`,
     `AUH con CUD ${fmtArs(ASIGNACIONES.auhDiscapacidad)}`,
     '5 calculadoras adentro',
   ],
@@ -82,24 +36,24 @@ export const hub: HubData = {
   cases: {
     title: '¿Cuál es tu situación?',
     intro:
-      'Partimos del caso más consultado: no hay trabajo registrado en la casa, así que corresponde AUH. Si trabajás en blanco, si estás por presentar la Libreta o si estás embarazada, cambialo: el monto se calcula distinto.',
+      'Partimos del caso más consultado: si no hay trabajo registrado, puede corresponder AUH. Si trabajás en blanco, si estás por presentar la Libreta o si estás embarazada, cambialo: el monto se calcula distinto.',
     items: [
       {
         id: 'auh',
         label: 'No tengo trabajo registrado',
         hint: 'AUH — el caso más frecuente',
         answer:
-          'Sin trabajo registrado corresponde la AUH: ANSES deposita el 80% todos los meses y retiene el 20% hasta que presentás la Libreta.',
+          'Si reunís los requisitos de AUH, el 80% es el pago mensual habitual. ANSES acredita el resto al validar los requisitos.',
         yes: [
           'El monto bruto por cada hijo, con y sin Certificado Único de Discapacidad',
           'Cuánto te depositan realmente por mes (el 80%)',
           'Cuánto se te acumula retenido y cuándo se libera',
-          'Si el ingreso declarado del grupo familiar entra dentro del tope',
+          'Qué datos revisar antes de consultar tu liquidación',
         ],
         warn: [
           DISCLAIMER,
-          'La AUH general paga hasta 5 hijos; los hijos con CUD no tienen tope de cantidad y cobran un monto mucho mayor',
-          'Un solo ingreso registrado en la casa por encima del tope por integrante hace caer la AUH del grupo entero',
+          'La AUH se paga por cada hijo que cumpla los requisitos, sin tope de cantidad',
+          'Los topes de ingreso de SUAF no se usan para calcular AUH',
           'La AUH es incompatible con cobrar asignación familiar (SUAF) por el mismo hijo: es una o la otra, no las dos',
         ],
         plazo:
@@ -107,7 +61,7 @@ export const hub: HubData = {
       },
       {
         id: 'suaf',
-        label: 'Trabajo en blanco o soy monotributista',
+        label: 'Trabajo registrado en relación de dependencia',
         hint: 'SUAF — el monto depende del ingreso',
         answer:
           'Con trabajo registrado cobrás asignación familiar por hijo, y el monto baja por tramos a medida que sube el ingreso del grupo familiar.',
@@ -131,20 +85,20 @@ export const hub: HubData = {
         label: 'Cobro AUH y quiero el 20% retenido',
         hint: 'Libreta AUH: vacunas, salud y escuela',
         answer:
-          'El 20% retenido se libera cuando presentás la Libreta AUH con las vacunas, los controles de salud y la escolaridad del año anterior al día.',
+          'El 20% se acredita al verificar salud, vacunación y, desde los 5 años, escolaridad. Si faltan datos, consultá por la Libreta.',
         yes: [
           'Cuánto te retienen por mes y cuánto llevás acumulado',
-          'El total aproximado que cobrás al presentar la Libreta',
+          'Una estimación ilustrativa del 20% pendiente',
           'Qué te van a pedir: vacunas del Calendario Nacional, controles de salud y certificado de alumno regular',
         ],
         warn: [
           DISCLAIMER,
           'La estimación valúa todos los meses retenidos al monto vigente hoy. El pago real se liquida con el valor que tenía la AUH en cada mes retenido, así que si hubo aumentos va a salir algo menos',
           'La Libreta exige el esquema de vacunación del Calendario Nacional completo para la edad del chico: si faltan dosis, no se acredita el pago',
-          'Desde los 4 años también se pide el certificado de escolaridad; sin él se libera la parte de salud pero no el resto',
+          'Desde los 5 años también hay que acreditar la escolaridad. ANSES puede usar registros oficiales',
         ],
         plazo:
-          'la Libreta se presenta desde la app o la web Mi ANSES (Hijos → Libreta AUH), o con el formulario 1.47 en una oficina. El pago del acumulado suele acreditarse en marzo.',
+          'si ANSES no dispone de los datos o necesitás reclamar, consultá en Mi ANSES por la Libreta. No hay un mes único garantizado de cobro.',
       },
       {
         id: 'escolar',
@@ -171,7 +125,7 @@ export const hub: HubData = {
         label: 'Estoy embarazada o tengo un hijo menor de 5',
         hint: 'Prenatal + Complemento Leche',
         answer:
-          'En el embarazo se cobra la asignación prenatal, y el Complemento Leche se paga durante el embarazo, la lactancia y hasta los 5 años del chico.',
+          'En el embarazo se cobra la asignación prenatal, y el Complemento Leche se paga según las reglas del Plan 1000 Días.',
         yes: [
           'El monto de la asignación prenatal, que equivale a la asignación por hijo de tu situación',
           'El Complemento Leche mensual',
@@ -181,10 +135,10 @@ export const hub: HubData = {
           DISCLAIMER,
           'El prenatal se cobra desde el tercer mes de embarazo y hay que inscribirse: no se otorga solo',
           'El Complemento Leche exige los controles médicos al día, igual que la Libreta',
-          'Si estás en AUH, el prenatal se paga como AUE (Asignación por Embarazo) y también tiene retención del 20% hasta presentar la libreta',
+          'La AUE es distinta del prenatal contributivo. Su 20% se acredita con el fin del embarazo y los controles requeridos, no con la Libreta AUH',
         ],
         plazo:
-          'la inscripción del embarazo se hace apenas se tiene el certificado médico: los meses anteriores a la inscripción no se pagan retroactivos.',
+          'consultá el trámite de AUE o prenatal en Mi ANSES según tu situación.',
       },
     ],
   },
@@ -230,7 +184,7 @@ export const hub: HubData = {
       max: 12,
       suffix: 'meses',
       value: 12,
-      help: 'Cuántos meses llevás cobrando sin haber presentado la Libreta.',
+      help: 'Meses cuyo 20% aún figura pendiente en Mi ANSES.',
     },
     {
       id: 'bono',
@@ -251,7 +205,7 @@ export const hub: HubData = {
     type: 'donut',
     title: 'Cómo se reparte lo que te corresponde',
     caption:
-      'Muestra qué parte del total te llega efectivamente cada mes y qué parte queda retenida o se paga aparte. En la AUH la porción retenida es real: son tus pesos, pero recién los ves cuando presentás la Libreta.',
+      'Muestra qué parte del total te llega efectivamente cada mes y qué parte queda retenida o se paga aparte. En la AUH la porción retenida es real: son tus pesos, que se acredita cuando ANSES valida los requisitos.',
   },
   breakdownTitle: 'El monto, número por número',
   breakdownIntro:
@@ -260,19 +214,19 @@ export const hub: HubData = {
   faq: [
     {
       q: '¿Cuánto es la AUH por hijo?',
-      a: `Con el valor vigente, la AUH general es de ${fmtArs(ASIGNACIONES.auhGeneral)} brutos por hijo sin discapacidad, y ${fmtArs(ASIGNACIONES.auhDiscapacidad)} por hijo con Certificado Único de Discapacidad. De ese bruto ANSES deposita el 80% todos los meses —${fmtArs(ASIGNACIONES.auhGeneral * 0.8)} por hijo— y retiene el 20% restante hasta que se presenta la Libreta. Los montos se actualizan mensualmente por movilidad, así que conviene confirmar el vigente.`,
+      a: `En diciembre de 2026, zona general, la AUH es de ${fmtArs(ASIGNACIONES.auhGeneral)} brutos por hijo sin discapacidad, y ${fmtArs(ASIGNACIONES.auhDiscapacidad)} por hijo con Certificado Único de Discapacidad. De ese bruto ANSES deposita el 80% todos los meses —${fmtArs(ASIGNACIONES.auhGeneral * 0.8)} por hijo— y el 20% se acredita al validar los requisitos. En menores de 5, ANSES puede liquidarlo junto con el pago mensual si ya los validó. Los montos se actualizan mensualmente por movilidad, así que conviene confirmar el vigente.`,
     },
     {
       q: '¿Por qué me depositan menos AUH de lo que dice la noticia?',
-      a: `Porque el número que se publica es el monto bruto y a vos te acreditan el 80%. El 20% restante —${fmtArs(ASIGNACIONES.auhGeneral * ASIGNACIONES.pctRetenido)} por hijo con el valor de hoy— se retiene mes a mes y se libera de una sola vez cuando presentás la Libreta AUH con los controles de salud, las vacunas y la escolaridad al día. No es un descuento: es plata tuya en espera.`,
+      a: "El bruto incluye el 80% mensual habitual y el 20% restante. Para AUH general de diciembre de 2026, el 20% es $32.615 por hijo. ANSES lo acredita al validar los requisitos.",
     },
     {
       q: '¿Qué pide la Libreta AUH?',
-      a: 'Tres cosas del año anterior: el esquema de vacunación del Calendario Nacional completo para la edad del chico, los controles de salud, y —desde los 4 años— el certificado de escolaridad. Las firma el centro de salud y la escuela. Si falta alguna dosis de vacuna, el pago del acumulado no se acredita: por eso conviene chequear el calendario de vacunación antes de ir a que te firmen la libreta.',
+      a: "Se verifican salud y vacunas y, desde los 5 años, también escolaridad. ANSES puede usar registros oficiales. Si faltan datos o necesitás reclamar, revisá cómo presentar la Libreta en Mi ANSES.",
     },
     {
       q: '¿Cuándo se cobra el 20% retenido?',
-      a: 'Cuando ANSES valida la Libreta presentada. El pago del acumulado suele acreditarse en marzo, junto con el inicio del ciclo lectivo. La liquidación toma el valor que tenía la AUH en cada mes retenido, no el valor de hoy: si hubo aumentos en el medio, el pago real va a ser algo menor que la estimación a valores actuales.',
+      a: "No hay un mes único garantizado. El pago toma el valor de cada mes pendiente, no el importe actual. Desde el 1 de noviembre de 2026 ANSES puede validar escolaridad con sus datos para reservas puestas al pago desde esa fecha.",
     },
     {
       q: '¿Cuál es la diferencia entre AUH y asignación familiar?',
@@ -280,27 +234,27 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánto se cobra de asignación familiar según el sueldo?',
-      a: `Por tramos de ingreso del grupo familiar (IGF): hasta ${fmtArs(ASIGNACIONES.tramos[0].limite)} se cobran ${fmtArs(ASIGNACIONES.tramos[0].asignacion)} por hijo; hasta ${fmtArs(ASIGNACIONES.tramos[1].limite)}, ${fmtArs(ASIGNACIONES.tramos[1].asignacion)}; hasta ${fmtArs(ASIGNACIONES.tramos[2].limite)}, ${fmtArs(ASIGNACIONES.tramos[2].asignacion)}; y hasta ${fmtArs(ASIGNACIONES.tramos[3].limite)}, ${fmtArs(ASIGNACIONES.tramos[3].asignacion)}. Por encima de ese último tope no corresponde la asignación general. El tramo 1 paga casi cinco veces más que el tramo 4.`,
+      a: `Para trabajo registrado y zona general, en diciembre de 2026, por tramos de ingreso del grupo familiar (IGF): hasta ${fmtArs(ASIGNACIONES.tramos[0].limite)} se cobran ${fmtArs(ASIGNACIONES.tramos[0].asignacion)} por hijo; hasta ${fmtArs(ASIGNACIONES.tramos[1].limite)}, ${fmtArs(ASIGNACIONES.tramos[1].asignacion)}; hasta ${fmtArs(ASIGNACIONES.tramos[2].limite)}, ${fmtArs(ASIGNACIONES.tramos[2].asignacion)}; y hasta ${fmtArs(ASIGNACIONES.tramos[3].limite)}, ${fmtArs(ASIGNACIONES.tramos[3].asignacion)}. El tope individual es ${fmtArs(A.suaf.topeIndividual)}. Los topes no aplican para hijo con discapacidad, que usa una escala aparte. El tramo 1 paga casi cinco veces más que el tramo 4.`,
     },
     {
       q: '¿Qué ingreso mira ANSES para el tramo?',
-      a: 'El ingreso del grupo familiar completo (IGF), no el tuyo solo. Suma los ingresos registrados de ambos integrantes de la pareja. Además hay un tope individual: si uno solo de los dos supera el límite, el grupo pierde la asignación aunque el promedio dé bajo. Es la razón por la que un aumento de sueldo a veces termina costando plata.',
+      a: 'El ingreso del grupo familiar completo (IGF), no el tuyo solo. Suma los ingresos registrados de ambos integrantes de la pareja. Además hay un tope individual: si alguien supera el límite, queda excluida la asignación ordinaria aunque la suma esté dentro del tope grupal. Esto no excluye la asignación por discapacidad. Es la razón por la que un aumento de sueldo a veces termina costando plata.',
     },
     {
       q: '¿Hasta cuántos hijos paga la AUH?',
-      a: `La AUH general se paga hasta 5 hijos por titular. Los hijos con Certificado Único de Discapacidad no entran en ese tope: se cobran todos, y a un monto mucho mayor (${fmtArs(ASIGNACIONES.auhDiscapacidad)} contra ${fmtArs(ASIGNACIONES.auhGeneral)}). La asignación por hijo con discapacidad, además, no tiene tope de ingresos ni en AUH ni en SUAF.`,
+      a: `La AUH se paga por cada hijo que reúna los requisitos, sin tope de cantidad. Para hijos con discapacidad no hay límite de edad si cumplen los requisitos y tienen autorización de ANSES. En SUAF, la asignación por discapacidad usa una escala aparte sin los topes ordinarios.`,
     },
     {
       q: '¿Cuánto es la ayuda escolar anual?',
-      a: `Es un pago único por hijo escolarizado al inicio del ciclo lectivo, del orden de ${fmtArs(ASIGNACIONES.ayudaEscolar)} por hijo. Se cobra tanto con AUH como con asignación familiar, y requiere presentar el certificado de alumno regular. Se actualiza en marzo de cada año, así que conviene verificar el importe vigente en anses.gob.ar: es el dato de este grupo que más rápido queda viejo.`,
+      a: `Es un pago único por hijo escolarizado al inicio del ciclo lectivo, con una base general de ${fmtArs(A.ayudaEscolar)} por hijo, más un refuerzo por única vez que lleva el total a ${fmtArs(A.pisoAyudaEscolarCiclo2026)} para el ciclo 2026 cuando corresponde. Se cobra tanto con AUH como con asignación familiar, y requiere presentar el certificado de alumno regular. El refuerzo no es mensual ni se cobra dos veces por el mismo ciclo.`,
     },
     {
       q: '¿Qué es el Complemento Leche de ANSES?',
-      a: `Es un pago mensual del Plan 1000 Días para titulares de AUE y AUH durante el embarazo y hasta el mes en que el hijo cumple 3 años. El importe no está en la tabla general de la Resolución 233/2026: consultá la liquidación vigente en Mi ANSES → Hijos → Mis Asignaciones.`,
+      a: `Es un pago mensual del Plan 1000 Días para titulares de AUE y AUH durante el embarazo y hasta el mes en que el hijo cumple 3 años. Consultá la liquidación vigente en Mi ANSES → Hijos → Mis Asignaciones.`,
     },
     {
       q: '¿La AUH se puede cobrar estando embarazada?',
-      a: 'Sí: se llama Asignación por Embarazo para Protección Social (AUE) y se cobra desde la semana 12 de gestación, previa inscripción con certificado médico. Funciona igual que la AUH, con retención del 20% que se libera al presentar la libreta con los controles del embarazo. Lo importante es inscribirse apenas se tiene el certificado: los meses anteriores a la inscripción no se pagan retroactivos.',
+      a: "Si cumplís los requisitos, la Asignación por Embarazo (AUE) paga el 80% mensual desde la semana 12 hasta el fin del embarazo. El 20% acumulado exige acreditar los controles y el fin del embarazo. No se usa la Libreta AUH.",
     },
     {
       q: '¿La AUH usa los mismos topes de ingreso que SUAF?',
@@ -313,6 +267,9 @@ export const hub: HubData = {
   ],
 
   sources: [
+    { name: 'Resolución ANSES 328/2026 · cuadros de diciembre', url: A.fuente },
+    { name: 'Resolución ANSES 508/2026 · acreditación de AUH', url: 'https://www.argentina.gob.ar/normativa/nacional/norma-430200/texto' },
+    { name: 'Resolución ANSES 290/2026 · validación escolar', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/348233/20260930' },
     {
       name: 'Asignación Universal por Hijo — montos y requisitos',
       url: 'https://www.anses.gob.ar/asignacion-universal-por-hijo',
