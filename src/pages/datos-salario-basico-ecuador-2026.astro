@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { ECUADOR_2026, DATA_AS_OF, fmtUSDec } from '../lib/data/ecuador-2026';
+import { ECUADOR_SBU_2027 } from '../lib/data/ecuador-sbu-2027';
 
 // Página-dato citable: Salario Básico Unificado de Ecuador 2026 + lo que define
 // (IESS, décimos, fondos de reserva). Equivalente "economía" para EC (dolarizado,
@@ -22,7 +23,7 @@ const f = fmtUSDec;
 const SITE = 'https://hacecuentas.com';
 const URL = `${SITE}/datos-salario-basico-ecuador-2026`;
 const title = `Sueldo básico Ecuador 2026: $${SBU} y neto con IESS`;
-const CONTENT_REVIEWED = '2026-09-13';
+const CONTENT_REVIEWED = '2026-12-02';
 const description = `Salario Básico Unificado (SBU) de Ecuador 2026: ${f(SBU)} al mes. Sueldo neto tras IESS, décimo tercero y cuarto, fondos de reserva. Aumento frente a 2025 y ejemplo del descuento personal del 9,45%.`;
 
 const tabla = [
@@ -46,7 +47,7 @@ const faq = [
   { q: '¿El salario básico se paga en dólares?', a: 'Sí. Ecuador está dolarizado desde el año 2000, así que todos los sueldos, precios y aportes se expresan y pagan en dólares estadounidenses (USD).' },
   { q: '¿De dónde salen estos datos?', a: `Del Salario Básico Unificado vigente en 2026 (Ministerio del Trabajo) y de los porcentajes de aporte del IESS. Datos verificados (actualización: ${DATA_AS_OF}).` },
   { q: '¿Puedo usar estos datos en mi web o trabajo?', a: 'Sí, bajo licencia CC-BY 4.0: reproducí los datos citando la fuente con un enlace a hacecuentas.com. Más abajo está el bloque "Cómo citar".' },
-  { q: '¿Cuánto va a subir el salario mínimo en 2027?', a: 'Todavía no hay monto oficial 2027. Armamos un tracker con lo que ya se sabe: cuándo se define, quién lo negocia, el histórico de aumentos y los anuncios reales publicados.', link: { href: '/datos-salario-basico-ecuador-2027', text: 'Salario mínimo Ecuador 2027: qué se sabe' } },
+  { q: '¿Cuánto va a subir el salario mínimo en 2027?', a: `El Decreto Ejecutivo 538 dispuso pasar de USD ${SBU} a USD ${ECUADOR_SBU_2027.amount} al mes desde el ${ECUADOR_SBU_2027.starts}.`, link: { href: '/datos-salario-basico-ecuador-2027', text: 'Salario mínimo Ecuador 2027: qué se sabe' } },
 ];
 
 const datasetSchema = {
@@ -80,6 +81,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [
         <p class="lede"><strong>Respuesta corta:</strong> el Salario Básico Unificado (SBU) de Ecuador en 2026 es de <strong>{f(SBU)} mensuales</strong>; después del aporte personal al IESS queda en aproximadamente <strong>{f(neto)}</strong>. También determina décimos y fondos de reserva.</p>
         <p class="updated">Última revisión: <time datetime={CONTENT_REVIEWED}>{CONTENT_REVIEWED}</time> · Licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC-BY 4.0</a></p>
       </header>
+
+      <p class="lede"><strong>Desde enero de 2027:</strong> el <a href={ECUADOR_SBU_2027.decree}>Decreto Ejecutivo 538</a> dispuso un básico de USD {ECUADOR_SBU_2027.amount}. <a href="/datos-salario-basico-ecuador-2027">Consultá el aumento y desde cuándo aplica</a>.</p>
 
       <section class="stats-callout">
         <div class="stat"><span class="stat-num">{f(SBU)}</span><span class="stat-label">SBU mensual</span></div>

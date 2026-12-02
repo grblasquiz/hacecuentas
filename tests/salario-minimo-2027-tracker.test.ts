@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SALARIO_MINIMO_2027 } from '../src/lib/data/salario-minimo-2027';
 
-// Guardas del tracker 2027: datos completos, sin montos "2027" afirmados como
-// oficiales (formato anti-especulación) y links internos con forma válida.
+// Guardas del tracker 2027: vigencia, novedades verificadas y enlaces válidos.
 describe('trackers salario mínimo 2027', () => {
   const paises = Object.values(SALARIO_MINIMO_2027);
 
@@ -20,12 +19,20 @@ describe('trackers salario mínimo 2027', () => {
     }
   });
 
-  it('todo estado2027 deja claro que no hay monto oficial decretado', () => {
-    for (const p of paises) {
-      // Cada ficha debe contener una señal explícita de no-oficialidad.
-      const señal = /NO está definido|no existe todavía|sin decreto|se conocerá|pendiente/i;
+  it('identifica los montos que siguen pendientes en Chile, Colombia, México y Perú', () => {
+    const señal = /NO está definido|no existe todavía|sin decreto|se conocerá|pendiente/i;
+    for (const key of ['chile', 'colombia', 'mexico', 'peru']) {
+      const p = SALARIO_MINIMO_2027[key];
       expect(señal.test(p.estado2027 + ' ' + p.advertencia), `${p.pais}: ${p.estado2027}`).toBe(true);
     }
+  });
+
+  it('distingue el SBU vigente de Ecuador de los USD 500 dispuestos para enero de 2027', () => {
+    const ec = SALARIO_MINIMO_2027.ecuador;
+    expect(ec.vigenteHoy).toContain('USD 482');
+    expect(ec.estado2027).toMatch(/Decreto Ejecutivo 538.*USD 500.*1 de enero de 2027/);
+    expect(ec.advertencia).toContain('acuerdo ministerial');
+    expect(ec.fuentes.some(({ url }) => url.endsWith('/tercer-suplemento-no-419/'))).toBe(true);
   });
 
   it('los links internos apuntan a rutas propias válidas', () => {

@@ -1,4 +1,6 @@
 import { COLOMBIA_2026_SALARY_SOURCES } from './colombia-2026';
+import { ECUADOR_2026 } from './ecuador-2026';
+import { ECUADOR_SBU_2027 } from './ecuador-sbu-2027';
 
 // Trackers "salario mínimo 2027" — fuente única verificada (2026-08-18).
 // Formato anti-especulación: lo vigente HOY + mecanismo legal + cronograma +
@@ -17,6 +19,8 @@ export interface SalarioMinimo2027Pais {
   audience: string;
   slug: string;             // p.ej. 'co/datos-salario-minimo-colombia-2027'
   slug2026: string;         // página del valor vigente
+  pageTitle?: string;
+  pageDescription?: string;
   nombreDelMinimo: string;  // 'SMLMV' / 'salario mínimo' / 'IMM' / 'SBU' / 'RMV'
   vigenteHoy: string;       // valor actual con vigencia
   vigenteDetalle: string;
@@ -32,6 +36,10 @@ export interface SalarioMinimo2027Pais {
   fuentes: { nombre: string; url: string }[];
   calcRelacionada?: { href: string; label: string };
 }
+
+const ecuadorIncrease = ECUADOR_SBU_2027.amount - ECUADOR_2026.sbu;
+const ecuadorIncreaseShare = new Intl.NumberFormat('es-EC', { style: 'percent', maximumFractionDigits: 2 })
+  .format(ecuadorIncrease / ECUADOR_2026.sbu);
 
 export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
   mexico: {
@@ -159,15 +167,17 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     slug: 'datos-salario-basico-ecuador-2027',
     slug2026: '/datos-salario-basico-ecuador-2026',
     nombreDelMinimo: 'salario básico unificado (SBU)',
-    vigenteHoy: 'US$ 482 mensuales',
-    vigenteDetalle: 'Acuerdo Ministerial MDT-2025-195 (15-dic-2025), vigente desde el 1-ene-2026. Fue el primer consenso tripartito en casi una década.',
-    estado2027: 'El SBU 2027 NO está definido: el CNTS lo negocia en noviembre-diciembre de 2026 y rige desde el 1 de enero de 2027. La meta declarada del gobierno es US$ 500.',
-    definicion: 'Noviembre-diciembre de 2026 (CNTS; sin acuerdo, lo fija el Ministerio del Trabajo con fórmula técnica); vigencia 1-ene-2027.',
-    mecanismo: 'Lo define el Consejo Nacional de Trabajo y Salarios (CNTS), tripartito. Si no hay acuerdo entre empleadores y trabajadores, el Ministerio del Trabajo lo fija con la fórmula técnica (inflación proyectada + productividad), como ocurrió casi todos los años de la última década. Se formaliza por Acuerdo Ministerial.',
+    pageTitle: `Sueldo básico Ecuador 2027: USD ${ECUADOR_SBU_2027.amount} desde enero`,
+    pageDescription: `El Decreto Ejecutivo 538 dispuso un salario básico de USD ${ECUADOR_SBU_2027.amount} para Ecuador desde el ${ECUADOR_SBU_2027.starts}. Compará el aumento y revisá la fuente oficial.`,
+    vigenteHoy: `USD ${ECUADOR_2026.sbu} mensuales en 2026`,
+    vigenteDetalle: 'El Acuerdo Ministerial MDT-2025-195 fijó el SBU de 2026 desde el 1 de enero de ese año.',
+    estado2027: `El Decreto Ejecutivo 538 dispuso un salario básico de USD ${ECUADOR_SBU_2027.amount} mensuales desde el ${ECUADOR_SBU_2027.starts}. El SBU vigente en 2026 es de USD ${ECUADOR_2026.sbu}.`,
+    definicion: `USD ${ECUADOR_SBU_2027.amount} mensuales desde el ${ECUADOR_SBU_2027.starts}, según lo dispuesto por el Decreto Ejecutivo 538.`,
+    mecanismo: 'El decreto encarga al Ministerio del Trabajo y Desarrollo Humano comunicar el monto al Consejo Nacional del Trabajo y Salarios y emitir el acuerdo ministerial correspondiente.',
     cronograma: [
-      { fecha: 'nov 2026 (estimado)', hito: 'Instalación de las mesas del CNTS para el SBU 2027' },
-      { fecha: 'dic 2026', hito: 'Definición del monto (acuerdo tripartito o fijación ministerial) y Acuerdo Ministerial' },
-      { fecha: '1-ene-2027', hito: 'Entra en vigencia el SBU 2027' },
+      { fecha: '23 de noviembre de 2026', hito: 'Presidencia firmó el Decreto Ejecutivo 538.' },
+      { fecha: '30 de noviembre de 2026', hito: 'El decreto se publicó en el Tercer Suplemento 419 del Registro Oficial.' },
+      { fecha: ECUADOR_SBU_2027.starts, hito: `Fecha que el decreto establece para aplicar el SBU de USD ${ECUADOR_SBU_2027.amount}.` },
     ],
     historico: [
       { anio: '2019', valor: 'US$ 394', detalle: '+8' },
@@ -180,17 +190,17 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
       { anio: '2026', valor: 'US$ 482', detalle: '+12' },
     ],
     queSeSabe: [
-      'La meta declarada del gobierno de Noboa es llevar el SBU a US$ 500 en 2027 (lo afirmó públicamente la exministra del Trabajo Ivonne Núñez). Es una meta política, no un monto fijado.',
-      'Llegar a US$ 500 implicaría +US$ 18, un salto mayor a los últimos aumentos (+10, +10, +12).',
-      'Análisis de prensa (La Hora) estiman que un SBU de US$ 500 llevaría el costo real por trabajador formal a ~US$ 706/mes, un punto de debate en la negociación.',
+      `El aumento dispuesto es de USD ${ecuadorIncrease} al mes, equivalente al ${ecuadorIncreaseShare} sobre el básico vigente de USD ${ECUADOR_2026.sbu}.`,
+      `Para 12 meses a sueldo básico, la diferencia bruta suma USD ${ecuadorIncrease * 12}. La comparación de base deja fuera décimos, otros ingresos y descuentos.`,
+      'El artículo 1 del decreto se refiere al salario básico del trabajador en general. Las tablas de salarios sectoriales se verifican por separado.',
     ],
-    advertencia: 'No hay convocatoria del CNTS ni Acuerdo Ministerial para 2027 todavía. Los US$ 500 son meta declarada del gobierno, no dato oficial.',
-    proximaRevision: 'diciembre de 2026 (Acuerdo Ministerial y Registro Oficial)',
-    dataAsOf: '2026-08-18',
+    advertencia: 'La fecha del nuevo monto corresponde a enero de 2027. El decreto ordena emitir el acuerdo ministerial que formaliza la medida.',
+    proximaRevision: 'al publicarse el acuerdo ministerial',
+    dataAsOf: '2026-12-02',
     fuentes: [
-      { nombre: 'Ministerio del Trabajo — acuerdo tripartito SBU 2026 (US$ 482)', url: 'https://www.trabajo.gob.ec/despues-de-casi-una-decada-hay-consenso-gobierno-empleadores-y-trabajadores-acuerdan-fijar-el-salario-basico-unificado-de-2026-en-usd-482-no-hay-imposicion-hay-union/' },
-      { nombre: 'El Universo — meta de SBU US$ 500 para 2027 (exministra Núñez)', url: 'https://www.eluniverso.com/noticias/economia/ivonne-nunez-renuncia-ministerio-trabajo-daniel-noboa-contratos-colectivos-furukawa-ecuador-nota/' },
-      { nombre: 'Teleamazonas — evolución del SBU en 10 años', url: 'https://www.teleamazonas.com/actualidad/noticias/economia/asi-incremento-monto-salario-basico-unificado-ecuador-ultimos-10-anos-107582/' },
+      { nombre: 'Decreto Ejecutivo 538 · artículo 1 (Ministerio del Trabajo)', url: ECUADOR_SBU_2027.decree },
+      { nombre: 'Registro Oficial · Tercer Suplemento 419, 30 de noviembre de 2026', url: ECUADOR_SBU_2027.registry },
+      { nombre: 'Acuerdo Ministerial MDT-2025-195 · SBU de 2026', url: 'https://www.trabajo.gob.ec/wp-content/uploads/downloads/2026/01/ACUERDO-MINISTERIAL-MDT-2025-195.pdf' },
     ],
     calcRelacionada: { href: '/ec/trabajo/sueldo-neto', label: 'Calculadora de sueldo neto Ecuador' },
   },

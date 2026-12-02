@@ -15,7 +15,7 @@ interface Props {
 }
 const { data } = Astro.props as Props;
 const {
-  pais, audience, slug, slug2026, nombreDelMinimo, vigenteHoy, vigenteDetalle,
+  pais, audience, slug, slug2026, pageTitle, pageDescription, nombreDelMinimo, vigenteHoy, vigenteDetalle,
   estado2027, definicion, mecanismo, cronograma, historico, queSeSabe,
   advertencia, proximaRevision, dataAsOf, fuentes, calcRelacionada,
 } = data;
@@ -23,8 +23,8 @@ const {
 const SITE = 'https://hacecuentas.com';
 const URL = `${SITE}/${slug}`;
 
-const title = `Salario mínimo ${pais} 2027: cuándo se define y qué se sabe`;
-const description = `Salario mínimo ${pais} 2027: cuándo se anuncia, cómo se define, qué aumentos se anunciaron y el histórico de los últimos años. Hoy rige ${vigenteHoy.split('·')[0].trim()}.`;
+const title = pageTitle ?? `Salario mínimo ${pais} 2027: cuándo se define y qué se sabe`;
+const description = pageDescription ?? `Salario mínimo ${pais} 2027: cuándo se anuncia, cómo se define, qué aumentos se anunciaron y el histórico de los últimos años. Hoy rige ${vigenteHoy.split('·')[0].trim()}.`;
 
 const faq = [
   { q: `¿Ya se sabe cuánto será el salario mínimo de ${pais} en 2027?`, a: `${estado2027} ${advertencia}` },
@@ -60,7 +60,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     <article class="smtracker">
       <header>
         <nav class="crumbs"><a href="/">Inicio</a> <span>›</span> <span>Salario mínimo {pais} 2027</span></nav>
-        <h1>Salario mínimo {pais} 2027: cuándo se define y qué se sabe</h1>
+        <h1>{title}</h1>
         <p class="updated">Última revisión: <time datetime={dataAsOf}>{dataAsOf}</time> · Próxima revisión programada: {proximaRevision} · Licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC-BY 4.0</a></p>
       </header>
 
@@ -120,7 +120,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       {calcRelacionada && (
         <section class="calc-cta-box">
           <h2>Calculá con el valor vigente</h2>
-          <p>Mientras el valor 2027 no exista, toda cuenta se hace con el vigente. <a href={calcRelacionada.href}>→ {calcRelacionada.label}</a></p>
+          <p>Usá la calculadora para estimar tu sueldo con el valor vigente indicado arriba. <a href={calcRelacionada.href}>→ {calcRelacionada.label}</a></p>
         </section>
       )}
 
