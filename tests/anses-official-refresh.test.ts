@@ -25,7 +25,9 @@ describe('Official monthly ANSES publication',()=>{
   expect(()=>parseAnsesOfficial(imss,norm.replace('mes de noviembre','mes de diciembre'),'2026-11-17')).toThrow('Vigencia');
  });
  it('does not multiply the maximum by100 when feeding the live hub',()=>{
-  expect(HABER_MAXIMO).toBe(ANSES_VIGENTE.haberMaximo);expect(HABER_MAXIMO).toBeLessThan(10_000_000);expect(HABER_MINIMO).toBe(ANSES_VIGENTE.haberMinimo);expect(PBU).toBe(ANSES_VIGENTE.pbu);expect(PBU).not.toBeCloseTo(HABER_MINIMO*.45,0);expect(MOVILIDAD.mesIpc).toBe('2026-09');
+  expect(HABER_MAXIMO).toBe(ANSES_VIGENTE.haberMaximo);expect(HABER_MAXIMO).toBeLessThan(10_000_000);expect(HABER_MINIMO).toBe(ANSES_VIGENTE.haberMinimo);expect(PBU).toBe(ANSES_VIGENTE.pbu);expect(PBU).not.toBeCloseTo(HABER_MINIMO*.45,0);
+  expect(MOVILIDAD.mesIpc).toBe(ANSES_VIGENTE.mesIpc);
+  expect(MOVILIDAD.pct).toBe(ANSES_VIGENTE.movilidadPct);
  });
  it('leaves the snapshot bytes and mtime unchanged on source failure',async()=>{
   const path='src/data/live/anses.json',before=readFileSync(path,'utf8'),mtime=statSync(path).mtimeMs;
