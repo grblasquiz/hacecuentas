@@ -11,10 +11,10 @@ export const hub: HubData = {
   eyebrow: 'Guía y estimación laboral',
   h1: '¿Cuánto cobro de aguinaldo?',
   lede:
-    'El SAC es la mitad de tu mejor remuneración del semestre, proporcional a los meses que trabajaste. Partimos del caso más común —empleado en relación de dependencia— y lo ajustás con tus datos.',
-  stamps: ['Revisado 05-11-2026', 'LCT art. 121-123 · Ley 27.073', '6 calculadoras adentro'],
+    'El SAC es la mitad de tu mejor remuneración del semestre, proporcional al tiempo computable. Partimos del caso más común —empleado en relación de dependencia— y lo ajustás con tus datos.',
+  stamps: ['Revisado 03-12-2026', 'LCT art. 121-123 · Ley 27.073', '6 calculadoras adentro'],
 
-  resultLabel: 'Aguinaldo estimado (neto)',
+  resultLabel: 'Aguinaldo estimado antes de Ganancias',
 
   cases: {
     title: '¿Cuál es tu situación?',
@@ -59,12 +59,12 @@ export const hub: HubData = {
         id: 'medio-semestre',
         label: 'Trabajé medio semestre',
         hint: 'SAC proporcional',
-        answer: 'Cobrás el SAC proporcional a los días efectivamente trabajados del semestre.',
+        answer: 'La cuota regular se estima según el tiempo computable del semestre.',
         yes: [
           'La cuenta se hace por días: medio mejor sueldo × días trabajados ÷ días del semestre',
-          'Aplica si entraste a mitad de semestre, renunciaste o te despidieron',
+          'Aplica para estimar la cuota de diciembre si ingresaste durante el semestre',
           'En una liquidación final el SAC proporcional se paga siempre, cualquiera sea el motivo de egreso',
-          'Las licencias pagas (vacaciones, enfermedad, maternidad) computan como tiempo trabajado',
+          'No cuentes solamente los turnos trabajados: usá el tiempo computable para SAC de tu recibo',
         ],
         warn: [
           'Si el egreso fue por despido, el SAC proporcional va aparte de la indemnización: no lo absorbe',
@@ -128,7 +128,7 @@ export const hub: HubData = {
   faq: [
     {
       q: '¿Cómo se calcula el aguinaldo en Argentina?',
-      a: 'El SAC es el 50% de la mayor remuneración mensual devengada dentro del semestre (LCT art. 121 y 122). Si no trabajaste el semestre completo, ese medio sueldo se prorratea por los días efectivamente trabajados sobre los 181 del semestre.',
+      a: 'El SAC es el 50% de la mayor remuneración mensual devengada dentro del semestre (LCT art. 121 y 122). Si no trabajaste el semestre completo, ese medio sueldo se prorratea por los días efectivamente trabajados sobre los días del período: esta calculadora usa 184 para julio a diciembre de 2026. Si terminó el contrato, el art. 123 de la LCT prevé la doceava parte de las remuneraciones devengadas en la fracción del semestre; esta estimación no reemplaza la liquidación final.',
     },
     {
       q: '¿Se toma el mejor sueldo o el promedio del semestre?',
@@ -140,7 +140,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Qué descuentos tiene el aguinaldo?',
-      a: 'Los mismos aportes que el sueldo: 11% jubilación, 3% PAMI y 3% obra social, un 17% total, calculado sobre una base con tope. Si tu sueldo supera la base imponible máxima, el descuento efectivo es menor al 17%. Además puede retenerse Impuesto a las Ganancias si superás el mínimo no imponible.',
+      a: 'En el caso general se estiman 11% jubilación, 3% PAMI y 3% obra social. Para diciembre de 2026 la base mensual máxima es $4.967.183,95 (Res. ANSES 327/2026). El tope de la cuota completa es el 50% de ese importe; para el proporcional, la guía de ARCA usa el tope mensual dividido por 360 y multiplicado por los días informados. La estimación no incluye Ganancias, cuotas sindicales ni otros descuentos.',
     },
     {
       q: 'Trabajé solo 3 meses del semestre, ¿cobro aguinaldo?',
@@ -169,6 +169,9 @@ export const hub: HubData = {
   ],
 
   sources: [
+    { name: 'ANSES — Resolución 327/2026, base máxima de diciembre', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351086/20261201', publisher: 'Boletín Oficial' },
+    { name: 'Decreto 433/1994 — base máxima de aportes sobre el SAC', url: 'https://www.argentina.gob.ar/normativa/nacional/decreto-433-1994-10844/actualizacion', publisher: 'InfoLeg' },
+    { name: 'ARCA — Libro de Sueldos Digital, Guía 31 de topes', url: 'https://www.arca.gob.ar/LibrodeSueldosDigital/documentos/nuevos/G31-Topes-LSD.pdf', publisher: 'ARCA' },
     {
       name: 'Ley de Contrato de Trabajo 20.744, arts. 121, 122 y 123 (Sueldo Anual Complementario)',
       url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/25000-29999/25552/texact.htm',
@@ -207,7 +210,7 @@ export const hub: HubData = {
     '/calculadora-aguinaldo-jubilados-anses-diciembre-2026',
   ],
 
-  lastReviewed: '2026-11-05',
+  lastReviewed: '2026-12-03',
   audience: 'AR',
 };
 
