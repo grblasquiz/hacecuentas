@@ -42,9 +42,7 @@ export const SIPA_VIGENTE = SIPA_PERIODS[SIPA_CURRENT];
  * descuento deja de ser 17% del bruto y el neto real es mayor.
  *
  * Aplica a los 3 aportes personales con la MISMA base máxima.
- * Se actualiza mensualmente por IPC (Dec. 274/2024). Valor vigente:
- *   Septiembre 2026: $4.691.748,47 (Resolución ANSES 257/2026).
- * ⚠️ Actualizar cada mes. Fuente: ANSES — argentina.gob.ar/trabajo/seguridadsocial/imss
+ * La resolución de ANSES y el período devengado se guardan en sipa-2026.ts.
  */
 export const BASE_IMPONIBLE_MAXIMA_APORTES = SIPA_VIGENTE.cap;
 

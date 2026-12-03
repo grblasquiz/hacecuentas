@@ -16,7 +16,8 @@ import {
   INCREMENTO_HIJO_MENSUAL, INCREMENTO_HIJO_INCAPACITADO_MENSUAL,
 } from './formulas/_ganancias-escala';
 import { GANANCIAS_2026_CURRENT_PERIOD, GANANCIAS_2026_DEDUCCIONES, GANANCIAS_2026_META } from './data/ganancias-2026';
-import { sueldoAR, BASE_IMPONIBLE_MAXIMA_APORTES } from './formulas/sueldo-ar';
+import { sueldoAR, BASE_IMPONIBLE_MAXIMA_APORTES, SIPA_VIGENTE } from './formulas/sueldo-ar';
+import { SIPA_LAST_REVIEWED } from './data/sipa-2026';
 import { aguinaldo } from './formulas/aguinaldo';
 import {
   DESEMPLEO_PISO, DESEMPLEO_TECHO, SMVM_COBERTURA, SMVM_CRONOGRAMA, SMVM_FECHA,
@@ -172,14 +173,14 @@ export function buildTopesSipa(): DatosExport {
   });
   return {
     meta: {
-      name: 'Base imponible máxima de aportes SIPA — Argentina, agosto 2026',
+      name: `Base imponible máxima de aportes SIPA — Argentina, ${SIPA_VIGENTE.label.toLowerCase()}`,
       description:
         'Tope de la base imponible para aportes personales (jubilación 11%, obra social 3%, PAMI 3%) según Ley 24.241 art. 9: base máxima mensual, aporte máximo por concepto y ejemplos de aplicación en sueldos altos.',
       datasetPage: `${HOMEPAGE}/datos-topes-sipa-2026`,
-      source: 'ANSES — Resolución 232/2026 (Ley 24.241)',
-      sourceUrl: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-232-2026-428341',
-      temporalCoverage: '2026-08',
-      lastReviewed: '2026-08-31',
+      source: `ANSES — ${SIPA_VIGENTE.rule} (Ley 24.241)`,
+      sourceUrl: SIPA_VIGENTE.source,
+      temporalCoverage: SIPA_VIGENTE.since.slice(0, 7),
+      lastReviewed: SIPA_LAST_REVIEWED,
       license: LICENSE,
       attribution: 'Hacé Cuentas — https://hacecuentas.com/datos-topes-sipa-2026',
       homepage: HOMEPAGE,
@@ -222,7 +223,7 @@ export function buildAguinaldo(): DatosExport {
       source: 'LCT (Ley 20.744) art. 121-123 / Ley 27.073',
       sourceUrl: null,
       temporalCoverage: '2026',
-      lastReviewed: '2026-06-10',
+      lastReviewed: SIPA_LAST_REVIEWED,
       license: LICENSE,
       attribution: 'Hacé Cuentas — https://hacecuentas.com/datos-aguinaldo-2026',
       homepage: HOMEPAGE,
@@ -232,6 +233,8 @@ export function buildAguinaldo(): DatosExport {
     extra: {
       fechas_pago_2026: { primera_cuota_limite: '2026-06-30', segunda_cuota_limite: '2026-12-18', tolerancia_dias_habiles: 4 },
       base_imponible_maxima_sac_ars: round2(TOPE_SAC),
+      periodo_de_la_base_imponible_sac: SIPA_VIGENTE.since.slice(0, 7),
+      fuente_de_la_base_imponible_sac: SIPA_VIGENTE.source,
       proporcional_mejor_sueldo_1500000: proporcional,
     },
     variableMeasured: [

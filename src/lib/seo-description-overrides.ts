@@ -31,7 +31,6 @@ export const SEO_DESCRIPTION_OVERRIDES: Record<string, string> = {
   "/construccion/pintura": "Calculá los litros y latas de pintura necesarios según superficie, manos y rendimiento. Estimá materiales antes de pintar paredes o techos.",
   "/conversores": "Convertí longitud, peso, volumen, temperatura, tiempo, monedas, medidas de cocina, talles y formatos con equivalencias explicadas.",
   "/conversores/numeros-a-letras": "Convertí números a letras para cheques y pagarés, con centavos y formato listo para copiar. También admite letras a número, romanos y binario.",
-  "/datos-topes-sipa-2026": "Consultá los topes SIPA 2026 y su período de vigencia. Calculá cómo la base imponible máxima limita los aportes personales sobre tu sueldo.",
   "/embarazo/dias-fertiles": "Estimá tu ventana fértil y el día de ovulación según tu ciclo menstrual. Revisá el calendario orientativo y los límites de este cálculo.",
   "/embarazo/semanas": "Calculá tus semanas y días de embarazo, el mes y trimestre, la fecha probable de parto y el crecimiento estimado del bebé.",
   "/embeber": "Calculadoras listas para embeber en tu sitio web: widgets gratis, sin registro y con ejemplos para WordPress, Blogger, Wix, Squarespace o cualquier HTML.",

@@ -5,7 +5,8 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { aguinaldo } from '../lib/formulas/aguinaldo';
-import { BASE_IMPONIBLE_MAXIMA_APORTES } from '../lib/formulas/sueldo-ar';
+import { BASE_IMPONIBLE_MAXIMA_APORTES, SIPA_VIGENTE } from '../lib/formulas/sueldo-ar';
+import { SIPA_LAST_REVIEWED } from '../lib/data/sipa-2026';
 
 // Página-dato enlazable: reglas del SAC (aguinaldo) 2026 — fechas legales, fórmula,
 // tope de aportes y ejemplos. Los ejemplos se calculan con la MISMA función
@@ -13,7 +14,7 @@ import { BASE_IMPONIBLE_MAXIMA_APORTES } from '../lib/formulas/sueldo-ar';
 // Patrón espejado de /datos-monotributo-2026: tabla server-rendered + schema Dataset +
 // CC-BY 4.0 + bloque "Cómo citar".
 
-const ULTIMA_REVISION = '2026-07-09';
+const ULTIMA_REVISION = SIPA_LAST_REVIEWED;
 
 const TOPE_SAC = BASE_IMPONIBLE_MAXIMA_APORTES / 2; // base máxima de aportes del SAC (media base)
 
@@ -85,7 +86,7 @@ const faq = [
   },
   {
     q: '¿El aguinaldo cuenta para el tope de aportes?',
-    a: `Sí, con media base: la base imponible máxima de aportes del SAC es ${fmtARS(TOPE_SAC, 2)} con el tope vigente de agosto 2026 (la mitad del máximo mensual de ${fmtARS(BASE_IMPONIBLE_MAXIMA_APORTES, 2)}, Ley 24.241). Para liquidaciones de otro mes se usa el tope de ese período.`,
+    a: `Para la cuota semestral completa, en ${SIPA_VIGENTE.label.toLowerCase()} la base máxima de aportes del SAC es ${fmtARS(TOPE_SAC, 2)}, la mitad del máximo mensual de ${fmtARS(BASE_IMPONIBLE_MAXIMA_APORTES, 2)}. Para otro mes se usa el tope de ese período.`,
   },
   {
     q: '¿Puedo usar estos datos en mi web, nota o trabajo?',
@@ -237,7 +238,7 @@ const schema = {
               </tr>
               <tr>
                 <td data-label="Regla">Tope de aportes</td>
-                <td data-label="Detalle" class="td-text">Base imponible máxima de {fmtARS(TOPE_SAC, 2)} para el SAC (media base mensual de la Ley 24.241, valor agosto 2026)</td>
+                <td data-label="Detalle" class="td-text">Base imponible máxima de {fmtARS(TOPE_SAC, 2)} para la cuota semestral completa (media base mensual de {SIPA_VIGENTE.label.toLowerCase()})</td>
               </tr>
             </tbody>
           </table>
@@ -402,7 +403,7 @@ LCT arts. 121-123 · Ley 27.073 · Licencia CC-BY 4.0</code></pre>
         <ul>
           <li>Ley de Contrato de Trabajo (20.744), arts. 121 a 123 y 128 — fórmula, proporcionalidad y plazos de pago.</li>
           <li>Ley 27.073 — fechas de pago del SAC (30 de junio y 18 de diciembre).</li>
-          <li>Ley 24.241, art. 9 y Resolución ANSES 139/2026 — base imponible máxima de aportes (el SAC topea a media base). Ver <a href="/datos-topes-sipa-2026">datos de topes SIPA 2026</a>.</li>
+          <li>Ley 24.241, art. 9 y <a href={SIPA_VIGENTE.source}>ANSES, {SIPA_VIGENTE.rule}</a> — base imponible máxima de {SIPA_VIGENTE.label.toLowerCase()}. El <a href="https://www.argentina.gob.ar/normativa/nacional/decreto-433-1994-10844/actualizacion">Decreto 433/1994</a> establece la media base para cada cuota semestral completa. Ver <a href="/datos-topes-sipa-2026">datos de topes SIPA 2026</a>.</li>
         </ul>
       </section>
     </article>
