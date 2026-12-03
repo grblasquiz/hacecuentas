@@ -674,7 +674,7 @@ export const JOURNEYS: Record<string, InstitutionalJourney> = {
           "Liquidá sueldo y recibo, y pagá los conceptos mensuales en sus vencimientos.",
         actions: [
           "Revisá escala vigente y adicionales.",
-          "Generá y entregá recibo.",
+          "Elegí a la persona en el portal y abrí Generar recibo de sueldo. Revisá y confirmá o corregí el SAC y los adicionales sugeridos antes de emitir.",
           "Pagá aportes, contribuciones y ART según corresponda.",
         ],
         links: ["portal", "contributions"],
@@ -710,6 +710,11 @@ export const JOURNEYS: Record<string, InstitutionalJourney> = {
       },
     ],
     sources: [
+      {
+        href: "https://servicioscf.arca.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5998",
+        label: "Cómo usar el Recibo Asistido",
+        publisher: "ARCA",
+      },
       {
         href: "https://www.arca.gob.ar/casasparticulares/",
         label: "Portal Casas Particulares",

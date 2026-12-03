@@ -1,3 +1,5 @@
+import { CASAS_ESCALA, CASAS_FUENTE, CASAS_MES, pesosCasas } from './casas-particulares-escala';
+
 type Escala = {
   slug: string;
   title: string;
@@ -89,18 +91,12 @@ export const escalasConvenios: Escala[] = [
   {
     slug: 'casas-particulares',
     title: 'Escala salarial de Casas Particulares',
-    month: 'Noviembre de 2026',
+    month: CASAS_MES,
     description: 'Mínimos por hora y por mes para empleadas domésticas y personal de casas particulares, con y sin retiro.',
     columns: ['Categoría', 'Hora con retiro', 'Hora sin retiro', 'Mes con retiro', 'Mes sin retiro'],
-    rows: [
-      ['Supervisión', '$4.923,44', '$5.339,08', '$614.186,76', '$677.369,70'],
-      ['Tareas específicas', '$4.695,59', '$5.093,82', '$574.828,75', '$633.158,89'],
-      ['Caseros', '—', '$4.447,11', '—', '$562.284,09'],
-      ['Cuidado de personas', '$4.447,11', '$4.918,66', '$562.284,09', '$619.810,80'],
-      ['Tareas generales', '$4.170,52', '$4.447,11', '$511.639,37', '$562.284,09'],
-    ],
-    note: 'La comisión determinó un aumento del 1,6% sobre las bases que fija la resolución. Consultá en el anexo si corresponde el 31% por zona desfavorable. Para estimar aportes y costo total, usá la herramienta del régimen de casas particulares.',
-    source: { name: 'Comisión Nacional de Trabajo en Casas Particulares · anexo 4 rectificado', url: 'https://www.argentina.gob.ar/sites/default/files/infoleg/res7-1-429627.pdf' },
+    rows: CASAS_ESCALA.map(({ label, rates }) => [label, ...rates.map(pesosCasas)]),
+    note: 'Mínimos desde diciembre, con el aumento del 1,6% que fija la resolución. Si realiza tareas de varias categorías, corresponde la principal habitual. El adicional del 31% se aplica en las zonas que indica el anexo.',
+    source: { name: 'Comisión Nacional de Trabajo en Casas Particulares · anexo 5 rectificado', url: CASAS_FUENTE },
     calculator: { label: 'Calcular aportes y costo de personal de casas particulares', href: '/trabajo/contratar-personal-casas-particulares' },
   },
 ];

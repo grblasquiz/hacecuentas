@@ -27,7 +27,7 @@ export const hub: HubData = {
   h1: 'Empleada doméstica: ¿cuánto le pago?',
   lede:
     'El sueldo lo fija la escala de la CNTCP por categoría, por hora y según trabaje con o sin retiro. Encima va lo que pagás vos: aportes y contribuciones a ARCA según las horas semanales, la ART y las provisiones de aguinaldo y vacaciones. Partimos del caso más común y lo ajustás con tus datos.',
-  stamps: ['Actualizado 27-07-2026', 'Ley 26.844 · Escala CNTCP vigente', '5 calculadoras adentro'],
+  stamps: ['Actualizado 03-12-2026', 'Ley 26.844 · Escala CNTCP vigente', 'Aportes según tu volante ARCA'],
 
   resultLabel: 'Lo que te sale por mes (costo total)',
 
@@ -37,12 +37,12 @@ export const hub: HubData = {
     items: [
       {
         id: 'hora-sin-retiro',
-        label: 'Por hora, sin retiro (viene por horas)',
+        label: 'Por hora, sin retiro (vive en la casa)',
         hint: 'El caso más común',
         answer: 'Pagás el valor hora sin retiro de su categoría por las horas trabajadas, más aportes y ART.',
         yes: [
-          'Valor hora de la escala CNTCP de su categoría, en la columna SIN RETIRO (más alta que la de con retiro)',
-          'Mensual estimado = valor hora × horas semanales × 4,33 semanas promedio por mes',
+          'Valor hora de la escala CNTCP de su categoría, en la columna SIN RETIRO',
+          'Presupuesto mensual = valor hora × horas semanales × 52/12; liquidá las horas reales',
           'Aportes y contribuciones a ARCA (ex AFIP) según el tramo de horas semanales que trabaje para vos',
           'Cuota mensual de ART: es obligatoria aunque venga pocas horas',
           'Provisión de aguinaldo (un doceavo del sueldo por mes) y de vacaciones',
@@ -57,18 +57,18 @@ export const hub: HubData = {
       },
       {
         id: 'hora-con-retiro',
-        label: 'Por hora, con retiro (vive en la casa)',
-        hint: 'Personal con retiro / cama adentro',
-        answer: 'El valor hora con retiro es menor que el sin retiro, porque incluye alojamiento y comida.',
+        label: 'Por hora, con retiro (no vive en la casa)',
+        hint: 'Personal con retiro',
+        answer: 'Usá la columna con retiro cuando la persona no vive en el domicilio de trabajo.',
         yes: [
           'Valor hora de la escala CNTCP en la columna CON RETIRO de su categoría',
-          'La diferencia con la columna sin retiro compensa el alojamiento y las comidas',
-          'Aportes a ARCA y ART iguales que en cualquier otra modalidad',
-          'Le corresponde descanso semanal de 35 horas corridas y una pausa nocturna de 9 horas',
+          'La escala fija mínimos distintos por modalidad',
+          'El volante de ARCA incluye ART; no la sumes dos veces',
+          'Le corresponde descanso semanal de 35 horas corridas',
         ],
         warn: [
-          'Los caseros no tienen diferencia de escala entre con y sin retiro: cobran un único valor hora',
-          'El alojamiento y la comida NO se descuentan del sueldo: ya están contemplados en la escala más baja',
+          'Caseros: el anexo publica un único mínimo sin retiro',
+          'La modalidad no permite descontar alojamiento o comida del salario mínimo',
           'La jornada no puede superar 8 horas diarias ni 48 semanales, con o sin retiro',
         ],
         plazo: 'el descanso semanal es de 35 horas corridas, desde el sábado a las 13 hasta el lunes a la misma hora, salvo pacto en contrario.',
@@ -80,8 +80,8 @@ export const hub: HubData = {
         answer: 'El sueldo mensual pactado nunca puede quedar por debajo del piso de la escala CNTCP.',
         yes: [
           'Podés pactar un monto mensual fijo si la jornada es estable',
-          'El control es simple: el mensual pactado tiene que ser igual o mayor al valor hora de escala × horas × 4,33',
-          'Sobre ese mensual se calculan igual el aguinaldo y el día de vacaciones (sueldo ÷ 25)',
+          'En CABA, para más de 24 horas semanales se usa el mensual de escala proporcional a una jornada de 48 horas; fuera de CABA confirmá el criterio local',
+          'La estimación separa el sueldo, la reserva para aguinaldo y el monto que ingreses para vacaciones',
           'Los aportes a ARCA siguen dependiendo de las HORAS semanales, no del monto pactado',
         ],
         warn: [
@@ -149,7 +149,7 @@ export const hub: HubData = {
     },
   ],
   fineprint:
-    'Es una orientación. La escala de la CNTCP y los importes de aportes cambian varias veces al año; verificá el valor vigente antes de liquidar.',
+    'Es un presupuesto bruto, no un recibo ni una liquidación del sueldo neto. Ingresá el pago de ARCA (con ART) del período. Confirmá el valor vigente y posibles retenciones antes de liquidar.',
 
   chart: {
     type: 'stacked',
@@ -163,7 +163,7 @@ export const hub: HubData = {
   faq: [
     {
       q: '¿Cuánto se le paga por hora a una empleada doméstica en 2026?',
-      a: 'Depende de la categoría y de si trabaja con o sin retiro. La escala la fija la Comisión Nacional de Trabajo en Casas Particulares (CNTCP) y se actualiza varias veces al año: la calculadora de arriba usa el valor hora vigente de cada categoría, con tareas generales como caso base y supervisión como el más alto. El valor sin retiro siempre es mayor que el de con retiro.',
+      a: 'Depende de la categoría y de si trabaja con o sin retiro. La escala la fija la Comisión Nacional de Trabajo en Casas Particulares (CNTCP) y se actualiza varias veces al año: la calculadora de arriba usa el valor hora vigente de cada categoría, con tareas generales como caso base y supervisión como el más alto. Usa el anexo 5 rectificado de diciembre de 2026; para caseros el anexo sólo informa la modalidad sin retiro.',
     },
     {
       q: '¿Por qué el valor hora sin retiro es más alto que el de con retiro?',
@@ -171,19 +171,19 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánto pago de aportes por una empleada de casas particulares?',
-      a: 'No es un porcentaje del sueldo. Son importes fijos mensuales por tramo de horas semanales: menos de 12 hs, de 12 a menos de 16 hs, y 16 hs o más. A eso se le suma la cuota de ART, que es obligatoria desde la primera hora. Con 16 hs semanales o más el aporte le da obra social plena y cómputo jubilatorio completo.',
+      a: 'No es un porcentaje del sueldo. Son importes fijos mensuales por tramo de horas semanales: menos de 12 hs, de 12 a menos de 16 hs, y 16 hs o más. El importe total del volante de ARCA incluye ART. Revisá el período y la situación de la persona antes de usar un importe de referencia.',
     },
     {
       q: '¿Cuál es el costo total real de tener empleada doméstica registrada?',
-      a: 'Sueldo de bolsillo + aportes y contribuciones a ARCA + cuota de ART + la provisión mensual del aguinaldo (un doceavo del sueldo) + la provisión de las vacaciones pagas. Con pocas horas semanales, esa mochila puede sumar entre un 15% y un 30% por encima del sueldo; con jornada completa pesa proporcionalmente menos.',
+      a: 'Para presupuestar, separá la remuneración bruta, el pago ARCA que incluye ART, una reserva mensual para aguinaldo y el monto que decidas prever para vacaciones o reemplazo. Para liquidar el costo y el neto reales, usá tu recibo y no cuentes dos veces los aportes retenidos.',
     },
     {
       q: '¿Cuántos días de vacaciones le corresponden?',
-      a: 'Según el art. 30 de la ley 26.844: 14 días corridos con menos de 5 años de antigüedad, 21 días de 5 a 10, 28 días de 10 a 20 y 35 días con más de 20. El día de vacaciones se paga a razón del sueldo mensual dividido 25, así que vale más que un día común. Con menos de 6 meses trabajados en el año, se liquida 1 día por cada 20 trabajados.',
+      a: 'El art. 29 de la Ley 26.844 prevé 14 días corridos para más de 6 meses y hasta 5 años, 21 para más de 5 y hasta 10, 28 para más de 10 y hasta 20 y 35 para más de 20. El art. 30 exige la regularidad allí prevista; cuando no se cumple, corresponde un día por cada 20 de trabajo efectivo. Se pagan antes de comenzar (art. 32).',
     },
     {
       q: '¿Cómo le pago el aguinaldo?',
-      a: 'El art. 39 de la ley 26.844 le da el mismo SAC que la LCT: el 50% del mejor sueldo mensual del semestre, proporcional al tiempo trabajado, en dos cuotas (junio y diciembre). Conviene provisionar un doceavo del sueldo todos los meses para no comerse el bache. El detalle del cálculo está en el hub de aguinaldo.',
+      a: 'Los arts. 26 a 28 de la Ley 26.844 fijan el 50% de la mayor remuneración mensual devengada en el semestre y prevén el proporcional si termina el contrato. Las cuotas se pagan en la última jornada laboral de junio y de diciembre. Un doceavo del sueldo actual sirve sólo como reserva aproximada, no como liquidación.',
     },
     {
       q: '¿Cómo cobra una niñera por hora nocturna o de fin de semana?',
@@ -203,7 +203,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Tengo que pagar ART si viene sólo unas horas por semana?',
-      a: 'Sí. La cobertura de riesgos del trabajo es obligatoria para todo el personal de casas particulares desde la primera hora contratada, sin mínimo de jornada. La cuota la fija cada aseguradora, por eso en la calculadora es un campo editable y no un número fijo.',
+      a: 'Sí. La cobertura de riesgos del trabajo es obligatoria para todo el personal de casas particulares desde la primera hora contratada, sin mínimo de jornada. Usá el total que muestra ARCA para tu período, con ART incluida, sin volver a sumarla.',
     },
   ],
 
@@ -222,7 +222,7 @@ export const hub: HubData = {
     },
     {
       name: 'Comisión Nacional de Trabajo en Casas Particulares (CNTCP) — escala salarial vigente por categoría y zona',
-      url: 'https://www.argentina.gob.ar/trabajo/casasparticulares',
+      url: 'https://www.argentina.gob.ar/sites/default/files/infoleg/res7-2-430250.pdf',
       publisher: 'Ministerio de Capital Humano',
     },
     {
@@ -245,7 +245,7 @@ export const hub: HubData = {
     '/calculadora-aportes-empleada-domestica-casas-particulares-empleador',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-03',
   audience: 'AR',
 };
 
