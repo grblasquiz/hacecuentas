@@ -10,14 +10,15 @@ const maxYear = generations[generations.length - 1].hasta;
   <header class="hero"><div class="wrap"><p><a href="/fechas">Fechas</a> / Generaciones</p><span class="eyebrow">Clasificación generacional</span><h1>Generaciones por edad y año de nacimiento en 2026</h1><p class="lead">Descubrí tu generación, la edad que cumplís en 2026 y si naciste en un año frontera. Los rangos son convenciones de investigación, no etiquetas de personalidad.</p><p><a href="#gen-title">Calcular mi generación</a> · <a href="#tabla-generaciones">Ver tabla de años y edades</a></p></div></header>
   <section class="wrap calculator" aria-labelledby="gen-title"><div><span class="eyebrow">Calculadora</span><h2 id="gen-title">Calculá tu generación</h2>
     <label for="gen-mode">Buscar por</label>
-    <select id="gen-mode"><option value="nacimiento">Año de nacimiento</option><option value="edad">Edad que cumplís en 2026</option></select>
+    <select id="gen-mode"><option value="nacimiento">Año de nacimiento</option><option value="edad">Edad actual</option></select>
     <label for="gen-year" id="gen-label">Año de nacimiento</label>
     <input id="gen-year" type="number" inputmode="numeric" min={minYear} max={maxYear} step="1" value="1990" aria-describedby="gen-help gen-error">
-    <p id="gen-help">Con el año de nacimiento, mostramos la edad antes y después del cumpleaños.</p><p id="gen-error" role="alert"></p></div><section class="result" aria-live="polite" aria-atomic="true"><p>Según la clasificación adoptada</p><output id="gen-name">Millennial</output><p id="gen-range">1981–1996</p><div class="stats"><div><span>Edad durante 2026</span><strong id="gen-age">35 o 36 años</strong></div><div><span>Posición</span><strong id="gen-position">Año 10 de 16</strong></div></div><p class="boundary" id="gen-boundary"></p><button id="gen-share" type="button">Compartir resultado</button><p id="gen-share-status" role="status"></p></section></section>
+    <label id="gen-birthday-choice" hidden><input id="gen-birthday-pending" type="checkbox"> Todavía no cumplí años en {currentYear}</label>
+    <p id="gen-help">Con el año de nacimiento, mostramos la edad antes y después del cumpleaños.</p><p id="gen-error" role="alert"></p></div><section class="result" aria-live="polite" aria-atomic="true"><p>Según la clasificación adoptada</p><output id="gen-name">Millennial</output><p id="gen-range">1981–1996</p><p id="gen-birth-year" hidden></p><div class="stats"><div><span id="gen-age-caption">Edad durante {currentYear}</span><strong id="gen-age">35 o 36 años</strong></div><div><span>Posición</span><strong id="gen-position">Año 10 de 16</strong></div></div><p class="boundary" id="gen-boundary"></p><button id="gen-share" type="button">Compartir resultado</button><p id="gen-share-status" role="status"></p></section></section>
   <section class="wrap"><header class="section-head"><span class="eyebrow">Tabla completa</span><h2 id="tabla-generaciones">Generaciones por año y edad en 2026</h2><p>Los cortes de Silenciosa, Boomers, X y Millennials siguen a Pew, que ubica el inicio de Z en 1997. Para esta tabla usamos Z hasta 2012 y Alpha desde 2013; McCrindle, en cambio, define Alpha desde 2010. Beta sigue su propuesta 2025–2039.</p></header><div class="table"><table><thead><tr><th scope="col">Generación</th><th scope="col">Años</th><th scope="col">Edad que cumplen en 2026</th><th scope="col">Fuente adoptada</th></tr></thead><tbody>{generations.map((g,i)=>(<tr><th scope="row">{g.nombre}</th><td>{g.desde}–{g.hasta}</td><td>{Math.max(0,currentYear-g.hasta)}–{Math.max(0,currentYear-g.desde)} años</td><td>{i<4?'Pew Research Center':i<6?'Convención adoptada aquí':'Propuesta de McCrindle'}</td></tr>))}</tbody></table></div><p class="note">Antes del cumpleaños, la edad es un año menor. En Beta se muestran solo quienes ya nacieron hasta 2026; los años posteriores son una proyección de la clasificación.</p></section>
   <section class="wrap content" aria-labelledby="gen-ejemplos">
     <h2 id="gen-ejemplos">Qué generación soy: ejemplos por año de nacimiento</h2>
-    <p>Si cumplís 30 en 2026, naciste en 1996 y esta tabla te ubica como Millennial. Si cumplís 29, naciste en 1997 y pertenecés a la Generación Z. Si tu cumpleaños todavía no pasó, sumá uno a tu edad de hoy antes de usar el modo por edad.</p>
+    <p>Si hoy tenés 29 años en 2026, el cumpleaños puede cambiar el resultado. Si ya cumpliste, naciste en 1997 y sos de la Generación Z. Si todavía no cumpliste, naciste en 1996 y sos Millennial. Elegí «Edad actual» y marcá la casilla si tu cumpleaños todavía no pasó.</p>
     <div class="table"><table><thead><tr><th scope="col">Nacimiento</th><th scope="col">Generación</th><th scope="col">Cumple en 2026</th></tr></thead><tbody>{[1977, 1981, 1990, 1996, 1997, 2005, 2010, 2013].map(year => (<tr><th scope="row">{year}</th><td>{generations.find(g => year >= g.desde && year <= g.hasta)?.nombre}</td><td>{currentYear - year} años</td></tr>))}</tbody></table></div>
     <p>Por ejemplo, en 2026 alguien nacido en 2005 tiene 20 años antes de su cumpleaños y 21 después, y pertenece a Z con el rango de esta página. Si naciste cerca de un límite, consultá también la explicación de las diferencias entre fuentes.</p>
   </section>
@@ -29,6 +30,7 @@ const maxYear = generations[generations.length - 1].hasta;
   const get = (id) => generationRoot.querySelector('#' + id);
   const input = get('gen-year');
   const mode = get('gen-mode');
+  const birthdayPending = get('gen-birthday-pending');
   const share = get('gen-share');
   const status = get('gen-share-status');
   const resultFields = ['gen-name', 'gen-range', 'gen-age', 'gen-position', 'gen-boundary'];
@@ -37,19 +39,27 @@ const maxYear = generations[generations.length - 1].hasta;
     return mode.value === 'edad';
   }
 
+  function flipAgeAndYear(value) {
+    return currentYear - value - Number(birthdayPending.checked);
+  }
+
   function update() {
     const byAge = isAgeMode();
+    const maxAge = flipAgeAndYear(minYear);
+    input.max = String(byAge ? maxAge : maxYear);
     const value = input.valueAsNumber;
-    const year = byAge ? currentYear - value : value;
+    const year = byAge ? flipAgeAndYear(value) : value;
     const generation = GENS.find(({ desde, hasta }) => year >= desde && year <= hasta);
     const valid = Number.isInteger(value) && generation && (!byAge || value >= 0);
     input.setAttribute('aria-invalid', String(!valid));
     share.disabled = !valid;
     status.textContent = '';
+    get('gen-age-caption').textContent = byAge ? 'Edad actual' : `Edad durante ${currentYear}`;
+    get('gen-birth-year').hidden = !(byAge && valid);
 
     if (!valid) {
       get('gen-error').textContent = byAge
-        ? `Ingresá una edad entera entre 0 y ${currentYear - minYear}.`
+        ? `Ingresá una edad entera entre 0 y ${maxAge}.`
         : `Ingresá un año entero entre ${minYear} y ${maxYear}.`;
       for (const id of resultFields) get(id).textContent = '—';
       return;
@@ -59,7 +69,9 @@ const maxYear = generations[generations.length - 1].hasta;
     const age = currentYear - year;
     get('gen-name').textContent = generation.nombre;
     get('gen-range').textContent = `${generation.desde}–${generation.hasta}`;
-    get('gen-age').textContent = age < 0 ? 'Todavía no nació' : age === 0 ? '0 años' : `${age - 1} o ${age} años`;
+    get('gen-birth-year').textContent = byAge ? `Año de nacimiento: ${year}` : '';
+    const ageDuringYear = age < 0 ? 'Todavía no nació' : age === 0 ? '0 años' : `${age - 1} o ${age} años`;
+    get('gen-age').textContent = byAge ? (value === 1 ? '1 año' : `${value} años`) : ageDuringYear;
     get('gen-position').textContent = `Año ${year - generation.desde + 1} de ${generation.hasta - generation.desde + 1}`;
     const near = year - generation.desde <= 1 || generation.hasta - year <= 1;
     get('gen-boundary').textContent = near
@@ -69,12 +81,13 @@ const maxYear = generations[generations.length - 1].hasta;
 
   mode.addEventListener('change', () => {
     const byAge = isAgeMode();
-    const converted = currentYear - input.valueAsNumber;
+    const converted = flipAgeAndYear(input.valueAsNumber);
     input.min = String(byAge ? 0 : minYear);
-    input.max = String(byAge ? currentYear - minYear : maxYear);
-    get('gen-label').textContent = byAge ? `Edad que cumplís en ${currentYear}` : 'Año de nacimiento';
+    input.max = String(byAge ? flipAgeAndYear(minYear) : maxYear);
+    get('gen-label').textContent = byAge ? 'Edad actual' : 'Año de nacimiento';
+    get('gen-birthday-choice').hidden = !byAge;
     get('gen-help').textContent = byAge
-      ? 'Si todavía no cumpliste años este año, sumá uno a tu edad actual.'
+      ? 'Ingresá la edad que tenés hoy.'
       : 'Con el año de nacimiento, mostramos la edad antes y después del cumpleaños.';
     input.value = Number.isInteger(converted) && converted >= Number(input.min) && converted <= Number(input.max)
       ? String(converted)
@@ -82,6 +95,7 @@ const maxYear = generations[generations.length - 1].hasta;
     update();
   });
   input.addEventListener('input', update);
+  birthdayPending.addEventListener('change', update);
   share.addEventListener('click', async () => {
     const text = `${get('gen-name').textContent} · ${get('gen-range').textContent}`;
     const url = new URL('/fechas/generaciones', location.origin).href;
@@ -100,5 +114,8 @@ const maxYear = generations[generations.length - 1].hasta;
   update();
 </script>
 <style>
+.genc #gen-birthday-choice[hidden]{display:none}
+.genc #gen-birthday-choice:not([hidden]){display:flex;align-items:center;gap:.5rem;margin-top:.75rem;font-weight:600}
+.genc #gen-birthday-pending{width:auto;margin:0}
 .genc{--ink:#162641;--muted:#607287;--violet:#7454cf;color:var(--ink)}.genc *{box-sizing:border-box}.genc .wrap{width:min(1050px,calc(100% - 32px));margin:auto}.genc .hero{padding:48px 0 72px;background:linear-gradient(130deg,#f7f9fc,#f3edff)}.genc .hero>div>p:first-child{font-size:.8rem;color:var(--muted)}.genc a{color:#405fc0}.genc .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:850;color:var(--violet)}.genc h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.03;max-width:850px;margin:.7rem 0}.genc .lead{font-size:1.08rem;line-height:1.65;color:var(--muted);max-width:760px}.genc .calculator{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem;margin-top:-30px;background:#fff;border:1px solid #dce2eb;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 20px 55px #17385816}.genc h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.35rem 0 1rem}.genc label{display:block;font-weight:800}.genc input,.genc select{display:block;width:100%;margin-top:.5rem;border:1px solid #cfd7e4;border-radius:10px;padding:.85rem;font:inherit;font-size:1.25rem;font-weight:800}.genc input:focus-visible,.genc select:focus-visible,.genc button:focus-visible,.genc summary:focus-visible{outline:3px solid #27a7b4;outline-offset:2px}.genc #gen-help,.genc #gen-error{font-size:.78rem;line-height:1.5;color:var(--muted)}.genc #gen-error{color:#b42318}.genc select{margin-bottom:1rem}.genc button:disabled{opacity:.55;cursor:not-allowed}.genc .result{background:var(--ink);color:#fff;border-radius:14px;padding:1.4rem}.genc .result>p{color:#c1ccda}.genc output{display:block;font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900}.genc .stats{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;border-top:1px solid #40506a;padding-top:1rem}.genc .stats span{display:block;color:#b9c5d5;font-size:.72rem}.genc .result button{border:0;border-radius:9px;padding:.75rem 1rem;background:#fff;color:var(--violet);font-weight:800}.genc .section-head{padding-top:65px}.genc .section-head p,.genc .content p,.genc .note{color:var(--muted);line-height:1.65}.genc .table{overflow:auto;border:1px solid #dce2eb;border-radius:14px}.genc table{width:100%;border-collapse:collapse;min-width:650px}.genc th,.genc td{text-align:left;padding:.85rem;border-bottom:1px solid #e5e9ef}.genc thead{background:var(--ink);color:#fff}.genc .band{margin-top:65px;padding:55px 0;background:#f3efff}.genc .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}.genc article{background:#fff;border:1px solid #ddd5f4;border-radius:12px;padding:1rem}.genc article h3{margin:.2rem 0}.genc article p{font-size:.82rem;color:var(--muted)}.genc .content{padding-block:60px;max-width:900px}.genc details{border-bottom:1px solid #dce2eb;padding:1rem 0}.genc summary{font-weight:800;cursor:pointer}.genc .source{display:block;border:1px solid #dce2eb;border-radius:10px;padding:.8rem;margin:.5rem 0;text-decoration:none}.genc .source small{display:block;color:var(--muted)}@media(max-width:760px){.genc .calculator{grid-template-columns:1fr}.genc .cards{grid-template-columns:1fr 1fr}}@media(max-width:430px){.genc .stats,.genc .cards{grid-template-columns:1fr}}
 </style>

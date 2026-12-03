@@ -15,7 +15,7 @@ export const hub: HubData = {
   slug: 'fechas/generaciones',
   title: 'Generaciones por edad 2026: ¿de qué generación soy?',
   description:
-    'Descubrí a qué generación pertenecés según tu año de nacimiento. Tabla de generaciones por edad: Baby Boomer, X, Millennial, Z, Alpha y Beta.',
+    'Calculá tu generación con la edad que tenés hoy o con tu año de nacimiento. Tabla de generaciones por edad 2026: Boomers, X, Millennials, Z, Alpha y Beta.',
   silo: 'Fechas',
   siloHref: '/fechas',
 
@@ -89,7 +89,7 @@ export const hub: HubData = {
     warn: [
       'Los cortes varían: Pew ubica el fin de los Millennials en 1996, pero otros institutos lo estiran hasta 1997 o 2000.',
       'Si naciste en el primer o el último año de un tramo sos "cúspide" y solés reconocerte en las dos generaciones vecinas.',
-      'La edad que ves acá es la que cumplís durante 2026: si tu cumpleaños todavía no pasó, hoy tenés un año menos.',
+      'La tabla muestra la edad que cumplís en 2026. Para calcular por edad actual, indicá si tu cumpleaños de este año todavía no pasó.',
       'La esperanza de vida es un promedio del país y del sexo, no una predicción individual: no incorpora tu salud ni tus hábitos.',
     ],
     plazo:
@@ -100,6 +100,7 @@ export const hub: HubData = {
     { q: '¿Qué edad tiene la Generación X en 2026?', a: 'Con el rango 1965–1980, la Generación X cumple entre 46 y 61 años en 2026. Antes del cumpleaños tiene un año menos. Por ejemplo, alguien nacido en 1977 cumple 49 y pertenece a la Generación X según este criterio.' },
     { q: '¿Los Millennials de qué año a qué año son?', a: 'Pew Research Center usa 1981–1996: cumplen entre 30 y 45 años en 2026. Millennial y Generación Y nombran esa misma cohorte. La edad exacta de hoy depende del día y mes de nacimiento.' },
     { q: '¿Qué generación empieza en 1997?', a: 'En la clasificación utilizada aquí, 1997 marca el inicio de la Generación Z. Una persona nacida ese año cumple 29 en 2026. Para este sitio cerramos el tramo en 2012; los cortes de otras fuentes pueden ser diferentes.' },
+    { q: '¿De qué generación soy si tengo 29 años en 2026?', a: 'Si ya cumpliste años en 2026, naciste en 1997 y sos de la Generación Z según esta tabla. Si todavía no cumpliste, naciste en 1996 y sos Millennial. Podés calcularlo con la opción Edad actual.' },
     { q: '¿Si nací en 2010 soy Generación Z o Alpha?', a: 'Depende de la convención: esta tabla usa Z hasta 2012 y Alpha desde 2013 para evitar superposiciones. McCrindle define Alpha desde 2010 hasta 2024. Por eso una persona nacida en 2010, 2011 o 2012 puede aparecer como Z o Alpha según la tabla consultada.' },
     {
       q: '¿De qué generación soy si nací en 1990?',
@@ -192,7 +193,7 @@ export const hub: HubData = {
     '/calculadora-nombre-elfo',
   ],
 
-  lastReviewed: '2026-11-20',
+  lastReviewed: '2026-12-03',
   audience: 'global',
 };
 
