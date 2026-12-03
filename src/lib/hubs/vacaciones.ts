@@ -54,18 +54,18 @@ export const hub: HubData = {
         id: 'maternidad',
         label: 'Licencia por maternidad',
         hint: '90 días · Art. 177',
-        answer: 'Son 90 días corridos pagados por ANSES, no por el empleador.',
+        answer: 'Son 90 días corridos de licencia. La asignación se tramita ante ANSES si cumplís los requisitos.',
         yes: [
           '90 días corridos: 45 antes y 45 después del parto',
-          'Podés optar por reducir el tramo previo a 30 días y pasar 60 al posterior',
-          'Lo paga ANSES como asignación por maternidad, equivalente al bruto',
+          'En la LCT podés optar por un mínimo de 10 días antes y pasar el resto al posparto',
+          'Para casas particulares, el mínimo previo es 30 días (art. 39, Ley 26.844)',
           'Al reintegrarte tenés 1 hora diaria de lactancia (o 2 descansos de media hora) por un año (Art. 179)',
         ],
         warn: [
           'Hay que notificar el embarazo de forma fehaciente y presentar certificado con fecha probable de parto',
           'Terminada la licencia podés optar por la excedencia de 3 a 6 meses, sin goce de sueldo',
         ],
-        plazo: 'el tramo previo no puede bajar de 30 días: es piso legal, no negociable.',
+        plazo: 'el mínimo previo es de 10 días en la LCT y de 30 días en casas particulares.',
       },
       {
         id: 'paternidad',
@@ -135,12 +135,13 @@ export const hub: HubData = {
     },
     {
       id: 'opcionMaternidad',
-      label: 'Maternidad: cómo repartís los 90 días',
+      label: 'Maternidad (régimen general LCT): cómo repartís los 90 días',
       type: 'select',
       value: '45-45',
       options: [
         { value: '45-45', label: '45 antes + 45 después del parto' },
         { value: '30-60', label: '30 antes + 60 después del parto' },
+        { value: '10-80', label: '10 antes + 80 después del parto (mínimo prenatal LCT)' },
       ],
     },
     {
@@ -214,7 +215,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuántos días de licencia por maternidad y paternidad hay?',
-      a: 'Maternidad: 90 días corridos, 45 antes y 45 después del parto, con opción a reducir el tramo previo a 30 y pasar 60 al posterior (Art. 177). Los paga ANSES como asignación por maternidad. Paternidad: la LCT da apenas 2 días corridos a cargo del empleador (Art. 158 inc. a), aunque muchos convenios llegan a 5 o más.',
+      a: 'Maternidad: son 90 días corridos, normalmente 45 antes y 45 después. En el régimen general (art. 177 LCT) podés optar por un mínimo de 10 días antes del parto y trasladar los restantes al posparto (por ejemplo, 10 + 80). En casas particulares (art. 39, Ley 26.844) el mínimo prenatal es de 30 días (30 + 60). Si cumplís los requisitos, ANSES paga la asignación por maternidad. Por nacimiento de hijo, el art. 158 de la LCT prevé 2 días corridos; el convenio puede ampliar ese plazo.',
     },
     {
       q: '¿Cuántos días de licencia me dan por fallecimiento de un familiar?',
@@ -263,7 +264,7 @@ export const hub: HubData = {
     },
     {
       name: 'Asignación por maternidad — requisitos y duración',
-      url: 'https://www.anses.gob.ar/asignacion-por-maternidad',
+      url: 'https://www.anses.gob.ar/cartilla/asignacion-familiar-por-maternidad',
       publisher: 'ANSES',
     },
   ],
