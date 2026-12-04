@@ -12,13 +12,14 @@ import Footer from '../components/Footer.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ActionCard from '../components/ui/ActionCard.astro';
 import inflacion from '../data/live/inflacion.json';
+import { ANSES_VIGENTE as anses } from '../lib/data/anses-vigente';
 
 const siteUrl = 'https://hacecuentas.com';
 const URL_PAGE = `${siteUrl}/aumento-jubilaciones`;
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const fmtAr = (n: number) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
-const fmtPct = (n: number) => n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+const fmtAr = (n: number) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const fmtPct = (n: number | null) => n === null ? 'Sin dato' : n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
 
 // ---- Serie IPC (INDEC vía cron diario) ----
 // Map 'YYYY-MM' → variación mensual %. Sólo datos publicados: nada de proyecciones.
@@ -40,7 +41,9 @@ const hoyAR = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/A
 const mesActual: Ym = { y: hoyAR.getFullYear(), m0: hoyAR.getMonth() };
 
 // Aumento del mes M = IPC(M-2). null si INDEC todavía no publicó ese IPC.
-const aumentoDe = (ym: Ym): number | null => serieIpc.get(ymKey(ymShift(ym, -2))) ?? null;
+const aumentoDe = (ym: Ym): number | null => ymKey(ym) === anses.mes
+  ? anses.movilidadPct
+  : serieIpc.get(ymKey(ymShift(ym, -2))) ?? null;
 
 // Mes mostrado: el corriente; si el cron quedó rezagado, retrocedemos hasta encontrar dato real.
 let mesMostrado: Ym = mesActual;
@@ -71,30 +74,27 @@ const historial = Array.from({ length: 6 }, (_, i) => ymShift(mesMostrado, -(5 -
   .map((ym) => ({ ym, pct: aumentoDe(ym), ipcDe: ymShift(ym, -2) }))
   .filter((h) => h.pct !== null) as { ym: Ym; pct: number; ipcDe: Ym }[];
 
-// ---- Haber mínimo ----
-// Ancla oficial: agosto 2026 = $419.734,71 bruta (ANSES, aumento +1,89% = IPC junio).
-// Con bono de $70.000: $489.734,71. Haber máximo agosto 2026: $2.824.695.
-// Encadenamos hacia adelante SOLO con IPC ya publicado: haber(M) = haber(M-1) × (1 + IPC(M-2)/100).
-const ANCLA_HABER_MIN: { ym: Ym; valor: number } = { ym: { y: 2026, m0: 7 }, valor: 419735 };
-const BONO_MINIMA = 70000; // bono por decreto para haberes hasta la mínima (se renueva mes a mes)
-const HABER_MAXIMO_AGO = 2824695; // haber máximo agosto 2026 (ANSES)
-
-let haberMinMes: Ym = ANCLA_HABER_MIN.ym;
-let haberMin = ANCLA_HABER_MIN.valor;
-while (ymKey(haberMinMes) < ymKey(mesMostrado)) {
-  const sig = ymShift(haberMinMes, 1);
-  const pct = aumentoDe(sig);
-  if (pct === null) break; // sin dato real no proyectamos
-  haberMin = haberMin * (1 + pct / 100);
-  haberMinMes = sig;
-}
-haberMin = Math.round(haberMin);
-const haberMinEsDelMes = ymKey(haberMinMes) === ymKey(mesMostrado);
+// Los haberes y el bono se publican por mes, no se reconstruyen con IPC redondeado.
+const haberesMesActual = anses.mes === ymKey(mesActual);
+const bonoConfirmado = haberesMesActual && anses.bonoMaximo > 0 && !!anses.bonoFuenteUrl;
+const bonoTotal = Math.round((anses.haberMinimo + anses.bonoMaximo) * 100) / 100;
+const calendarioDiciembre = {
+  mes: '2026-12',
+  url: 'https://www.argentina.gob.ar/sites/default/files/infoleg/res349-12-420270.pdf',
+  pnc:    [9, 9, 10, 10, 11, 11, 11, 11, 11, 11],
+  primer: [9, 10, 11, 14, 15, 15, 15, 16, 16, 16],
+  mayor:  [17, 17, 18, 18, 21, 21, 22, 22, 23, 23],
+};
+const calendarioActual = ymKey(mesActual) === calendarioDiciembre.mes;
+const resumenCalendario = 'En diciembre de 2026, las PNC del anexo tienen inicio del 9 al 11, el primer intervalo SIPA del 9 al 16 y el intervalo superior del 17 al 23, según la terminación del DNI. El calendario SIPA incluye la segunda cuota del aguinaldo. Consultá en mi ANSES cuál es tu fecha.';
+const textoBono = bonoConfirmado
+  ? `Para ${anses.periodo}, el bono extraordinario es de hasta ${fmtAr(anses.bonoMaximo)} para quienes reúnen los requisitos. Una jubilación mínima con bono completo suma ${fmtAr(bonoTotal)} antes de aguinaldo y descuentos. El bono es separado del haber y no integra el aguinaldo.`
+  : 'El bono no forma parte de la movilidad ni del aguinaldo. Verificá si se publicó un decreto para el mes corriente: el importe del mes anterior no se traslada automáticamente.';
 
 const faqItems = [
   {
     q: '¿Cuánto aumentan las jubilaciones este mes?',
-    a: `El aumento de ${ymLabel(mesMostrado)} es del ${fmtPct(aumentoMes ?? 0)}, igual a la inflación (IPC) de ${ymLabel(ipcBaseMes)} publicada por INDEC. Desde el DNU 274/2024 la movilidad es mensual y automática: cada mes los haberes suben según el IPC de dos meses atrás.`
+    a: `El aumento de ${ymLabel(mesMostrado)} es del ${fmtPct(aumentoMes)}, igual a la inflación (IPC) de ${ymLabel(ipcBaseMes)} publicada por INDEC. Desde el DNU 274/2024 la movilidad es mensual y automática: cada mes los haberes suben según el IPC de dos meses atrás.`
   },
   {
     q: '¿Cómo se calcula el aumento de las jubilaciones en Argentina?',
@@ -106,15 +106,15 @@ const faqItems = [
   },
   {
     q: '¿Cuál es el haber mínimo jubilatorio hoy?',
-    a: `El haber mínimo de ${ymLabel(haberMinMes)} es de aproximadamente ${fmtAr(haberMin)} brutos. Con el bono de ${fmtAr(BONO_MINIMA)} que se viene renovando por decreto para quienes cobran hasta la mínima, el ingreso llega a unos ${fmtAr(haberMin + BONO_MINIMA)}. El valor exacto lo confirma ANSES en cada liquidación; sobre el haber se descuenta la obra social (3% a 6%).`
+    a: `${haberesMesActual ? 'Para el mes corriente' : 'Como última referencia oficial'}, en ${anses.periodo} el haber mínimo bruto es ${fmtAr(anses.haberMinimo)} y el máximo es ${fmtAr(anses.haberMaximo)}, según ${anses.fuente}. ${textoBono}`
   },
   {
     q: '¿El bono para las jubilaciones mínimas sigue vigente?',
-    a: `El bono previsional (${fmtAr(BONO_MINIMA)} de referencia) no forma parte de la movilidad: se renueva mes a mes por decreto para los haberes más bajos y es decreciente hasta desaparecer cerca de la mínima más el bono. Además, el bono no genera aguinaldo, porque no integra el haber. Conviene verificar cada mes en ANSES si fue renovado y por qué monto.`
+    a: textoBono
   },
   {
     q: '¿Las pensiones, la PUAM y las no contributivas también aumentan?',
-    a: 'Sí. La movilidad mensual por IPC se aplica a todos los beneficios del sistema: jubilaciones ordinarias y con moratoria, pensiones por fallecimiento e invalidez, PBU, PUAM (equivale al 80% del haber mínimo) y pensiones no contributivas. También arrastra a los valores que se actualizan por movilidad, como las escalas del monotributo.'
+    a: 'Sí. La movilidad mensual por IPC se aplica a todos los beneficios del sistema: jubilaciones ordinarias y con moratoria, pensiones por fallecimiento e invalidez, PBU, PUAM y pensiones no contributivas. La PUAM equivale al 80% del haber mínimo.'
   },
   {
     q: '¿Cada cuánto aumentan las jubilaciones?',
@@ -125,12 +125,8 @@ const faqItems = [
     a: 'Porque INDEC publica el IPC de cada mes a mediados del mes siguiente, y ANSES necesita ese dato con anticipación para liquidar los haberes. Por eso el aumento de cada mes replica la inflación de dos meses antes: es el último dato disponible al momento de liquidar.'
   },
   {
-    q: '¿Cuánto cobra un jubilado con la mínima en agosto 2026?',
-    a: 'En agosto 2026, con el aumento del 1,89% (IPC de junio), la jubilación mínima queda en $419.734,71 bruta. Sumando el bono de $70.000 que se renueva por decreto, el ingreso llega a $489.734,71. El haber máximo del sistema es de $2.824.695 y la PUAM, equivalente al 80% de la mínima, ronda los $335.788 más el bono.'
-  },
-  {
-    q: '¿Cuándo cobran los jubilados en agosto 2026?',
-    a: 'ANSES paga a los jubilados que cobran hasta la mínima desde la segunda semana de agosto: del lunes 10 al lunes 24, según la terminación del DNI (el feriado del 17 de agosto corre el cronograma). Quienes superan la mínima cobran del martes 25 al lunes 31. La AUH se paga entre el 10 y el 21 de agosto.'
+    q: '¿Cuándo cobran las jubilaciones y pensiones?',
+    a: calendarioActual ? resumenCalendario : 'Los días dependen del grupo de pago y de la terminación del DNI. Consultá tu fecha en mi ANSES; no se repiten automáticamente los días de un mes anterior.'
   },
   {
     q: '¿Qué hago si mi jubilación no refleja el aumento?',
@@ -146,7 +142,7 @@ const schema = {
       '@id': URL_PAGE,
       url: URL_PAGE,
       name: 'Aumento de jubilaciones: cuánto suben los haberes este mes (movilidad por IPC)',
-      description: `Aumento de jubilaciones de ${ymLabel(mesMostrado)}: ${fmtPct(aumentoMes ?? 0)} por movilidad mensual (IPC de ${ymLabel(ipcBaseMes)}, DNU 274/2024). Haber mínimo, bono y próximos aumentos.`,
+      description: `Aumento de jubilaciones de ${ymLabel(mesMostrado)}: ${fmtPct(aumentoMes)} por movilidad mensual (IPC de ${ymLabel(ipcBaseMes)}, DNU 274/2024). Haber mínimo, bono y próximos aumentos.`,
       isPartOf: { '@id': `${siteUrl}/#website` },
       inLanguage: 'es-AR',
       datePublished: '2026-04-16',
@@ -171,8 +167,8 @@ const schema = {
   ],
 };
 
-const title = `Aumento jubilaciones ${ymLabel(mesMostrado)}: ${fmtPct(aumentoMes ?? 0)} — haber mínimo y movilidad | Hacé Cuentas`;
-const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes ?? 0)} en ${ymLabel(mesMostrado)} (IPC de ${ymLabel(ipcBaseMes)}, movilidad mensual DNU 274/2024). Haber mínimo actualizado, bono, tabla de últimos aumentos y cuándo se define el próximo.`;
+const title = `Aumento jubilaciones ${ymLabel(mesMostrado)}: ${fmtPct(aumentoMes)} — haber mínimo y movilidad | Hacé Cuentas`;
+const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabel(mesMostrado)} (IPC de ${ymLabel(ipcBaseMes)}, movilidad mensual DNU 274/2024). Haber mínimo actualizado, bono, tabla de últimos aumentos y cuándo se define el próximo.`;
 ---
 <Layout title={title} description={description} canonical="/aumento-jubilaciones" schema={schema} audience="AR">
   <Header slot="header" />
@@ -191,7 +187,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes ?? 0)} en ${y
       <h1>Aumento de jubilaciones: cuánto suben los haberes este mes</h1>
       <p class="lead">
         Las jubilaciones y pensiones se actualizan <strong>todos los meses</strong> por la inflación de dos meses atrás (movilidad por IPC, DNU 274/2024).
-        En <strong>{ymLabel(mesMostrado)}</strong> el aumento es del <strong>{fmtPct(aumentoMes ?? 0)}</strong>, el IPC de {ymLabel(ipcBaseMes)} publicado por INDEC.
+        En <strong>{ymLabel(mesMostrado)}</strong> el aumento es del <strong>{fmtPct(aumentoMes)}</strong>, el IPC de {ymLabel(ipcBaseMes)} publicado por INDEC.
         Esta página se actualiza sola con cada dato nuevo de inflación.
       </p>
       <div class="hero-meta">
@@ -205,45 +201,63 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes ?? 0)} en ${y
       <div class="highlight-box">
         <div class="highlight-main">
           <div class="highlight-label">Aumento de {ymLabel(mesMostrado)}</div>
-          <div class="highlight-value">{fmtPct(aumentoMes ?? 0)}</div>
+          <div class="highlight-value">{fmtPct(aumentoMes)}</div>
           <div class="highlight-sub">= IPC de {ymLabel(ipcBaseMes)} (movilidad mensual, DNU 274/2024)</div>
         </div>
         <div class="highlight-side">
           <div class="highlight-item">
-            <span class="hl-label">Haber mínimo {haberMinEsDelMes ? ymLabel(haberMinMes) : `(último dato: ${ymLabel(haberMinMes)})`}</span>
-            <span class="hl-value">{fmtAr(haberMin)}</span>
+            <span class="hl-label">Haber mínimo · {anses.periodo}</span>
+            <span class="hl-value">{fmtAr(anses.haberMinimo)}</span>
           </div>
           <div class="highlight-item">
-            <span class="hl-label">Mínima + bono de {fmtAr(BONO_MINIMA)}</span>
-            <span class="hl-value">{fmtAr(haberMin + BONO_MINIMA)}</span>
+            <span class="hl-label">Haber máximo · {anses.periodo}</span>
+            <span class="hl-value">{fmtAr(anses.haberMaximo)}</span>
           </div>
-          <div class="highlight-item">
-            <span class="hl-label">Haber máximo (agosto 2026)</span>
-            <span class="hl-value">{fmtAr(HABER_MAXIMO_AGO)}</span>
-          </div>
+          {bonoConfirmado && <div class="highlight-item">
+            <span class="hl-label">Mínima con bono completo · {anses.periodo}</span>
+            <span class="hl-value">{fmtAr(bonoTotal)}</span>
+          </div>}
         </div>
       </div>
       <p class="table-note">
-        Valores brutos oficiales: en agosto 2026 el aumento es del 1,89% (IPC de junio) y la mínima queda en $419.734,71 bruta
-        ($489.734,71 con el bono de $70.000); el haber máximo llega a $2.824.695. La PUAM equivale al 80% de la mínima.
-        El monto exacto lo confirma ANSES en cada liquidación; el bono se renueva mes a mes por decreto.
+        {!haberesMesActual && 'Últimos haberes oficiales disponibles; no son importes del mes corriente. '}
+        Importes brutos de {anses.periodo}: <a href={anses.fuenteUrl}>{anses.fuente}</a>.
+        {bonoConfirmado && <> {textoBono} <a href={anses.bonoFuenteUrl}>Decreto del bono</a>.</>}
       </p>
     </section>
 
-    <!-- FECHAS DE PAGO AGOSTO 2026 -->
+    <!-- FECHAS DE PAGO -->
     <section class="section">
-      <h2>Cuándo se cobra: fechas de pago de agosto 2026</h2>
-      <div class="next-box">
-        <p>
-          ⏳ <strong>Pago próximo:</strong> los jubilados y pensionados que cobran <strong>hasta la mínima</strong> cobran en agosto
-          desde el <strong>lunes 10 al lunes 24</strong> según la terminación del DNI (el feriado del 17 corre el cronograma);
-          quienes <strong>superan la mínima</strong> cobran del <strong>martes 25 al lunes 31</strong>. La AUH se paga del 10 al 21 de agosto.
+      <h2>{calendarioActual ? 'Cuándo se cobra: fechas de pago de diciembre 2026' : 'Cuándo se cobra: consultá tu fecha'}</h2>
+      {calendarioActual && <>
+        <p>{resumenCalendario}</p>
+        <div class="table-wrap" tabindex="0" aria-label="Tabla de fechas de diciembre por DNI">
+          <table>
+            <caption>Fechas de inicio de pago por terminación de DNI</caption>
+            <thead><tr>
+              <th scope="col">DNI termina en</th>
+              <th scope="col">PNC del anexo</th>
+              <th scope="col">SIPA: primer intervalo</th>
+              <th scope="col">SIPA: intervalo superior</th>
+            </tr></thead>
+            <tbody>
+              {calendarioDiciembre.pnc.map((dia, dni) => (
+                <tr data-dni={dni}>
+                  <th scope="row">{dni}</th>
+                  <td>{dia}/12</td>
+                  <td>{calendarioDiciembre.primer[dni]}/12</td>
+                  <td>{calendarioDiciembre.mayor[dni]}/12</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Fuente: <a href={calendarioDiciembre.url}>ANSES, Resolución 349/2025, Anexo XII</a>.
+          Los intervalos SIPA se aplican a los códigos del anexo; no se determinan mirando el depósito total con bono o aguinaldo.
         </p>
-      </div>
-      <p>
-        Mirá el detalle día por día según tu DNI en el
-        <a href="/calendario-pagos-anses-agosto-2026">calendario de pagos de ANSES de agosto 2026</a>.
-      </p>
+      </>}
+      <p>Consultá tu fecha y liquidación individual en <a href="https://mi.anses.gob.ar/">mi ANSES</a>.</p>
     </section>
 
     <!-- PRÓXIMO AUMENTO -->
@@ -277,7 +291,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes ?? 0)} en ${y
       <div class="formula-note">
         <p><strong>Aumento del mes M = inflación (IPC) del mes M − 2</strong></p>
         <p>
-          Ejemplo: el aumento de {ymLabel(mesMostrado)} ({fmtPct(aumentoMes ?? 0)}) replica el IPC de {ymLabel(ipcBaseMes)}.
+          Ejemplo: el aumento de {ymLabel(mesMostrado)} ({fmtPct(aumentoMes)}) replica el IPC de {ymLabel(ipcBaseMes)}.
           El rezago existe porque INDEC publica el IPC a mediados del mes siguiente y ANSES necesita el dato para liquidar.
         </p>
       </div>
