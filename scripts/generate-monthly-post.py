@@ -12,6 +12,7 @@ Crea src/content/blog/YYYY-MM-informe-financiero-argentina.json
 import json
 import urllib.request
 import ssl
+from html import escape
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -111,14 +112,18 @@ def generate_post():
         inf_table = '<p><em>Datos de inflación no disponibles.</em></p>'
         ultimo_ipc = 0
 
-    # Tabla plazo fijo top 10
+    # Tabla de ofertas, no necesariamente de bancos distintos.
+    pf_issuer_note = ""
     if plazofijo:
         pf_rows = []
         for pf in plazofijo[:10]:
             entidad = pf.get('entidad', '')
+            if entidad.strip().casefold() == 'cocos':
+                entidad = 'Banco Voii S.A. (app de Cocos)'
+                pf_issuer_note = '<p>El <a href="https://cocos.capital/inversiones/plazo-fijo">plazo fijo tradicional de la app de Cocos</a> lo emite Banco Voii S.A.; no es otro banco. La tabla conserva las tasas informadas por la fuente de datos y no confirma que ambas ofertas tengan las mismas condiciones. Verificá la tasa, el monto mínimo y el canal antes de constituirlo.</p>'
             tna = pf.get('tnaClientes', 0) or 0
-            pf_rows.append(f'<tr><td>{entidad}</td><td>{round(tna * 100, 2)}%</td></tr>')
-        pf_table = '<table><thead><tr><th>Banco</th><th>TNA clientes</th></tr></thead><tbody>' + ''.join(pf_rows) + '</tbody></table>'
+            pf_rows.append(f'<tr><td>{escape(entidad)}</td><td>{round(tna * 100, 2)}%</td></tr>')
+        pf_table = '<table><thead><tr><th>Entidad o canal</th><th>TNA clientes</th></tr></thead><tbody>' + ''.join(pf_rows) + '</tbody></table>'
     else:
         pf_table = '<p><em>Datos de plazo fijo no disponibles.</em></p>'
 
@@ -147,15 +152,16 @@ def generate_post():
 {inf_table}
 <p>Si tu ahorro está en pesos, el interés tiene que <strong>superar la inflación</strong> para que realmente rinda. Consultá nuestro <a href="/inflacion-argentina">hub de inflación argentina</a> para ver cuánto perdió tu dinero.</p>
 
-<h2 id="plazo-fijo">Plazo fijo: top 10 bancos</h2>
+<h2 id="plazo-fijo">Plazo fijo: tasas de referencia</h2>
 <p>Tasas TNA de plazo fijo tradicional a 30 días al {today.day} de {mes_es} de {today.year}:</p>
 {pf_table}
-<p>Para simular tu rendimiento exacto con esta tasa, usá el <a href="/inversiones/plazo-fijo">hub de plazo fijo</a>. Comparalo con la inflación: si la TNA mensual equivalente es <em>menor</em> al IPC, tu dinero pierde poder adquisitivo aunque el saldo nominal crezca.</p>
+{pf_issuer_note}
+<p>Para simular tu rendimiento exacto con esta tasa, usá el <a href="/inversiones/plazo-fijo">hub de plazo fijo</a>. Comparalo con la inflación: si el rendimiento efectivo del período es <em>menor</em> al IPC, tu dinero pierde poder adquisitivo aunque el saldo nominal crezca.</p>
 
 <h2 id="recomendaciones">Qué hacer con tus pesos este mes</h2>
 <p>Regla pragmática para el contexto actual:</p>
 <ol>
-<li><strong>Fondo de emergencia</strong> en pesos, plazo fijo corto (30 días) o FCI money market. Debe cubrir 3-6 meses de gastos.</li>
+<li><strong>Fondo de emergencia:</strong> mantené disponible la plata que podrías necesitar de un día para otro. Un <a href="https://www.bcra.gob.ar/plazos-fijos-tipos-plazos-y-rentabilidad/">plazo fijo tradicional</a> a 30 días no se puede cancelar antes del vencimiento; reservá esa opción para plata que puedas dejar inmovilizada. Si evaluás un FCI money market, verificá el plazo y el horario de rescate, incluidos los fines de semana y feriados.</li>
 <li><strong>Ahorro de mediano plazo</strong> en dólar MEP (100% legal vía cuenta comitente). No es inversión, es cobertura anti-inflación.</li>
 <li><strong>Ahorro de largo plazo</strong> en CEDEARs o ONs en USD. Diversificar emisores (YPF, Pampa, Telecom) baja el riesgo.</li>
 <li><strong>Nunca</strong> dejar todo en pesos en caja de ahorro a tasa 0. Es el peor escenario.</li>
