@@ -41,6 +41,12 @@ const ecuadorIncrease = ECUADOR_SBU_2027.amount - ECUADOR_2026.sbu;
 const ecuadorIncreaseShare = new Intl.NumberFormat('es-EC', { style: 'percent', maximumFractionDigits: 2 })
   .format(ecuadorIncrease / ECUADOR_2026.sbu);
 
+export const MEXICO_SM2027_SESSION = {
+  date: '2026-11-26',
+  label: '26 de noviembre de 2026',
+  source: 'https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-se-instala-en-sesion-permanente-para-definir-los-salarios-minimos-de-2027',
+} as const;
+
 export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
   mexico: {
     pais: 'México', audience: 'MX',
@@ -48,14 +54,14 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     slug2026: '/mx/datos-salario-minimo-mexico-2026',
     nombreDelMinimo: 'salario mínimo',
     vigenteHoy: '$315,04 diarios (zona general) · $440,87 (ZLFN)',
-    vigenteDetalle: 'Resolución CONASAMI publicada en el DOF el 9-dic-2025, vigente desde el 1-ene-2026. Equivalente mensual: ~$9.577 (factor 30,4).',
-    estado2027: 'El monto 2027 NO está definido: CONASAMI lo anuncia en diciembre de 2026 y rige desde el 1 de enero de 2027.',
-    definicion: 'Diciembre de 2026 (anuncio CONASAMI + publicación en el DOF); vigencia desde el 1-ene-2027.',
+    vigenteDetalle: 'La resolución publicada en el DOF el 9 de diciembre de 2025 fija equivalentes de $9.582,47 mensuales en zona general y $13.409,80 en la Zona Libre de la Frontera Norte. Rige desde el 1 de enero de 2026.',
+    estado2027: `La CONASAMI instaló la sesión permanente el ${MEXICO_SM2027_SESSION.label}. El monto de 2027 sigue pendiente.`,
+    definicion: 'El Consejo de Representantes fija los nuevos montos y su resolución se publica en el DOF. El boletín indica vigencia a partir del 1 de enero de 2027.',
     mecanismo: 'Lo fija el Consejo de Representantes de la CONASAMI (gobierno + sector obrero + sector empresarial), en general por consenso. La fórmula reciente combina un monto fijo de recuperación (MIR) más un porcentaje: para 2026 fue MIR de $17,01 + 6,5% en la zona general (total +13%) y +5% en la ZLFN.',
     cronograma: [
-      { fecha: 'may–nov 2026', hito: 'CONASAMI elabora estudios técnicos (canasta básica LPIU, inflación, empleo) y negocia con los sectores' },
-      { fecha: 'nov–dic 2026', hito: 'Propuestas públicas de los sectores; el Consejo de Representantes vota la resolución' },
-      { fecha: '~primera quincena de dic 2026', hito: 'Anuncio oficial y publicación de la resolución en el DOF' },
+      { fecha: '6 de noviembre de 2026', hito: 'Se informó que la Comisión Consultiva entregó su informe al Consejo de Representantes.' },
+      { fecha: MEXICO_SM2027_SESSION.label, hito: 'El Consejo se instaló en sesión permanente para deliberar sobre las propuestas salariales.' },
+      { fecha: 'Fecha por confirmar', hito: 'Acuerdo sobre los montos y publicación de la resolución en el DOF.' },
       { fecha: '1-ene-2027', hito: 'Entra en vigor el salario mínimo 2027' },
     ],
     historico: [
@@ -69,14 +75,15 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
       { anio: '2026', valor: '$315,04 / ZLFN $440,87', detalle: '+13% general · +5% ZLFN' },
     ],
     queSeSabe: [
-      'Compromiso explícito del gobierno de Sheinbaum: que al cierre del sexenio (2030) el mínimo alcance para 2,5 canastas básicas (hoy cubre ~1,7). Eso implica aumentos de doble dígito o cercanos cada año hasta 2030.',
-      'Proyecciones de prensa (IDC, con base en criterios económicos del gobierno) estiman ~7% para 2027 (≈$332–337 diarios), pero los aumentos reales vienen superando esas proyecciones: para 2026 también se proyectaba menos y terminó en 13%.',
-      'El aumento de la zona general y el de la ZLFN pueden diferir (2026: 13% vs 5%): la franja fronteriza ya cumple la meta de canastas.',
+      'La Dirección Técnica presentó su informe anual sobre la economía al Consejo. El boletín lo identifica como insumo para deliberar.',
+      'El boletín recoge el objetivo del gobierno de alcanzar en 2030 un mínimo equivalente a 2,5 veces la Línea de Pobreza por Ingresos Urbana.',
+      'Los ajustes de ambas zonas pueden diferir. Para 2026 el aumento fue 13% en la zona general y 5% en la Zona Libre de la Frontera Norte.',
     ],
-    advertencia: 'No hay cifra oficial 2027 de CONASAMI ni de la STPS. Cualquier número que circule antes del anuncio de diciembre es proyección.',
-    proximaRevision: 'primera quincena de diciembre de 2026',
-    dataAsOf: '2026-08-18',
+    advertencia: 'El boletín confirma el inicio de la sesión permanente. Los montos y porcentajes de 2027 siguen pendientes de resolución.',
+    proximaRevision: 'cuando CONASAMI anuncie el acuerdo o el DOF publique la resolución',
+    dataAsOf: '2026-12-03',
     fuentes: [
+      { nombre: 'CONASAMI · instalación de la sesión permanente, boletín 08/2026', url: MEXICO_SM2027_SESSION.source },
       { nombre: 'CONASAMI — Incremento a los salarios mínimos para 2026', url: 'https://www.gob.mx/conasami/articulos/incremento-a-los-salarios-minimos-para-2026?idiom=es' },
       { nombre: 'DOF — Resolución de salarios mínimos 2026 (9-dic-2025)', url: 'https://www.dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09/12/2025' },
       { nombre: 'STPS — Serie histórica del salario mínimo', url: 'https://www.stps.gob.mx/gobmx/estadisticas/302_0074.xls' },
