@@ -5,8 +5,8 @@ const { data } = Astro.props;
 ---
 <div class="mockup-cuanto-falta-recibirme" set:html={`
     <div class="wrap">
-      <div class="hero"><div><div class="crumb">Estudio / Cuánto falta para recibirme</div><div class="eyebrow">Tu carrera, en un mapa posible</div><h1>¿Cuánto te falta para recibirte?</h1><p class="lead">Medí tu avance real, proyectá cuándo terminás y entendé qué cambia si ajustás el ritmo de cursada.</p><div class="chips"><span class="chip">✓ Materias y créditos</span><span class="chip">✓ Fecha estimada</span><span class="chip">✓ Escenarios de ritmo</span></div></div><div class="visual"><div class="book"></div><div class="cap"></div><div class="path"><div class="path-fill"></div></div><div class="milestone m1"></div><div class="milestone m2"></div><div class="milestone m3"></div><div class="note n1">60% aprobado</div><div class="note n2">La recta final se planifica</div></div></div>
-      <form class="calc" id="calculator"><div class="case-label">¿CÓMO QUERÉS MEDIR TU AVANCE?</div><div class="cases"><button type="button" class="case active" data-mode="subjects">Materias</button><button type="button" class="case" data-mode="terms">Cuatrimestres</button><button type="button" class="case" data-mode="duration">Duración total</button><button type="button" class="case" data-mode="credits">Créditos</button><button type="button" class="case" data-mode="hours">Horas de estudio</button></div>
+      <div class="hero"><div><div class="crumb">Estudio / Cuánto falta para recibirme</div><div class="eyebrow">Tu carrera, en un mapa posible</div><h1>¿Cuánto te falta para recibirte?</h1><p class="lead">Medí tu avance real, proyectá cuándo terminás y entendé qué cambia si ajustás el ritmo de cursada.</p><p class="lead"><strong>Créditos universitarios.</strong> Con 48 de 144 créditos aprobados, llevás <strong>33,33 %</strong> y te faltan <strong>96 créditos</strong>. <a class="credit-link" href="#creditos">Calculá tu avance en créditos</a>.</p><div class="chips"><span class="chip">✓ Materias y créditos</span><span class="chip">✓ Fecha estimada</span><span class="chip">✓ Escenarios de ritmo</span></div></div><div class="visual"><div class="book"></div><div class="cap"></div><div class="path"><div class="path-fill"></div></div><div class="milestone m1"></div><div class="milestone m2"></div><div class="milestone m3"></div><div class="note n1">60% aprobado</div><div class="note n2">La recta final se planifica</div></div></div>
+      <form class="calc" id="calculator"><div class="case-label">¿CÓMO QUERÉS MEDIR TU AVANCE?</div><div class="cases"><button type="button" class="case active" data-mode="subjects">Materias</button><button type="button" class="case" data-mode="terms">Cuatrimestres</button><button type="button" class="case" data-mode="duration">Duración total</button><button type="button" class="case" id="creditos" data-mode="credits">Créditos</button><button type="button" class="case" data-mode="hours">Horas de estudio</button></div>
         <div class="grid"><div class="panel"><h2 id="formTitle">Tu avance en materias</h2><p class="hint" id="formHint">Separá lo aprobado de lo que todavía estás cursando.</p>
           <div class="fields mode-only active" data-only="subjects"><div class="field"><label for="total">Materias del plan</label><input class="control" id="total" type="number" value="40" min="1"></div><div class="field"><label for="passed">Materias aprobadas</label><input class="control" id="passed" type="number" value="24" min="0"></div><div class="field full"><label for="current">Materias en curso</label><input class="control" id="current" type="number" value="4" min="0"></div></div>
           <div class="fields mode-only" data-only="pace"><div class="field"><label for="perTerm">Materias que cursás por cuatrimestre</label><input class="control" id="perTerm" type="number" value="4" min="1"></div><div class="field"><label for="passRate">Tasa de aprobación (%)</label><input class="control" id="passRate" type="number" value="70" min="10" max="100" step="5"></div><div class="field full"><label for="termsYear">Cuatrimestres por año</label><select class="control" id="termsYear"><option value="2">2 — calendario normal</option><option value="3">3 — incluye verano</option></select></div></div>
@@ -31,14 +31,62 @@ const { data } = Astro.props;
     function set(id,v){$(id).textContent=v}function rows(a){$("breakRows").innerHTML=a.map(x=>`<div class="row"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("")}
     function shared(){const total=Math.max(1,Number($("total").value)||40),passed=Math.min(total,Math.max(0,Number($("passed").value)||0)),current=Math.min(total-passed,Math.max(0,Number($("current").value)||0)),left=Math.max(0,total-passed-current),per=Math.max(1,Number($("perTerm").value)||4),rate=Math.min(100,Math.max(1,Number($("passRate").value)||70))/100,ty=Math.max(1,Number($("termsYear").value)||2);return{total,passed,current,left,per,rate,ty,effective:per*rate,terms:left?Math.ceil(left/(per*rate)):0,progress:passed/total*100}}
     function scenarios(r){const calc=p=>r.left?Math.ceil(r.left/(Math.max(1,p)*r.rate)):0;set("slowScenario",calc(Math.max(1,r.per-1))+" cuatrimestres");set("currentScenario",calc(r.per)+" cuatrimestres");set("fastScenario",calc(r.per+1)+" cuatrimestres")}
-    function progress(value,name,detail){const v=Math.min(100,Math.max(0,value));$("progressFill").style.width=v+"%";set("progressValue",fmt(v,0)+"%");set("progressName",name);set("progressDetail",detail)}
+    function progress(value,name,detail,displayValue){const v=Math.min(100,Math.max(0,value));$("progressFill").style.width=v+"%";set("progressValue",displayValue ?? fmt(v,0)+"%");set("progressName",name);set("progressDetail",detail)}
     function calculate(){const r=shared();scenarios(r);
       if(mode==="subjects"){const optimistic=(r.passed+r.current)/r.total*100;set("kicker","TU AVANCE REAL");set("resultValue",r.left+" materias");set("resultSub",`te faltan después de las ${r.current} que cursás ahora`);set("resultBadge",`Llevás ${fmt(r.progress,0)}% aprobado`);set("t1l","Aprobadas");set("t1v",`${r.passed} de ${r.total}`);set("t2l","En curso");set("t2v",r.current+" materias");set("t3l","Avance optimista");set("t3v",fmt(optimistic,0)+"%");progress(r.progress,r.progress>=75?"Recta final":r.progress>=50?"Segunda mitad":"En camino",`${r.passed} de ${r.total} materias aprobadas.`);rows([["Total del plan",r.total+" materias"],["Aprobadas",r.passed+" materias"],["En curso",r.current+" materias"],["Pendientes después de este cuatrimestre",r.left+" materias"],["Avance real",fmt(r.progress,1)+"%"],["Avance si aprobás las actuales",fmt(optimistic,1)+"%"]])}
       if(mode==="terms"){const years=r.terms/r.ty,months=Math.round(years*12);set("kicker","TIEMPO ESTIMADO");set("resultValue",r.terms+" cuatrimestres");set("resultSub",`${fmt(years,1)} años a tu ritmo actual`);set("resultBadge",`Aprobás ${fmt(r.effective,1)} materias por cuatrimestre`);set("t1l","Materias pendientes");set("t1v",r.left);set("t2l","En meses");set("t2v",months+" meses");set("t3l","Tasa de aprobación");set("t3v",fmt(r.rate*100,0)+"%");progress(r.progress,"Proyección de egreso",`Te quedan ${r.terms} cuatrimestres según tu ritmo.`);rows([["Materias que faltan",r.left],["Cursadas por cuatrimestre",r.per],["Tasa de aprobación",fmt(r.rate*100,0)+"%"],["Aprobadas efectivas",fmt(r.effective,1)],["Cuatrimestres restantes",r.terms],["Equivalente",fmt(years,1)+" años"]])}
       if(mode==="duration"){const done=Math.max(0,Number($("yearsDone").value)||0),official=Math.max(.5,Number($("officialYears").value)||5),remaining=r.terms/r.ty,real=done+remaining,diff=real-official;set("kicker","DURACIÓN REAL ESTIMADA");set("resultValue",fmt(real,1)+" años");set("resultSub",`${fmt(done,1)} cursados + ${fmt(remaining,1)} restantes`);set("resultBadge",diff>0?`${fmt(diff,1)} años sobre el plan`:"Dentro de la duración teórica");set("t1l","Plan teórico");set("t1v",fmt(official,1)+" años");set("t2l","Tiempo restante");set("t2v",fmt(remaining,1)+" años");set("t3l","Diferencia");set("t3v",(diff>=0?"+":"")+fmt(diff,1)+" años");progress(real?done/real*100:0,"Recorrido total estimado",`Llevás ${fmt(done,1)} de ${fmt(real,1)} años.`);rows([["Años ya cursados",fmt(done,1)],["Materias pendientes",r.left],["Cuatrimestres restantes",r.terms],["Años restantes",fmt(remaining,1)],["Duración teórica",fmt(official,1)],["Duración real estimada",fmt(real,1)]])}
-      if(mode==="credits"){const total=Math.max(1,Number($("creditsTotal").value)||240),passed=Math.min(total,Math.max(0,Number($("creditsPassed").value)||0)),per=Math.max(1,Number($("creditsTerm").value)||30),left=total-passed,terms=left?Math.ceil(left/per):0,p=passed/total*100;set("kicker","AVANCE EN CRÉDITOS");set("resultValue",left+" créditos");set("resultSub",`te faltan de ${total} créditos del plan`);set("resultBadge",`Llevás ${fmt(p,0)}% aprobado`);set("t1l","Cuatrimestres");set("t1v",terms);set("t2l","Ritmo");set("t2v",per+" créditos");set("t3l","En años");set("t3v",fmt(terms/r.ty,1));progress(p,p>=75?"Recta final en créditos":"Avance por créditos",`${passed} de ${total} créditos aprobados.`);rows([["Créditos totales",total],["Créditos aprobados",passed],["Créditos pendientes",left],["Avance",fmt(p,1)+"%"],["Créditos por cuatrimestre",per],["Cuatrimestres restantes",terms]])}
+      if(mode==="credits"){
+        const total = Math.max(1, Number($("creditsTotal").value) || 240);
+        const passed = Math.min(total, Math.max(0, Number($("creditsPassed").value) || 0));
+        const per = Math.max(1, Number($("creditsTerm").value) || 30);
+        const left = total - passed;
+        const terms = Math.ceil(left / per);
+        const percent = passed / total * 100;
+        const percentLabel = percent.toLocaleString("es-AR", { maximumFractionDigits: 2 }) + " %";
+
+        set("kicker", "AVANCE EN CRÉDITOS");
+        set("resultValue", left + " créditos");
+        set("resultSub", `te faltan de ${total} créditos del plan`);
+        set("resultBadge", `Llevás ${percentLabel} aprobado`);
+        set("t1l", "Cuatrimestres");
+        set("t1v", terms);
+        set("t2l", "Ritmo");
+        set("t2v", per + " créditos");
+        set("t3l", "En años");
+        set("t3v", fmt(terms / r.ty, 1));
+        progress(percent, percent >= 75 ? "Recta final en créditos" : "Avance por créditos",
+          `${passed} de ${total} créditos aprobados.`, percentLabel);
+        rows([["Créditos totales", total], ["Créditos aprobados", passed], ["Créditos pendientes", left],
+          ["Avance", percentLabel], ["Créditos por cuatrimestre", per], ["Cuatrimestres restantes", terms]]);
+      }
       if(mode==="hours"){const cls=Math.max(1,Number($("classHours").value)||6),factor=Math.max(1,Number($("studyFactor").value)||2.5),count=Math.max(1,Number($("subjectCount").value)||4),per=cls*factor,total=per*count,own=(per-cls)*count;set("kicker","CARGA SEMANAL");set("resultValue",fmt(total,0)+" horas");set("resultSub",`por semana para ${count} materias`);set("resultBadge",total>45?"Carga alta: revisá si es sostenible":"Carga dentro de un rango posible");set("t1l","Horas de clase");set("t1v",cls*count+" h");set("t2l","Estudio propio");set("t2v",fmt(own,0)+" h");set("t3l","Por materia");set("t3v",fmt(per,0)+" h");progress(Math.min(100,total/60*100),total>45?"Carga semanal alta":"Carga semanal estimada",`${fmt(total,0)} horas sobre una escala de 60.`);rows([["Horas de clase por materia",cls],["Factor de estudio",fmt(factor,1)],["Carga por materia",fmt(per,1)+" h/semana"],["Cantidad de materias",count],["Estudio propio total",fmt(own,1)+" h/semana"],["Carga semanal total",fmt(total,1)+" h"]])}}
-    root.querySelectorAll(".case").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;root.querySelectorAll(".case").forEach(x=>x.classList.toggle("active",x===b));root.querySelectorAll(".mode-only").forEach(x=>{const o=x.dataset.only;x.classList.toggle("active",o===mode||(o==="subjects"&&(mode==="subjects"||mode==="terms"||mode==="duration"))||(o==="pace"&&(mode==="terms"||mode==="duration")))});set("formTitle",cfg[mode][0]);set("formHint",cfg[mode][1]);calculate()}));root.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",calculate));function confirm(){calculate();$("updateButton").textContent="✓ Proyección actualizada";clearTimeout(window.gradTimer);window.gradTimer=setTimeout(()=>$("updateButton").textContent="Actualizar proyección",1200)}$("calculator").addEventListener("submit",e=>{e.preventDefault();confirm()});$("updateButton").addEventListener("click",e=>{e.preventDefault();confirm()});calculate();
+    const cases = root.querySelectorAll(".case");
+    function selectCase(button) {
+      mode = button.dataset.mode;
+      cases.forEach(item => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      root.querySelectorAll(".mode-only").forEach(group => {
+        const fieldMode = group.dataset.only;
+        const estimatesTime = mode === "terms" || mode === "duration";
+        group.classList.toggle("active", fieldMode === mode ||
+          (fieldMode === "subjects" && estimatesTime) || (fieldMode === "pace" && estimatesTime));
+      });
+      set("formTitle", cfg[mode][0]);
+      set("formHint", cfg[mode][1]);
+      calculate();
+    }
+
+    cases.forEach(button => button.addEventListener("click", () => selectCase(button)));
+    function openCreditsFromHash() {
+      if (window.location.hash === "#creditos") selectCase($("creditos"));
+    }
+    root.querySelector(".credit-link").addEventListener("click", () => selectCase($("creditos")));
+    window.addEventListener("hashchange", openCreditsFromHash);
+    selectCase(window.location.hash === "#creditos" ? $("creditos") : cases[0]);
+    root.querySelectorAll("input,select").forEach(x=>x.addEventListener("input",calculate));function confirm(){calculate();$("updateButton").textContent="✓ Proyección actualizada";clearTimeout(window.gradTimer);window.gradTimer=setTimeout(()=>$("updateButton").textContent="Actualizar proyección",1200)}$("calculator").addEventListener("submit",e=>{e.preventDefault();confirm()});$("updateButton").addEventListener("click",e=>{e.preventDefault();confirm()});
   
 })();
 </script>
@@ -68,6 +116,8 @@ const { data } = Astro.props;
 /* Prevent the legacy site's global typography palette from overriding text
    designed to inherit a light color inside dark mockup surfaces. */
 .mockup-cuanto-falta-recibirme :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,em,i,a,label,button,summary,li,th,td) { color:inherit; }
+.mockup-cuanto-falta-recibirme .credit-link { color:var(--blue); font-weight:750; }
+.mockup-cuanto-falta-recibirme #creditos { scroll-margin-top:6rem; }
 .mockup-cuanto-falta-recibirme input[type="number"] { -moz-appearance:textfield; appearance:textfield; }
 .mockup-cuanto-falta-recibirme input[type="number"]::-webkit-inner-spin-button, .mockup-cuanto-falta-recibirme input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
 @media(max-width:800px){.mockup-cuanto-falta-recibirme .support-real-grid{grid-template-columns:1fr}}

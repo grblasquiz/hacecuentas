@@ -27,9 +27,9 @@ import type { HubData } from './types';
  */
 export const hub: HubData = {
   slug: 'estudio/cuanto-falta-para-recibirme',
-  title: '¿Cuánto me falta para recibirme? — Materias, cuatrimestres y créditos',
+  title: '¿Cuánto me falta para recibirme? Créditos y materias',
   description:
-    'Calculá cuántas materias te faltan y el porcentaje de la carrera que llevás, en cuántos cuatrimestres terminás según tu ritmo, cuánto vas a tardar en total frente a la duración teórica del plan y cuántas horas de estudio te pide cada materia.',
+    'Calculá qué porcentaje de tu carrera llevás con los créditos o materias aprobados, cuánto te falta y en cuántos cuatrimestres podés terminar según tu ritmo.',
   silo: 'Estudio',
   siloHref: '/estudio',
 
@@ -37,7 +37,7 @@ export const hub: HubData = {
   h1: '¿Cuánto me falta para recibirme?',
   lede:
     'Empezamos por lo primero que uno quiere saber: cuántas materias faltan y qué porcentaje de la carrera llevás. Si tu caso es otro —cuántos cuatrimestres te quedan a tu ritmo, cuánto vas a tardar en total contra la duración del plan, cómo va tu avance en créditos o cuántas horas de estudio te pide una materia— lo cambiás abajo.',
-  stamps: ['Actualizado 27-07-2026', '5 cuentas de avance de carrera', 'Materias, créditos y horas'],
+  stamps: ['Actualizado 04-12-2026', '5 cuentas de avance de carrera', 'Materias, créditos y horas'],
 
   resultLabel: 'Lo que te falta',
 
@@ -50,7 +50,7 @@ export const hub: HubData = {
         id: 'materias',
         label: 'Cuántas materias me faltan y cuánto llevo',
         hint: 'Ej.: "tengo 24 de 40, ¿en qué porcentaje voy?"',
-        answer: 'Restás las materias aprobadas al total del plan y dividís por el total para sacar el porcentaje.',
+        answer: 'Dividí las materias aprobadas por el total del plan y multiplicá por 100 para calcular tu avance.',
         yes: [
           'Fórmula: materias que faltan = total del plan − aprobadas − en curso',
           'Avance real = aprobadas ÷ total × 100 (sólo lo que ya está aprobado)',
@@ -104,7 +104,7 @@ export const hub: HubData = {
         id: 'creditos',
         label: 'Cuántos créditos me faltan',
         hint: 'Ej.: "el plan pide 240 créditos y tengo 180"',
-        answer: 'Restás los créditos aprobados al total del plan y dividís por el total para sacar el avance.',
+        answer: 'Para calcular tu avance, dividí los créditos aprobados por el total del plan y multiplicá por 100. Para saber cuántos faltan, restá los aprobados del total.',
         yes: [
           'Fórmula: créditos que faltan = créditos del plan − créditos aprobados',
           'Avance = créditos aprobados ÷ créditos del plan × 100',
@@ -230,8 +230,8 @@ export const hub: HubData = {
       a: 'Dividís por los cuatrimestres que cursás por año: <b>años = cuatrimestres ÷ cuatrimestres por año</b>. Con el calendario normal son 2 por año, así que 5 cuatrimestres son 2,5 años. Si además cursás en verano son 3 por año y los mismos 5 cuatrimestres caen a 1,7 años. Muchas calculadoras dan por sentado que son 2 y no te dejan cambiarlo.',
     },
     {
-      q: '¿Cuántos créditos me faltan para recibirme?',
-      a: 'Créditos que faltan = créditos del plan − créditos aprobados, y el avance es aprobados ÷ total × 100. Con 180 de 240 llevás <b>75%</b> y te faltan <b>60</b> créditos: a 30 créditos por cuatrimestre son 2 cuatrimestres. Fijate además si tu plan exige mínimos por área, porque llegar al total no alcanza si te falta cubrir optativas o prácticas.',
+      q: '¿Cómo calculo mi porcentaje de avance en créditos universitarios?',
+      a: 'Dividí los créditos aprobados por el total del plan y multiplicá por 100. Si aprobaste 48 de 144, llevás <b>33,33 %</b> y te faltan <b>96 créditos</b> (144 − 48). Usá los créditos reconocidos en tu analítico y revisá los requisitos del plan por área, optativas, prácticas o tesis.',
     },
     {
       q: '¿Es lo mismo el avance en materias que el avance en créditos?',
@@ -298,7 +298,7 @@ export const hub: HubData = {
     '/calculadora-horas-estudio-materia-creditos',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-04',
   audience: 'AR',
 };
 
