@@ -10,7 +10,7 @@ import TopPagesBoost from '../../components/TopPagesBoost.astro';
 import { hub } from '../../lib/hubs/dias-entre-fechas';
 const canonical='https://hacecuentas.com/fechas/dias-entre-fechas';
 const schema={'@context':'https://schema.org','@graph':[
-  {'@type':'WebApplication',name:hub.title,url:canonical,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'ARS'},dateModified:'2026-08-04'},
+  {'@type':'WebApplication',name:hub.title,url:canonical,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'ARS'},dateModified:hub.lastReviewed},
   {'@type':'FAQPage',mainEntity:hub.faq.map(item=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:'https://hacecuentas.com/'},{'@type':'ListItem',position:2,name:'Fechas',item:'https://hacecuentas.com/fechas'},{'@type':'ListItem',position:3,name:'Días entre dos fechas',item:canonical}]}
 ]};
@@ -20,8 +20,22 @@ import HubCitableStats from '../../components/hub/HubCitableStats.astro';
   <Header />
   <DiasEntreFechasHubExperience />
   <TopPagesBoost variant="dates" />
-  <RecoveredHubIntro eyebrow="Fechas" h1="Calcular días entre dos fechas" lede="Encontrá la diferencia entre fechas y resolvé cálculos de calendario sin hacer cuentas a mano." note="Esta herramienta muestra días corridos, hábiles, semanas y horas; también descuenta los feriados argentinos de 2026." links={[{href:'/fechas/cuenta-regresiva',title:'Cuenta regresiva',description:'Calculá cuánto falta para una fecha.'},{href:'/fechas/edad-exacta',title:'Edad exacta',description:'Obtené años, meses y días cumplidos.'},{href:'/fechas/feriados',title:'Feriados 2026',description:'Consultá feriados y fines de semana largos.'}]} />
+  <RecoveredHubIntro eyebrow="Fechas" h1="Calcular días entre dos fechas" lede="Calculá qué fecha resulta al sumar o restar un plazo desde una fecha base." note="El modo de lunes a viernes de esta página no descuenta feriados. Para hacerlo, abrí el calendario de feriados y elegí el modo nacional, turístico o bancario." links={[{href:'/fechas/cuenta-regresiva',title:'Cuenta regresiva',description:'Calculá cuánto falta para una fecha.'},{href:'/fechas/edad-exacta',title:'Edad exacta',description:'Obtené años, meses y días cumplidos.'},{href:'/fechas/feriados',title:'Feriados 2026',description:'Consultá feriados y fines de semana largos.'}]} />
   <HubCitableStats data={hub} />
   <HubSeoAnswer data={hub} />
+  <section class="date-help" aria-labelledby="date-help-title">
+    <h2 id="date-help-title">Preguntas frecuentes sobre fechas y plazos</h2>
+    {hub.faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <p><a href="/fechas/feriados">Abrir el calendario de feriados y días hábiles</a></p>
+    <h3>Fuentes oficiales</h3>
+    <ul>{hub.sources.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}</ul>
+  </section>
   <Footer />
 </Layout>
+
+<style>
+  .date-help { width: min(calc(100% - 2rem), 68rem); margin: 2rem auto; }
+  .date-help details { padding: .75rem 0; border-bottom: 1px solid var(--border, #dfe6ed); }
+  .date-help summary { cursor: pointer; font-weight: 600; }
+  .date-help a { text-decoration: underline; }
+</style>

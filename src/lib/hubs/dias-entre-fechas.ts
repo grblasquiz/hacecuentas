@@ -11,15 +11,15 @@ export const hub: HubData = {
   slug: 'fechas/dias-entre-fechas',
   title: '¿Cuántos días hay entre dos fechas? Corridos, hábiles y feriados 2026',
   description:
-    'Calculá cuántos días, semanas y horas hay entre dos fechas: días corridos, hábiles reales descontando fines de semana y feriados argentinos 2026, y el día de la semana de cada fecha.',
+    'Sumá o restá días corridos o de lunes a viernes a una fecha. Consultá el calendario argentino para descontar feriados y revisá qué regla aplica a tu vencimiento.',
   silo: 'Fechas',
   siloHref: '/fechas',
 
   eyebrow: 'Calendario y tiempo',
   h1: '¿Cuántos días hay entre dos fechas?',
   lede:
-    'Poné la fecha de inicio y la de fin y te devolvemos el período completo: días corridos, cuántos son hábiles de verdad (sin sábados, domingos ni feriados), cuántas semanas y cuántas horas. Si además cargás horarios, sumamos la diferencia exacta de horas y minutos.',
-  stamps: ['Actualizado 27-07-2026', 'Feriados AR 2026 (Ley 27.399)', '4 calculadoras adentro'],
+    'Elegí una fecha base y sumá o restá días corridos o de lunes a viernes. Si necesitás descontar feriados, usá el calendario de feriados y elegí el que corresponda.',
+  stamps: ['Actualizado 04-12-2026', 'Feriados AR 2026 (Ley 27.399)', '4 calculadoras adentro'],
 
   resultLabel: 'Días entre las dos fechas',
 
@@ -57,94 +57,74 @@ export const hub: HubData = {
   answer: {
     title: 'Días corridos y días hábiles no son lo mismo.',
     copy:
-      'Los días corridos cuentan todo; los hábiles descuentan sábados, domingos y feriados. Fijate cuál te pide el trámite antes de contar.',
+      'Los días corridos cuentan todo. El modo de lunes a viernes de esta página saltea sólo sábados y domingos. Para descontar feriados, usá el calendario que corresponde a tu caso.',
     yes: [
       'Días corridos: todos los días del calendario, incluidos fines de semana y feriados',
-      'Días hábiles: sólo lunes a viernes, descontando feriados nacionales y días no laborables',
-      'Semanas, meses y años aproximados del período (mes = 30,44 días, año = 365,25)',
-      'Horas y minutos totales, y la diferencia entre los dos horarios si los cargaste',
-      'El día de la semana en el que cae cada una de las dos fechas',
+      'Modo de lunes a viernes: no descuenta feriados ni días no laborables.',
+      'Calendario de feriados: ofrece el modo nacional, el que incluye los días no laborables turísticos y el bancario.',
+      'El día de la semana de la fecha que resulta de sumar o restar el plazo.',
     ],
     warn: [
-      'Los plazos judiciales y administrativos suelen contarse en días hábiles y arrancan el día siguiente a la notificación: no cuentes el día cero',
-      'Los feriados provinciales, los días no laborables por credo y las ferias judiciales no están en el calendario nacional y pueden correr el vencimiento',
-      'Las vacaciones de la LCT se cuentan en días corridos, no hábiles: no las calcules con la columna de hábiles',
+      'En el procedimiento administrativo nacional suelen contar los días hábiles administrativos, desde el día siguiente a la notificación, con las excepciones que correspondan.',
+      'Para plazos judiciales, provinciales o bancarios, verificá las reglas y el calendario de la autoridad correspondiente.',
+      'No des por hecho que un vencimiento en sábado, domingo o feriado se traslada.',
       'Los años bisiestos suman un 29 de febrero: usar “meses × 30” para períodos largos te desvía varios días',
     ],
     plazo:
-      'si el vencimiento cae en un día inhábil, se corre al primer día hábil siguiente (art. 25 del Código Civil y Comercial y art. 1 de la Ley 19.549).',
+      'Revisá la norma del trámite o el contrato. El cómputo civil cuenta días corridos por defecto (Código Civil y Comercial, art. 6); el procedimiento administrativo nacional cuenta días hábiles administrativos salvo excepción (Ley 19.549, art. 1 bis, inc. g).',
   },
 
   faq: [
     {
-      q: '¿Cuántos días hay entre dos fechas exactamente?',
-      a: 'Se restan las dos fechas y se cuenta la cantidad de medianoches que hay en el medio. Por eso, entre el 1 y el 10 de un mes hay 9 días de diferencia, no 10: el resultado con 10 aparece cuando contás los dos extremos, algo que se usa para licencias y estadías. En la calculadora elegís cuál de los dos criterios querés con el selector “¿Contamos el día de fin?”.',
+      q: '¿Cuántos días corridos hay entre dos fechas?',
+      a: 'Para calcular la diferencia, restá la fecha inicial a la final: del 1 al 10 hay 9 días de diferencia. Si necesitás contar ambas fechas, hay 10 días. Revisá qué extremos incluye la regla que estás aplicando.',
     },
     {
-      q: '¿Qué diferencia hay entre días corridos y días hábiles?',
-      a: 'Los días corridos son todos los del calendario, incluidos sábados, domingos y feriados. Los días hábiles cuentan sólo de lunes a viernes y descuentan feriados nacionales y días no laborables. Casi todos los plazos administrativos y judiciales se cuentan en días hábiles; los plazos del Código Civil y Comercial, en cambio, corren en días corridos salvo que la norma diga lo contrario.',
+      q: '¿Qué diferencia hay entre días corridos y contar de lunes a viernes?',
+      a: 'Los días corridos incluyen sábados, domingos y feriados. El modo de lunes a viernes de esta calculadora sólo saltea sábados y domingos, aunque alguno de los días de semana sea feriado.',
     },
     {
-      q: '¿Los feriados se descuentan de los días hábiles?',
-      a: 'Sí. Los feriados nacionales, los puentes turísticos y los días no laborables de la Ley 27.399 que caen de lunes a viernes se restan de los hábiles. En este hub usamos el calendario nacional argentino 2026 completo: 15 feriados nacionales, 3 puentes turísticos y el 8 de diciembre como día no laborable.',
+      q: '¿Dónde puedo contar días hábiles descontando feriados?',
+      a: 'En la página Feriados podés elegir el calendario nacional, el que incluye los días no laborables turísticos o el bancario. Para plazos judiciales, administrativos o provinciales, verificá el calendario específico del organismo.',
     },
     {
-      q: '¿Cuántos días hábiles tiene 2026 en Argentina?',
-      a: 'El año tiene 365 días: 261 caen de lunes a viernes y 104 son sábados o domingos. Descontando los feriados y días no laborables del calendario nacional que caen en día de semana, quedan alrededor de 245 días hábiles. El número exacto de tu período lo ves en el desglose de arriba.',
+      q: '¿El 7 y el 8 de diciembre de 2026 son feriados nacionales?',
+      a: 'El lunes 7 es día no laborable con fines turísticos. El martes 8 es feriado nacional por la Inmaculada Concepción de María. El calendario bancario del BCRA excluye ambos días.',
     },
     {
-      q: '¿Cómo cuento cuántas semanas hay entre dos fechas?',
-      a: 'Se dividen los días corridos por 7. El resultado con decimales te dice las semanas completas y la fracción: 100 días son 14,3 semanas, es decir 14 semanas y 2 días. Para embarazo, obra o cronogramas de proyecto conviene mirar las semanas completas y aparte los días sueltos.',
+      q: '¿Un plazo que vence en día inhábil pasa al día hábil siguiente?',
+      a: 'No hay una regla única. En el cómputo civil los días inhábiles se incluyen, salvo que la ley o las partes dispongan otro criterio (Código Civil y Comercial, art. 6). En el procedimiento administrativo nacional se cuentan días hábiles administrativos, salvo excepción (Ley 19.549, art. 1 bis, inc. g). Revisá la regla aplicable al trámite o contrato.',
     },
     {
-      q: '¿Por qué “meses” me da un número con coma?',
-      a: 'Porque los meses no duran todos lo mismo. Para poder expresar cualquier período en meses usamos el mes promedio del calendario gregoriano, 30,44 días, y el año promedio de 365,25 días. Si necesitás meses calendario exactos (del 15 de marzo al 15 de junio son 3 meses justos), contá de fecha a fecha en vez de dividir.',
+      q: '¿Se pueden usar dos horas de gracia para presentar un escrito?',
+      a: 'El art. 25, inc. d, del Decreto 1759/1972 contempla las primeras dos horas de atención del día hábil inmediato para ciertos escritos presentados en la oficina correspondiente. No cuentes con esa prórroga en Trámites a Distancia (TAD) ni en otros sistemas que reciben documentación las 24 horas. Revisá la regla de tu presentación.',
     },
     {
-      q: '¿Qué día de la semana cae una fecha?',
-      a: 'El resultado te muestra el día de la semana de la fecha de inicio y de la de fin, y el desglose te dice cuántos sábados y domingos hay en el medio. Sirve para saber si un vencimiento cae en fin de semana y se corre al lunes.',
-    },
-    {
-      q: '¿Cómo sumo o resto horas y minutos entre dos horarios?',
-      a: 'Cargá la hora de inicio y la de fin en formato de 24 horas. La calculadora devuelve la diferencia en horas y minutos y, si la hora de fin es menor que la de inicio, asume que el turno cruza la medianoche y suma las horas del día siguiente. También te da las horas totales de todo el período, útil para presupuestar horas de trabajo.',
-    },
-    {
-      q: '¿Cómo se cuenta un plazo que vence en un día inhábil?',
-      a: 'Si el último día del plazo cae sábado, domingo o feriado, el vencimiento se traslada al primer día hábil siguiente. Además, en el procedimiento administrativo nacional existe el “plazo de gracia”: se puede presentar el escrito dentro de las dos primeras horas hábiles del día siguiente al vencimiento.',
-    },
-    {
-      q: '¿Cuenta el día de inicio dentro del plazo?',
-      a: 'Por regla general no. Los plazos se cuentan a partir del día siguiente al de la notificación o del hecho que los dispara, y vencen al terminar el último día. Por eso el modo por defecto de esta calculadora es la diferencia entre fechas, sin contar el día de fin.',
+      q: '¿Se cuenta el día inicial de un plazo?',
+      a: 'En el cómputo civil de plazos en días, el día fijado como inicio se excluye. Para el procedimiento administrativo nacional, el cómputo generalmente parte del día siguiente a la notificación. Verificá siempre si rige una regla especial.',
     },
   ],
 
   sources: [
     {
-      name: 'Ley 27.399 — Régimen de feriados nacionales y días no laborables',
-      url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/300000-304999/303581/norma.htm',
-      publisher: 'InfoLeg',
-      date: 'texto vigente',
+      name: 'Código Civil y Comercial de la Nación, art. 6',
+      url: 'https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion',
     },
     {
-      name: 'Feriados y días no laborables 2026',
-      url: 'https://www.argentina.gob.ar/interior/feriados-nacionales-2026',
-      publisher: 'Ministerio del Interior — Argentina.gob.ar',
-      date: 'calendario oficial 2026',
+      name: 'Ley 19.549, art. 1 bis, inc. g',
+      url: 'https://www.argentina.gob.ar/normativa/nacional/ley-19549-22363/actualizacion',
     },
     {
-      name: 'Decreto 1584/2010 — feriados trasladables (regla del lunes)',
-      url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/175000-179999/175020/norma.htm',
-      publisher: 'InfoLeg',
+      name: 'Decreto 1759/1972, art. 25, inc. d',
+      url: 'https://www.argentina.gob.ar/normativa/nacional/21715/actualizacion',
     },
     {
-      name: 'Ley 19.549 de Procedimientos Administrativos — cómputo de plazos en días hábiles y plazo de gracia',
-      url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/22363/texact.htm',
-      publisher: 'InfoLeg',
+      name: 'Calendario oficial de feriados y días no laborables',
+      url: 'https://www.argentina.gob.ar/feriados',
     },
     {
-      name: 'Código Civil y Comercial, arts. 6 y 25 — cómputo de plazos en días corridos',
-      url: 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/texact.htm',
-      publisher: 'InfoLeg',
+      name: 'BCRA: feriados bancarios 2026',
+      url: 'https://www.bcra.gob.ar/consulta-feriados-bancarios-2026/',
     },
   ],
 
@@ -158,7 +138,7 @@ export const hub: HubData = {
     '/calculadora-dias-juntos-pareja',
   ],
 
-  lastReviewed: '2026-08-04',
+  lastReviewed: '2026-12-04',
   audience: 'AR',
 };
 
