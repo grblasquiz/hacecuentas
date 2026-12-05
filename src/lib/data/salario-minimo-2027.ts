@@ -97,7 +97,7 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     nombreDelMinimo: 'SMLMV',
     vigenteHoy: '$1.750.905 + auxilio de transporte $249.095',
     vigenteDetalle: 'El Decreto 1469 de 2025 fija el salario mínimo de 2026. El Consejo de Estado revocó su suspensión provisional en julio de 2026. Con auxilio, cuando corresponde, el total es $2.000.000.',
-    estado2027: 'La mesa de concertación se instaló el 27 de noviembre de 2026. Al 1 de diciembre, el monto del salario mínimo 2027 sigue pendiente.',
+    estado2027: 'La mesa de concertación se instaló el 27 de noviembre de 2026 y ya dispone de cifras preliminares de productividad. El monto del salario mínimo 2027 sigue pendiente de confirmación oficial.',
     definicion: 'La Comisión tiene hasta el 15 de diciembre para llegar a un acuerdo. Si no hay consenso, el Gobierno debe fijar el salario mínimo a más tardar el 30 de diciembre. El nuevo valor rige desde el 1 de enero de 2027.',
     mecanismo: 'La Comisión Permanente de Concertación de Políticas Salariales y Laborales reúne al Gobierno, los gremios y los representantes de los trabajadores. Si no hay consenso, el Gobierno lo fija por decreto con los parámetros de la Ley 278 de 1996, entre ellos inflación, productividad y crecimiento.',
     cronograma: [
@@ -119,13 +119,16 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     queSeSabe: [
       'La instalación reunió a representantes del Gobierno, trabajadores, empleadores y pensionados.',
       'En la apertura se presentaron indicadores económicos y laborales para la discusión. La ministra de Trabajo señaló que el Gobierno buscaría un acuerdo entre las partes.',
+      'El informe del DANE de noviembre para la Subcomisión de Productividad estimó, con datos preliminares de enero a septiembre de 2026, un crecimiento del 2,24% de la productividad laboral por hora y una caída del 0,98% por persona empleada.',
+      'La productividad total de los factores (PTF) aportó 0,15 puntos porcentuales al crecimiento del valor agregado en ese período. Estas medidas describen la actividad económica; el aumento del salario se determinará según el procedimiento de concertación.',
       'Por ahora, los cálculos de 2026 usan el salario base de $1.750.905 y el auxilio de $249.095 cuando corresponde.',
     ],
     advertencia: 'El monto y el porcentaje de aumento para 2027 siguen pendientes de confirmación oficial.',
     proximaRevision: 'cuando haya un anuncio oficial o al llegar el plazo del 15 de diciembre',
-    dataAsOf: '2026-12-01',
+    dataAsOf: '2026-12-05',
     fuentes: [
       { nombre: 'Presidencia de Colombia · instalación de la mesa de concertación', url: 'https://www.presidencia.gov.co/prensa/Paginas/Gobierno-Nacional-instala-mesa-de-concertacion-en-Bogota-para-definir-el-salario-minimo-de-2027-20261127.aspx' },
+      { nombre: 'DANE · informe preliminar de productividad, noviembre 2026 (resumen, p. 34)', url: 'https://www.dane.gov.co/files/operaciones/PTF/pres-PTF-IIItrim2026.pdf#page=34' },
       { nombre: 'Ley 278 de 1996, artículo 8 · procedimiento y plazos', url: 'https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_0278_1996.htm' },
       { nombre: 'Decreto 1469 de 2025 · salario mínimo de 2026', url: COLOMBIA_2026_SALARY_SOURCES.decree },
       { nombre: 'Consejo de Estado · auto del 9 de julio de 2026', url: COLOMBIA_2026_SALARY_SOURCES.ruling },
