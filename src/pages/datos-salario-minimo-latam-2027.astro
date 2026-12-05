@@ -4,25 +4,47 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SALARIO_MINIMO_2027 } from '../lib/data/salario-minimo-2027';
+import { SMVM_CRONOGRAMA, SMVM_NORMAS, SMVM_VIGENTE, smvmMesLegible } from '../lib/data/smvm-ar-2026';
 
 // Tracker regional "salario mínimo 2027": qué se sabe país por país, meses antes
 // de los anuncios (dic-2026/ene-2027). Rutea a los trackers nacionales y le pasa
 // autoridad al hub 2026 vigente (y viceversa).
 
-const PAISES = ['colombia', 'mexico', 'chile', 'peru', 'ecuador']
-  .map((key) => SALARIO_MINIMO_2027[key])
-  .filter(Boolean);
+const tramosArgentina2027 = SMVM_CRONOGRAMA.filter((tramo) => tramo.periodo.startsWith('2027-'));
+const primerTramoArgentina = tramosArgentina2027[0]!;
+const ultimoTramoArgentina = tramosArgentina2027.at(-1)!;
+const pesos = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
+const pesosAR = (importe: number) => `ARS $${pesos.format(importe)}`;
+const normaArgentina = SMVM_NORMAS[primerTramoArgentina.norma];
+
+const argentina = {
+  pais: 'Argentina',
+  slug: 'datos-salario-minimo-argentina-2026',
+  vigenteHoy: `${pesosAR(SMVM_VIGENTE.mensual)} mensuales y ${pesosAR(SMVM_VIGENTE.hora)} por hora desde ${smvmMesLegible(SMVM_VIGENTE.periodo)}`,
+  estado2027: `${normaArgentina.nombre}: ${tramosArgentina2027.map((tramo) => `${smvmMesLegible(tramo.periodo)}: ${pesosAR(tramo.mensual)}`).join(' · ')}. Montos mensuales brutos para jornada completa.`,
+  definicion: `El cronograma está publicado hasta ${smvmMesLegible(ultimoTramoArgentina.periodo)}. Los tramos posteriores quedan sujetos a nueva normativa.`,
+  dataAsOf: '2026-12-05',
+};
+
+const PAISES = [
+  ...['colombia', 'mexico', 'chile', 'peru', 'ecuador'].map((key) => SALARIO_MINIMO_2027[key]),
+  argentina,
+];
 const latestReview = PAISES.map((country) => country.dataAsOf).sort().at(-1);
 
 const canonical = 'https://hacecuentas.com/datos-salario-minimo-latam-2027';
 const title = 'Salario mínimo 2027 por país: qué se sabe y cuándo se define';
 const description =
-  'Salario mínimo 2027 en Latinoamérica: qué se sabe hoy en Colombia, México, Chile, Perú y Ecuador, cuándo se define cada uno y qué aumentos ya están legislados o anunciados.';
+  'Salario mínimo 2027 en Latinoamérica: qué se sabe hoy en Argentina, Colombia, México, Chile, Perú y Ecuador, cuándo se define cada uno y qué aumentos ya están legislados o anunciados.';
 
 const faq = [
   {
     q: '¿Ya se sabe el salario mínimo 2027 de algún país?',
-    a: SALARIO_MINIMO_2027.ecuador.estado2027,
+    a: `${SALARIO_MINIMO_2027.ecuador.estado2027} Argentina: ${argentina.estado2027}`,
+  },
+  {
+    q: '¿Cuánto será el salario mínimo de Argentina al comenzar 2027?',
+    a: `Desde ${smvmMesLegible(primerTramoArgentina.periodo)}, la resolución establece ${pesosAR(primerTramoArgentina.mensual)} por mes para jornada completa y ${pesosAR(primerTramoArgentina.hora)} por hora para jornalizados. ${argentina.definicion}`,
   },
   {
     q: '¿Cuándo se anuncia el salario mínimo 2027 en cada país?',
@@ -38,7 +60,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: 'es', dateModified: latestReview, mainEntity: { '@id': `${canonical}#dataset` } },
   { '@type': 'Dataset', '@id': `${canonical}#dataset`,
     name: 'Salario mínimo 2027 por país — tracker regional',
-    description: 'Estado de definición del salario mínimo 2027 en Colombia, México, Chile, Perú y Ecuador: valor vigente, fecha de definición y anuncios oficiales.',
+    description: 'Estado de definición del salario mínimo 2027 en Argentina, Colombia, México, Chile, Perú y Ecuador: valor vigente, fecha de definición y anuncios oficiales.',
     url: canonical, dateModified: latestReview, temporalCoverage: '2026/2027', spatialCoverage: 'Latinoamérica',
     license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: 'Hacé Cuentas', url: 'https://hacecuentas.com' } },
@@ -53,6 +75,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     <p class="lead">
       Compará el salario mínimo vigente y los anuncios para 2027 por país.
       {SALARIO_MINIMO_2027.ecuador.estado2027}
+      Argentina ya tiene un cronograma publicado hasta {smvmMesLegible(ultimoTramoArgentina.periodo)}.
     </p>
 
     <table class="tabla">
@@ -70,7 +93,12 @@ const schema = { '@context': 'https://schema.org', '@graph': [
             <th scope="row">{p.pais}</th>
             <td>{p.vigenteHoy}</td>
             <td>{p.estado2027}</td>
-            <td><a href={`/${p.slug}`}>Ver tracker {p.pais} →</a></td>
+            <td>
+              <a href={`/${p.slug}`}>{p.pais === 'Argentina' ? 'Ver cronograma Argentina' : `Ver tracker ${p.pais}`} →</a>
+              {p.pais === 'Argentina' && (
+                <p><a href={normaArgentina.url} target="_blank" rel="noopener noreferrer">Resolución oficial</a></p>
+              )}
+            </td>
           </tr>
         ))}
       </tbody>
