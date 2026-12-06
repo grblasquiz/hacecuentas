@@ -1340,6 +1340,9 @@ if (blogPosts.length > 0 || blogPostsPt.length > 0) {
 
   // Blog posts fresh
   for (const p of (blogPosts as any[])) {
+    // Guías evergreen actualizadas conservan lastmod en sitemap-blog, pero no se
+    // anuncian como publicaciones nuevas en el feed News. Opt-out explícito.
+    if (p.newsSitemap === false) continue;
     const dateStr = p.updatedDate || p.date;
     if (!dateStr) continue;
     const t = Date.parse(dateStr);
