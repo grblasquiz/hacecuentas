@@ -75,10 +75,6 @@ export const YT_CPM_TIER = { t1: 12, t2: 5, t3: 1.5 };
 /** Requisitos del Programa de Socios de YouTube (vía horas de reproducción). */
 export const YPP = { subs: 1000, horas: 4000, vistasShorts: 10000000 };
 
-/** Penalización de Facebook al Reel re-subido: cobra el 40%. Copia de `facebook-reels-bonus-pagos.ts`. */
-export const REELS_ORIGINAL = 1.0;
-export const REELS_RESUBIDO = 0.4;
-
 /** TikTok Live: valor del diamante y mínimo de retiro, en USD. Copia de `tiktok-live-diamonds-dolares.ts`. */
 export const TIKTOK = { valorDiamante: 0.005, retiroMinimo: 100, diamantesGalaxia: 500, diamantesLeon: 15000 };
 
@@ -149,35 +145,35 @@ export const hub: HubData = {
   slug: 'negocios/ingresos-por-plataforma',
   title: '¿Cuánto me paga cada plataforma por mis views? Calculadora de monetización',
   description:
-    'YouTube, Shorts, Facebook Reels, TikTok Live, Twitch, X y blog con AdSense: cuánto paga cada una por las mismas vistas, cuánto queda después de la comisión y qué requisitos hay que cumplir para empezar a cobrar. En dólares, con equivalencia en pesos.',
+    'Compará ingresos por 1 millón de vistas en YouTube Shorts, TikTok y Facebook Reels con tu RPM y vistas calificadas. Escenarios en USD, no tarifas garantizadas.',
   silo: 'Negocios',
   siloHref: '/negocios',
 
   eyebrow: 'Monetización de audiencia',
   h1: '¿Cuánto me paga cada plataforma por mis views?',
   lede:
-    'La misma vista vale distinto en cada lado: un millón de vistas puede ser 10 dólares en Shorts o 4.000 en un canal de finanzas con audiencia de Estados Unidos. Lo que decide no es el volumen, es el RPM: el nicho, el país de quien mira y el porcentaje que se queda la plataforma.',
-  stamps: ['Actualizado 27-07-2026', 'Tarifas en USD', '13 calculadoras adentro'],
+    'Un millón de vistas no garantiza un pago. El ingreso depende de cuántas vistas corresponden al RPM de tu panel y de si tu contenido es elegible. Usá el comparador de YouTube Shorts, TikTok Creator Rewards y Facebook Reels para calcular un escenario independiente por plataforma.',
+  stamps: ['Comparador de vistas revisado 06-12-2026', 'Escenarios en USD', '13 calculadoras adentro'],
 
   resultLabel: 'Ingreso mensual estimado',
 
   cases: {
     title: '¿Por dónde monetizás?',
     intro:
-      'Cada rama usa la tarifa real de su plataforma. Si publicás en varias, mirá una por una y sumá: casi ningún creador vive de un solo formato.',
+      'Cada rama usa supuestos orientativos y datos que podés modificar. Para varias plataformas, ingresá el RPM propio y la base de vistas correspondiente en el comparador.',
     items: [
       {
         id: 'video',
         label: 'Video largo: YouTube y Facebook',
         hint: 'Publicidad sobre el reproductor',
         answer:
-          'En video largo cobrás el 55% del CPM que paga el anunciante, y ese CPM depende del nicho y del país de quien mira, no de cuántas vistas tengas.',
+          'En el video largo de YouTube, la participación de ingresos se aplica a los ingresos netos de anuncios de la página de reproducción; no existe un CPM ni un RPM fijo. El modelo permite explorar supuestos de publicidad, audiencia y porcentaje monetizado.',
         yes: [
           DISCLAIMER,
-          'CPM del nicho: lo que paga el anunciante por cada mil impresiones de anuncio, de 1,20 dólares en infantil a 25 en finanzas',
-          'Reparto del Programa de Socios: 55% para vos, 45% para YouTube',
+          'Los CPM precargados por nicho son escenarios históricos orientativos, no tarifas de YouTube.',
+          'YouTube informa 55% de ingresos netos de anuncios de la página de reproducción para socios elegibles; Shorts usa otro reparto.',
           'Fill rate: qué porcentaje de tus vistas llega a tener anuncio (nunca es el 100%)',
-          'Mezcla de países: el Tier 1 paga alrededor de ocho veces más que el Tier 3 por la misma vista',
+          'La mezcla de países puede modificar el rendimiento; los multiplicadores del ejemplo son supuestos editables.',
           'RPM efectivo: lo que te queda por cada mil vistas después de todo lo anterior',
           'La misma cuenta para Facebook, con el RPM que veas en tu propio panel de Meta',
         ],
@@ -185,8 +181,8 @@ export const hub: HubData = {
           'El CPM que muestra el panel es el del anunciante, no el tuyo: tu RPM siempre es bastante menor',
           'El fill rate cae fuerte en contenido marcado como no apto para todos los anunciantes, y ahí el RPM se desploma sin que baje ni una vista',
           'Meta no publica una tarifa fija de video: el número de Facebook sólo vale con el RPM real de tu panel, no con un promedio de internet',
-          'El RPM es estacional: enero suele ser el peor mes del año y diciembre el mejor, con diferencias de más del 50%',
-          'Cambiar de nicho pesa más que duplicar las vistas: pasar de música a finanzas multiplica el RPM por diez',
+          'El RPM varía según estacionalidad, elegibilidad y demanda publicitaria; revisá tu panel.',
+          'No supongas una relación fija entre nichos o países.',
         ],
         plazo:
           'YouTube paga entre el 21 y el 26 de cada mes, por lo generado en el mes anterior, y sólo si superaste el umbral de 100 dólares.',
@@ -196,23 +192,23 @@ export const hub: HubData = {
         label: 'Formatos cortos: Shorts y Reels',
         hint: 'Volumen enorme, RPM mínimo',
         answer:
-          'Los formatos cortos pagan entre 0,03 y 0,20 dólares por cada mil vistas: hacen falta millones de views para que la cuenta dé algo.',
+          'Los formatos cortos no comparten una tarifa fija. Usá el RPM de una plataforma o compará las tres con las vistas aptas que corresponden a cada métrica.',
         yes: [
           DISCLAIMER,
-          'RPM de cortos: el que figura en tu panel, casi siempre menor a 0,20 dólares por cada mil vistas',
+          'RPM de cortos: el que figura en tu panel para esa base de vistas.',
           'Cuántas vistas necesitás para juntar mil dólares con ese RPM',
-          'Bonus de Reels de Facebook con las mismas vistas',
-          'Penalización por contenido re-subido: el Reel que ya publicaste en otra red cobra el 40%',
+          'Facebook Content Monetization informa una tasa de ingresos sobre vistas calificadas.',
+          'Consultá las condiciones de originalidad y elegibilidad: no hay un porcentaje fijo de pago por re-subir contenido.',
         ],
         warn: [
           DISCLAIMER,
-          'El RPM de cortos es entre veinte y cien veces menor que el de video largo: no compares vistas con vistas, compará ingresos',
-          'Meta penaliza el contenido re-subido de TikTok o Instagram, incluso con la marca de agua borrada',
-          'Los programas de bonus son por invitación y por tiempo limitado: aparecen y desaparecen sin aviso, y no se pueden presupuestar',
-          'Los cortos casi no generan suscriptores que después miren video largo: el arrastre entre formatos es mucho menor de lo que promete el discurso',
+          'No compares RPM de bases distintas sin revisar cuánto tráfico califica.',
+          'Meta evalúa originalidad y rendimiento del contenido para distribuir ingresos.',
+          'El acceso y los incentivos dependen de tu cuenta; verificá el panel de monetización.',
+          'TikTok Creator Rewards no equivale a regalos en LIVE; verifica el programa específico.',
         ],
         plazo:
-          'los bonus de Meta se liquidan por ciclo mensual y hay que aceptar el programa antes de que arranque el ciclo.',
+          'Consultá fechas y requisitos de liquidación en el panel de cada programa.',
       },
       {
         id: 'vivo',
@@ -359,7 +355,7 @@ export const hub: HubData = {
     },
     {
       id: 'vistas_cortos',
-      label: 'Vistas mensuales en Shorts o Reels',
+      label: 'Vistas correspondientes al RPM de una plataforma',
       type: 'number',
       min: 0,
       max: 20000000000,
@@ -376,18 +372,7 @@ export const hub: HubData = {
       max: 20,
       step: 0.01,
       value: 0.15,
-      help: 'Por cada mil vistas. En Shorts suele estar entre 0,03 y 0,20 dólares.',
-    },
-    {
-      id: 'origen_cortos',
-      label: 'Origen del corto que subís a Facebook',
-      type: 'select',
-      value: 'original',
-      options: [
-        { value: 'original', label: 'Original, hecho para esa red' },
-        { value: 'resubido', label: 'Re-subido de TikTok o Instagram' },
-      ],
-      help: 'El contenido re-subido cobra el 40% en el bonus de Reels.',
+      help: 'Por cada mil vistas de la misma base; el valor precargado es un supuesto, no una tarifa oficial.',
     },
     {
       id: 'diamantes',
@@ -598,12 +583,16 @@ export const hub: HubData = {
       a: 'Porque el anunciante paga por poder de compra, no por atención. Un aviso mostrado en Estados Unidos, Canadá, Reino Unido o Australia se subasta a un CPM de alrededor de 12 dólares; en Europa occidental y en los países más ricos de América Latina, cerca de 5; en el resto del mundo, alrededor de 1,50. Esa diferencia de ocho veces es la razón por la que dos canales con el mismo volumen y el mismo tema pueden facturar cifras totalmente distintas.',
     },
     {
+      q: '¿Cuánto pagan YouTube Shorts, TikTok y Facebook por 1 millón de vistas?',
+      a: 'Depende de las vistas que correspondan al RPM del programa y del RPM efectivo de tu cuenta. Por ejemplo, con 500.000 vistas aplicables y un RPM supuesto de 0,15 USD, la estimación es 75 USD. No es una tarifa oficial. Compará cada plataforma por separado; en TikTok los pagos de Creator Rewards no son regalos de LIVE.',
+    },
+    {
       q: '¿Cuánto pagan los Shorts y los Reels?',
-      a: 'Muchísimo menos que el video largo: el RPM de los formatos cortos suele moverse entre 0,03 y 0,20 dólares por cada mil vistas, contra los 3 a 10 dólares de un video tradicional. La razón es que en un corto entra un solo anuncio cada varias piezas de contenido y el ingreso se reparte entre todos los creadores del feed. Con un RPM de 0,15 hacen falta más de seis millones de vistas para juntar mil dólares.',
+      a: 'No existe una tarifa universal. En Shorts se distribuye un fondo de ingresos según vistas aptas; Facebook monetiza rendimiento elegible y ofrece la tasa del panel. Si el RPM efectivo fuera 0,15 USD, 1.000.000 de vistas correspondientes a ese RPM darían 150 USD antes de impuestos. Es un escenario matemático, no una tarifa de plataforma.',
     },
     {
       q: '¿Qué requisitos hay para monetizar en YouTube?',
-      a: 'La vía tradicional pide 1.000 suscriptores y 4.000 horas de reproducción pública válidas en los últimos 12 meses. La vía de formatos cortos pide los mismos 1.000 suscriptores más 10 millones de vistas válidas de Shorts en los últimos 90 días. Alcanza con cumplir una de las dos. Ojo con la ventana móvil: las horas se cuentan sobre los últimos doce meses, así que un canal parado también pierde horas y puede caerse del programa.',
+      a: 'La vía tradicional pide 1.000 suscriptores y 4.000 horas de reproducción pública válidas en los últimos 12 meses. La vía de formatos cortos pide los mismos 1.000 suscriptores más 10 millones de vistas válidas de Shorts en los últimos 90 días. Son umbrales de solicitud de monetización publicitaria, no una aprobación automática. YouTube anunció además que desde el 1 de febrero de 2027 requerirá mantener 10 millones de vistas calificadas de Shorts en 90 días para participar del reparto mensual correspondiente. Revisá tu estado en Studio.',
     },
     {
       q: '¿Qué requisitos hay para ser Partner de Twitch?',
@@ -647,13 +636,23 @@ export const hub: HubData = {
       publisher: 'Google / YouTube',
     },
     {
-      name: 'Meta for Creators — Monetización de video y bonus de Reels',
-      url: 'https://www.facebook.com/creators/tools/monetization',
+      name: 'YouTube — Reparto de ingresos de Shorts y requisitos',
+      url: 'https://support.google.com/youtube/answer/12504220',
+      publisher: 'Google / YouTube',
+    },
+    {
+      name: 'YouTube — Participación en ingresos publicitarios',
+      url: 'https://support.google.com/youtube/answer/72902',
+      publisher: 'Google / YouTube',
+    },
+    {
+      name: 'Meta — Content Monetization y métricas de vistas calificadas',
+      url: 'https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/',
       publisher: 'Meta Platforms',
     },
     {
-      name: 'TikTok — Regalos, diamantes y retiro de saldo en LIVE',
-      url: 'https://support.tiktok.com/es/business-and-creator/creator-rewards-program',
+      name: 'TikTok — Creator Rewards, RPM y vistas calificadas',
+      url: 'https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program/?lang=en',
       publisher: 'TikTok',
     },
     {
@@ -694,6 +693,6 @@ export const hub: HubData = {
     '/calculadora-blog-adsense-rpm-nicho',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-06',
   audience: 'AR',
 };

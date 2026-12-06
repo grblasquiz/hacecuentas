@@ -1,0 +1,93 @@
+---
+import { estimateCreatorViews } from '../lib/hubs/creator-view-income';
+const platforms = [
+  { id: 'youtube', name: 'YouTube Shorts', metric: 'Vistas interesadas aptas para monetización o base del RPM de Studio.' },
+  { id: 'tiktok', name: 'TikTok Creator Rewards', metric: 'Vistas calificadas del programa si tu cuenta y contenido son aptos.' },
+  { id: 'facebook', name: 'Facebook Reels', metric: 'Vistas calificadas y tasa de ingresos de tu panel de monetización.' },
+];
+const examples = [{ pct: 100, rpm: .05 }, { pct: 50, rpm: .15 }, { pct: 100, rpm: 1 }];
+const usd = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'USD', currencyDisplay: 'code' });
+const number = new Intl.NumberFormat('es-AR');
+---
+<section class="creator-views" id="comparar-vistas" aria-labelledby="creator-views-heading" data-creator-views>
+  <div class="creator-views-wrap">
+    <h2 id="creator-views-heading">¿Cuánto pagan YouTube Shorts, TikTok y Facebook por 1 millón de vistas?</h2>
+    <p>No existe una tarifa fija por cada millón. Compará los ingresos con el RPM que muestra tu panel para cada plataforma y el porcentaje de vistas que corresponde a esa métrica. No confundas vistas totales con las que generan ingresos.</p>
+    <p class="creator-views-formula"><strong>Ingreso estimado en USD = vistas × porcentaje aplicable ÷ 100 ÷ 1.000 × RPM.</strong> El RPM debe ser el ingreso por mil vistas en la misma base que estás usando; no vuelvas a descontar la comisión si ya está reflejada en el RPM.</p>
+    <div class="creator-views-card">
+      <label for="creator-total-views">Vistas de referencia para cada plataforma</label>
+      <input id="creator-total-views" data-creator-total type="number" min="0" max="10000000000" step="1" value="1000000" inputmode="numeric" />
+      <p class="creator-views-note">Si ya conocés el RPM sobre todas esas vistas, dejá 100%. Si el RPM se calcula sólo sobre las calificadas, ingresá el porcentaje correspondiente. Si no conocés el RPM, dejalo en blanco.</p>
+      <div class="creator-views-grid">
+        {platforms.map(platform => (
+          <fieldset class="creator-views-platform" data-creator-platform={platform.id}>
+            <legend>{platform.name}</legend>
+            <p>{platform.metric}</p>
+            <label for={`creator-${platform.id}-pct`}>Vistas que corresponden al RPM (%)</label>
+            <input id={`creator-${platform.id}-pct`} data-creator-pct type="number" min="0" max="100" step="any" value="100" inputmode="decimal" />
+            <label for={`creator-${platform.id}-rpm`}>Tu RPM (USD por 1.000)</label>
+            <input id={`creator-${platform.id}-rpm`} data-creator-rpm type="number" min="0" max="1000" step="any" placeholder="Ej. 0,15" inputmode="decimal" />
+            <output class="creator-views-result" data-creator-result aria-live="polite">Ingresá tu RPM</output>
+            <small data-creator-qualified>Sin estimación hasta ingresar los datos.</small>
+          </fieldset>
+        ))}
+      </div>
+      <p class="creator-views-note">Importes orientativos antes de impuestos personales y costos. No sumamos los resultados porque pueden corresponder a la misma audiencia en distintas redes. Sin acceso al programa o vistas aptas, no supongas un pago por reproducciones.</p>
+    </div>
+    <h3>Ejemplos matemáticos para 1.000.000 de vistas</h3>
+    <p>Son escenarios hipotéticos, no tasas de ninguna plataforma ni estimaciones de sus ingresos promedio.</p>
+    <div class="creator-views-table"><table><thead><tr><th scope="col">Vistas aplicables</th><th scope="col">RPM supuesto</th><th scope="col">Ingreso estimado</th></tr></thead><tbody>
+      {examples.map(({pct,rpm}) => { const example=estimateCreatorViews(1_000_000,pct,rpm)!; return <tr><td>{number.format(example.qualifiedViews)} ({pct}%)</td><td>{usd.format(rpm)}</td><td>{usd.format(example.income)}</td></tr>; })}
+    </tbody></table></div>
+    <h3>Qué dato buscar en cada panel</h3>
+    <ul class="creator-views-sources">
+      <li><strong>YouTube Shorts:</strong> el reparto es del 45% del ingreso que se le asigna al creador elegible; no del CPM bruto del anunciante. Consultá <a href="https://support.google.com/youtube/answer/12504220" rel="noopener noreferrer">la política de monetización de Shorts</a>.</li>
+      <li><strong>TikTok:</strong> Creator Rewards utiliza vistas calificadas y métricas de rendimiento del contenido; verificá que el programa esté disponible para tu cuenta. Es distinto de regalos en LIVE. <a href="https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program/?lang=en" rel="noopener noreferrer">Explicación oficial de Creator Rewards</a>.</li>
+      <li><strong>Facebook:</strong> Content Monetization usa el rendimiento del contenido elegible y la tasa por 1.000 vistas calificadas; verificá acceso y datos en tu panel. <a href="https://about.fb.com/news/2026/03/creator-fast-track-grow-your-audience-earn-money-on-facebook/" rel="noopener noreferrer">Métricas oficiales de Meta</a>.</li>
+    </ul>
+  </div>
+</section>
+<script>
+  import { estimateCreatorViews } from '../lib/hubs/creator-view-income';
+  const money = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'USD', currencyDisplay: 'code' });
+  const integer = new Intl.NumberFormat('es-AR');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-creator-views]')) {
+    const views = root.querySelector<HTMLInputElement>('[data-creator-total]')!;
+    const update = () => {
+      for (const platform of root.querySelectorAll<HTMLElement>('[data-creator-platform]')) {
+        const pct = platform.querySelector<HTMLInputElement>('[data-creator-pct]')!;
+        const rpm = platform.querySelector<HTMLInputElement>('[data-creator-rpm]')!;
+        const result = platform.querySelector<HTMLOutputElement>('[data-creator-result]')!;
+        const qualified = platform.querySelector<HTMLElement>('[data-creator-qualified]')!;
+        const estimate = estimateCreatorViews(views.valueAsNumber,pct.valueAsNumber,rpm.value === '' ? null : rpm.valueAsNumber);
+        result.textContent = estimate ? money.format(estimate.income) : (rpm.value === '' ? 'Ingresá tu RPM' : 'Revisá los datos');
+        qualified.textContent = estimate ? `${integer.format(estimate.qualifiedViews)} vistas aplicables` : 'Sin estimación hasta ingresar datos válidos.';
+      }
+    };
+    root.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  .creator-views{padding:48px 0;background:#fff;scroll-margin-top:72px;color:#12243b}
+  .creator-views-wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+  .creator-views h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 12px;line-height:1.2}
+  .creator-views h3{font-size:1.2rem;margin:28px 0 12px}
+  .creator-views p,.creator-views li{line-height:1.6;margin:12px 0}
+  .creator-views-formula{background:#e9f7f2;border-left:4px solid #16816c;padding:12px 16px;border-radius:8px}
+  .creator-views-card{padding:18px;border:1px solid #d8e3e8;border-radius:16px;background:#f8fbfc}
+  .creator-views label{display:block;font-weight:700;margin:10px 0 5px}
+  .creator-views input{width:100%;min-width:0;max-width:24rem;min-height:44px;background:#fff;border:1px solid #aebfce;border-radius:8px;padding:8px 10px;font:inherit;color:#12243b}
+  .creator-views input:focus-visible{outline:3px solid #16816c;outline-offset:2px}
+  .creator-views-note{font-size:.93rem;color:#43586c}
+  .creator-views-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .creator-views-platform{min-width:0;margin:10px 0;padding:14px;background:#fff;border:1px solid #d8e3e8;border-radius:12px}
+  .creator-views-platform legend{padding:0 5px;font-weight:850;color:#173653}
+  .creator-views-platform p{font-size:.86rem;min-height:4.3em;color:#43586c}
+  .creator-views-result{display:block;min-height:2.5rem;margin-top:14px;font-size:1.25rem;font-weight:850;color:#0c765c;overflow-wrap:anywhere}
+  .creator-views-platform small{display:block;color:#43586c}
+  .creator-views-table{overflow-x:auto}.creator-views table{border-collapse:collapse;width:100%;max-width:720px}
+  .creator-views th,.creator-views td{padding:11px;text-align:left;border-bottom:1px solid #d8e3e8}.creator-views th{background:#f4f8fa}.creator-views td:last-child{font-weight:750}
+  .creator-views-sources{padding-left:22px}.creator-views-sources a{color:#125c9a;text-decoration:underline}
+  @media(max-width:760px){.creator-views-grid{grid-template-columns:1fr}.creator-views-platform p{min-height:0}.creator-views-card{padding:12px}.creator-views table{font-size:.87rem}}
+</style>
