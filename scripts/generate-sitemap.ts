@@ -27,6 +27,7 @@ import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import { canDistributeCalc } from '../src/lib/content-policy.ts';
+import { verifiedFormulaRevisionDate } from './lib/verified-formula-revision.ts';
 import { GONE_410_URLS } from '../src/lib/gone-410.ts';
 import { PRUNING_REDIRECTS } from '../src/lib/pruning-redirects.ts';
 import { DECISION_MANIFEST } from '../src/lib/decisions/manifest.ts';
@@ -254,12 +255,11 @@ function getCalcLastMod(calc: any, filepath: string, fallback: string): string {
     ? null
     : pickIfValid(calc?.lastReviewed);
   const du = pickIfValid(calc?.dataUpdate?.lastUpdated);
-
-  if (lr) {
-    if (du && du > lr) return du;
-    return lr;
-  }
-  if (du) return du;
+  // Independiente de la revisión humana: una mejora de fórmula comprobada
+  // por un commit previo que modificó fórmula y JSON, opt-in por calculadora.
+  const functional = verifiedFormulaRevisionDate(calc, filepath, ROOT, TODAY_ISO);
+  const datedChanges = [lr, du, functional].filter((d): d is string => d !== null).sort();
+  if (datedChanges.length) return datedChanges[datedChanges.length - 1];
 
   // Sin lastReviewed ni dataUpdate: usar git mtime como última señal.
   let resolved = filepath;

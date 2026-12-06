@@ -142,6 +142,8 @@ const makeCalcSchema = (strictDataUpdate: boolean) => z.object({
   icon: z.string().optional(),
   formulaId: z.string().optional(),
   lastReviewed: dateString.optional(),
+  // Cambio funcional significativo con respaldo de Git; no constituye review editorial.
+  lastFunctionalChange: z.object({ date: dateString, commit: z.string().regex(/^[0-9a-f]{40}$/) }).optional(),
   referenceTables: z.array(referenceTable).optional(),
   // ---- YMYL / política de contenido ----
   ymylRisk: ymylRiskEnum.optional(),          // default conceptual: 'low'
