@@ -13,7 +13,8 @@ import json
 import urllib.request
 import ssl
 from html import escape
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 try:
@@ -69,12 +70,28 @@ def brecha_pct(oficial, otro):
     return round((otro / oficial - 1) * 100, 1)
 
 
+def publication_date_for(out: Path, refresh_date: str) -> str:
+    """Preserve the edition's original publication date on later data refreshes."""
+    current = date.fromisoformat(refresh_date)
+    if not out.exists():
+        return current.isoformat()
+    stored = json.loads(out.read_text(encoding='utf-8')).get('date')
+    if not isinstance(stored, str):
+        raise ValueError(f'Missing original publication date in {out}')
+    published = date.fromisoformat(stored)
+    if stored != published.isoformat() or published > current:
+        raise ValueError(f'Invalid publication date in {out}')
+    return stored
+
+
 def generate_post():
-    today = datetime.now()
+    today = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires"))
     mes_es = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
               'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][today.month - 1]
     month_slug = today.strftime('%Y-%m')
     slug = f'informe-financiero-argentina-{month_slug}'
+    out = Path('src/content/blog') / f'{slug}.json'
+    published = publication_date_for(out, today.date().isoformat())
 
     dolares = fetch_dolar()
     inflacion = fetch_inflacion()
@@ -188,7 +205,7 @@ def generate_post():
             f'finanzas argentina {mes_es}', 'tasas plazo fijo bancos',
         ],
         'category': 'finanzas',
-        'date': today.strftime('%Y-%m-%d'),
+        'date': published,
         'updatedDate': today.strftime('%Y-%m-%d'),
         'author': 'Hacé Cuentas',
         'readingTime': 6,
@@ -203,7 +220,7 @@ def generate_post():
         'faq': [
             {
                 'q': '¿Con qué frecuencia se actualiza este informe?',
-                'a': 'El informe se regenera el primer lunes de cada mes con los datos más recientes del BCRA, INDEC y dolarapi. La fecha de publicación arriba te indica cuándo fue la última actualización.',
+                'a': 'Cada edición mensual puede actualizarse con nuevos datos del BCRA, INDEC y dolarapi. La fecha de publicación permanece fija; el corte de datos está indicado al comienzo del informe.',
             },
             {
                 'q': '¿Esto es consejo financiero?',
@@ -216,7 +233,6 @@ def generate_post():
         ],
     }
 
-    out = Path('src/content/blog') / f'{slug}.json'
     out.write_text(json.dumps(post, ensure_ascii=False, indent=2))
     print(f'✅ Post generado: {out}')
     print(f'   Dólar oficial: ${oficial_v}')

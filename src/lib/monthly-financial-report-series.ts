@@ -33,3 +33,8 @@ export function monthlyFinancialReportSeries(posts: BlogDate[], currentSlug: str
     next: reports[currentIndex + 1]?.slug !== latest.slug ? reports[currentIndex + 1] : undefined,
   };
 }
+
+/** Monthly updates keep their first publication for News, not the latest data cut. */
+export function reportNewsDate(post: { slug: string; date?: string; updatedDate?: string }) {
+  return REPORT.test(post.slug) ? post.date : (post.updatedDate || post.date);
+}

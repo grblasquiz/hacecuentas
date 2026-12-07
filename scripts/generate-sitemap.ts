@@ -20,6 +20,7 @@
  * Usage: npm run sitemap (también corre en prebuild)
  */
 
+import { reportNewsDate } from '../src/lib/monthly-financial-report-series';
 import { escalasConvenios } from '../src/lib/data/escalas-convenios-verificadas.ts';
 import { SALARIO_MINIMO_2027 } from '../src/lib/data/salario-minimo-2027.ts';
 import { readFileSync, writeFileSync, statSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
@@ -1343,7 +1344,7 @@ if (blogPosts.length > 0 || blogPostsPt.length > 0) {
     // Guías evergreen actualizadas conservan lastmod en sitemap-blog, pero no se
     // anuncian como publicaciones nuevas en el feed News. Opt-out explícito.
     if (p.newsSitemap === false) continue;
-    const dateStr = p.updatedDate || p.date;
+    const dateStr = reportNewsDate(p);
     if (!dateStr) continue;
     const t = Date.parse(dateStr);
     if (Number.isNaN(t) || now - t > BLOG_WINDOW_MS) continue;

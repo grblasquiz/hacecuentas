@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthlyFinancialReportSeries as series } from '../src/lib/monthly-financial-report-series';
+import { monthlyFinancialReportSeries as series, reportNewsDate } from '../src/lib/monthly-financial-report-series';
 
 const slug = (month: string) => 'informe-financiero-argentina-' + month;
 const reports = [
@@ -37,4 +37,10 @@ describe('ediciones publicadas del informe financiero argentino', () => {
     expect(series(reports, slug('2027-01'), now)).toBeUndefined();
     expect(series(reports, slug('2026-12'), '2026-12-01')).toBeUndefined();
   });
+});
+
+it('uses the original publication date in News for a monthly refresh only',()=>{
+  expect(reportNewsDate({slug:slug('2026-12'),date:'2026-12-02',updatedDate:'2026-12-06'})).toBe('2026-12-02');
+  expect(reportNewsDate({slug:'otro-post',date:'2026-12-02',updatedDate:'2026-12-06'})).toBe('2026-12-06');
+  expect(reportNewsDate({slug:slug('2026-12'),updatedDate:'2026-12-06'})).toBeUndefined();
 });
