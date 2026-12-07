@@ -168,6 +168,8 @@ export interface HubData {
   relatedPosts?: Array<{ href: string; title: string; note: string }>;
 
   lastReviewed: string;
+  /** Fecha de una modificación significativa de contenido o datos, con evidencia; no equivale a revisión humana. */
+  lastContentUpdate?: string;
 
   professionalReviewer?: {
     name: string;

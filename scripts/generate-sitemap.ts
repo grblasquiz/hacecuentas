@@ -1486,6 +1486,8 @@ const decisionHubUrls: Url[] = (() => {
     const slug = src.match(/^\s*slug:\s*'([^']+)'/m)?.[1];
     if (!slug || !slug.includes('/')) continue;
     const reviewed = src.match(/^\s*lastReviewed:\s*'([^']+)'/m)?.[1];
+    // Opt-in para una modificación sustancial documentada; separar del sello editorial.
+    const contentUpdated = pickIfValid(src.match(/^\s*lastContentUpdate:\s*'([^']+)'/m)?.[1]);
     const siloHref = src.match(/^\s*siloHref:\s*'([^']+)'/m)?.[1];
     // UI/UR cambian por datos oficiales sin simular una revisión editorial.
     const dataDate = slug === 'uy/finanzas/unidades-y-valores'
@@ -1493,7 +1495,7 @@ const decisionHubUrls: Url[] = (() => {
       : ['jubilacion/cuanto-voy-a-cobrar','jubilacion/cuando-me-jubilo','jubilacion/pensiones'].includes(slug)
         ? pickIfValid(JSON.parse(readFileSync(join(ROOT,'src/data/live/anses.json'),'utf8')).lastReviewed)
         : null;
-    const lastmod = clampToToday([reviewed, dataDate].filter(Boolean).sort().at(-1) || buildDate);
+    const lastmod = clampToToday([reviewed, dataDate, contentUpdated].filter(Boolean).sort().at(-1) || buildDate);
     urls.push({ loc: `${site}/${slug}`, priority: '0.9', changefreq: 'weekly', lastmod });
     if (siloHref) {
       const prev = silos.get(siloHref);

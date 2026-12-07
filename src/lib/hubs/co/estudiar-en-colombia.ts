@@ -66,6 +66,32 @@ export const EDADES_GRADO = [
   { grado: 'Media (10° y 11°)', edad: 15 },
 ];
 
+/** Datos oficiales del cronograma ICFES (consulta 6/12/2026). Distintos de plazos universitarios. */
+export const SABER11_CALENDARIO_2027 = {
+  source: 'https://www.icfes.gov.co/evaluaciones-icfes/cronograma-de-evaluaciones/cronograma-examen-saber-11/',
+  sourceDate: '25 de noviembre de 2026',
+  periods: [
+    {
+      name: 'Calendario B · primer semestre',
+      ordinary: '1 de diciembre de 2026 al 29 de enero de 2027',
+      extraordinary: '1 al 12 de febrero de 2027',
+      citation: '2 de abril de 2027',
+      exam: '18 de abril de 2027',
+      results: '11 de junio de 2027',
+      pdf: 'https://www.icfes.gov.co/wp-content/uploads/2026/11/V1_2027_Calendario11B.pdf',
+    },
+    {
+      name: 'Calendario A · segundo semestre',
+      ordinary: '15 de marzo al 30 de abril de 2027',
+      extraordinary: '3 al 21 de mayo de 2027',
+      citation: '6 de agosto de 2027',
+      exam: '22 de agosto de 2027',
+      results: '22 de octubre de 2027',
+      pdf: 'https://www.icfes.gov.co/wp-content/uploads/2026/11/V1_2027_Calendario11A.pdf',
+    },
+  ],
+} as const;
+
 /** Semestres académicos al año y meses por semestre, para pasar de semestres a plazo. */
 export const CALENDARIO = { semestresPorAnio: 2, mesesPorSemestre: 6 };
 
@@ -79,9 +105,9 @@ const cop = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
 
 export const hub: HubData = {
 slug: 'co/vida/estudiar-en-colombia',
-  title: 'Estudiar en Colombia: puntaje ICFES, cuánto cuesta la carrera y cómo pagarla',
+  title: 'Estudiar en Colombia: Saber 11 ICFES 2027, puntaje y costo',
   description:
-    'Calculá tu puntaje global del Saber 11 sobre 500, el costo total de la carrera entre matrícula y sostenimiento, la cuota real de un crédito ICETEX y el promedio ponderado de notas en escala 0 a 5.',
+    'Consultá el cronograma ICFES Saber 11 de 2027: inscripciones, examen y resultados. Calculá el puntaje sobre 500, costo de carrera y crédito ICETEX.',
   silo: 'Vida',
 siloHref: '/co/vida',
   locale: 'co',
@@ -267,6 +293,14 @@ siloHref: '/co/vida',
 
   faq: [
     {
+      q: '¿Cuándo son las inscripciones y el examen Saber 11 calendario B de 2027?',
+      a: `El ICFES programó el registro y recaudo ordinario del ${SABER11_CALENDARIO_2027.periods[0].ordinary}, extraordinario del ${SABER11_CALENDARIO_2027.periods[0].extraordinary}, citación el ${SABER11_CALENDARIO_2027.periods[0].citation}, aplicación el ${SABER11_CALENDARIO_2027.periods[0].exam} y resultados individuales el ${SABER11_CALENDARIO_2027.periods[0].results}. Confirmá cambios directamente en el cronograma oficial.`,
+    },
+    {
+      q: '¿Cuándo se presenta el Saber 11 calendario A de 2027?',
+      a: `Según el cronograma ICFES, el registro ordinario es del ${SABER11_CALENDARIO_2027.periods[1].ordinary}, el extraordinario del ${SABER11_CALENDARIO_2027.periods[1].extraordinary}, la citación el ${SABER11_CALENDARIO_2027.periods[1].citation}, el examen el ${SABER11_CALENDARIO_2027.periods[1].exam} y los resultados individuales el ${SABER11_CALENDARIO_2027.periods[1].results}.`,
+    },
+    {
       q: '¿Cómo se calcula el puntaje global del Saber 11?',
       a: `El examen tiene cinco pruebas —Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Naturales e Inglés— y cada una se reporta en escala de 0 a 100. El global va de 0 a ${SABER11.maxGlobal} y sale de ponderar: las cuatro primeras pesan 3 cada una, Inglés pesa 1, se divide por ${SABER11.divisor} y se multiplica por ${SABER11.escala}. En números: (3·LC + 3·Mat + 3·Soc + 3·CN + 1·Ing) ÷ ${SABER11.divisor} × ${SABER11.escala}. Es la única cuenta oficial; todo lo demás que veas son ponderaciones que arma cada universidad.`,
     },
@@ -318,6 +352,11 @@ siloHref: '/co/vida',
 
   sources: [
     {
+      name: 'ICFES — cronograma oficial Saber 11 de 2027 (calendarios A y B)',
+      url: SABER11_CALENDARIO_2027.source,
+      publisher: 'ICFES',
+    },
+    {
       name: 'ICFES — examen Saber 11: estructura, pruebas y reporte de resultados',
       url: 'https://www.icfes.gov.co/',
       publisher: 'ICFES',
@@ -364,4 +403,6 @@ siloHref: '/co/vida',
   ],
 
 lastReviewed: '2026-07-28',
+  // Fecha real de incorporación del cronograma oficial ICFES; no cambia la revisión humana.
+  lastContentUpdate: '2026-12-06',
 };
