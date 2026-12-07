@@ -10,34 +10,34 @@ export const hub: HubData = {
   eyebrow: "Colombia · Documentos en Colombia",
   h1: "¿Cuánto cuestan y cuánto duran el pasaporte y la cédula en Colombia?",
   lede: "Elige tu caso y completa sólo sus campos. Este hub conserva las 2 fórmulas originales y reúne la decisión en una sola página.",
-  stamps: ['2 calculadoras adentro', 'Fórmulas originales reutilizadas', 'Revisado el 28/07/2026'],
+  stamps: ['2 calculadoras adentro', 'Fuentes oficiales', 'Tarifas consultadas el 07/12/2026'],
   resultLabel: "Tu resultado",
-  cases: { title: "¿Qué necesitas calcular?", intro: "Elige un caso; el hub aplica su fórmula original.", items: [
+  cases: { title: "¿Qué necesitas calcular?", intro: "Elige el documento. Calculá únicamente los cargos confirmados.", items: [
   {
     "id": "c1",
     "label": "Calculadora del costo del pasaporte colombiano 2026",
-    "hint": "Desde el 6-abr-2026 (Resolución 03969), el pasaporte ordinario cuesta $190.000 en Bogotá ($111.000 de libreta + $79.000 de timbre) y el ejecutivo $323.000. Los departamentos suman estampillas propias: en Valle del Cauca el ordinario llega a $343.700.",
+    "hint": "En Bogotá el ordinario cuesta $195.600 ($116.600 de libreta + $79.000 de timbre) y el ejecutivo $335.400 (Resolución 03969 de 2026). Fuera de Bogotá se suman los cargos departamentales que informe la gobernación.",
     "yes": [
-      "Pasaporte 2026 (desde 6-abr, Resolución 03969): ordinario $190.000 y ejecutivo $323.000 en Bogotá (incluyen $79.000 de impuesto de timbre). Los departamentos suman estampillas propias: en Valle del Cauca el ordinario cuesta $343.700 y el ejecutivo $476.700 — el mismo documento puede costar 80% más según dónde lo saques."
+      "En Bogotá el ordinario cuesta $195.600 ($116.600 de libreta + $79.000 de timbre) y el ejecutivo $335.400 (Resolución 03969 de 2026). Fuera de Bogotá se suman los cargos departamentales que informe la gobernación."
     ],
     "warn": [
       "Resultado orientativo: verifica los datos de entrada y la fuente aplicable."
     ],
-    "plazo": "Datos revisados el 2026-07-18.",
-    "answer": "Desde el 6-abr-2026 (Resolución 03969), el pasaporte ordinario cuesta $190.000 en Bogotá ($111.000 de libreta + $79.000 de timbre) y el ejecutivo $323.000. Los departamentos suman estampillas propias: en Valle del Cauca el ordinario llega a $343.700."
+    "plazo": "Tarifas de Cancillería consultadas el 7/12/2026.",
+    "answer": "En Bogotá el ordinario cuesta $195.600 ($116.600 de libreta + $79.000 de timbre) y el ejecutivo $335.400 (Resolución 03969 de 2026). Fuera de Bogotá se suman los cargos departamentales que informe la gobernación."
   },
   {
     "id": "c2",
     "label": "Cédula de Ciudadanía Colombia: costos, plazos y validez",
-    "hint": "La Cédula de Ciudadanía es el documento oficial de identidad en Colombia expedido por la Registraduría Nacional. Se otorga al cumplir 18 años y es obligatoria para votar, trabajar y acceder a servicios. La Cédula de Extranjería se expide a residentes extranjeros con permanencia 3 meses.",
+    "hint": "La Cédula de Ciudadanía es el documento oficial de identidad en Colombia expedido por la Registraduría Nacional. La cédula se expide al cumplir 18 años; extranjería corresponde a titulares de visas elegibles conforme a Migración Colombia.",
     "yes": [
-      "Cédula ciudadanía primera vez: $0 (gratuita mayores 18 años). Duplicado: $75.000–$120.000 según departamento. Plazos: 5–15 días hábiles. Validez: 10 años desde expedición."
+      "Primera vez digital: gratuita desde los 18 años. Duplicado y rectificación: $76.100 digital o $67.350 amarilla con hologramas, según formato disponible. Cédula de extranjería inicial: tarifa general $294.000, con excepciones. No se estima vencimiento sin documento."
     ],
     "warn": [
       "Resultado orientativo: verifica los datos de entrada y la fuente aplicable."
     ],
-    "plazo": "Datos revisados el 2026-04-28.",
-    "answer": "La Cédula de Ciudadanía es el documento oficial de identidad en Colombia expedido por la Registraduría Nacional. Se otorga al cumplir 18 años y es obligatoria para votar, trabajar y acceder a servicios. La Cédula de Extranjería se expide a residentes extranjeros con permanencia 3 meses."
+    "plazo": "Tarifas oficiales consultadas el 7/12/2026.",
+    "answer": "La Cédula de Ciudadanía es el documento oficial de identidad en Colombia expedido por la Registraduría Nacional. La cédula se expide al cumplir 18 años; extranjería corresponde a titulares de visas elegibles conforme a Migración Colombia."
   }
 ] },
   inputsTitle: "Tus datos",
@@ -72,24 +72,24 @@ export const hub: HubData = {
       },
       {
         "value": "valle_del_cauca",
-        "label": "Valle del Cauca (con estampillas)"
+        "label": "Valle del Cauca (confirmá cargos locales)"
       },
       {
         "value": "otro_departamento",
-        "label": "Otro departamento (ingresa sus estampillas)"
+        "label": "Otro departamento (confirmá cargos locales)"
       }
     ],
     "thousands": false
   },
   {
     "id": "c1__estampillas_departamentales",
-    "label": "Calculadora del costo del pasaporte colombiano 2026: Estampillas de tu departamento (COP)",
+    "label": "Cargos locales confirmados (COP)",
     "type": "number",
-    "value": 0,
+    "value": "",
     "min": 0,
     "step": 1000,
     "thousands": false,
-    "help": "Solo si elegiste \"otro departamento\": el valor de las estampillas lo fija cada gobernación (consúltalo en la oficina de pasaportes de tu departamento)."
+    "help": "Fuera de Bogotá, ingresá los cargos locales confirmados por la gobernación. Si faltan, sólo se informa el subtotal nacional."
   },
   {
     "id": "c2__tipo_tramite",
@@ -118,6 +118,14 @@ export const hub: HubData = {
         "label": "Cédula de extranjería"
       }
     ],
+    "thousands": false
+  },
+  {
+    "id": "c2__formato",
+    "label": "Formato de cédula para duplicado o rectificación",
+    "type": "select",
+    "value": "digital",
+    "options": [{"value":"digital","label":"Digital / policarbonato"},{"value":"amarilla","label":"Amarilla con hologramas"}],
     "thousands": false
   },
   {
@@ -272,59 +280,77 @@ export const hub: HubData = {
   fineprint: "Estimación informativa. Verifica los datos y las fuentes oficiales antes de decidir.",
   chart: { type: 'bars', caption: "Los principales resultados numéricos de la fórmula seleccionada." },
   breakdownTitle: "Resultados de la fórmula",
-  breakdownIntro: "Cada fila proviene de la fórmula de la calculadora original.",
+  breakdownIntro: "Cada resultado se basa en tarifas oficiales y los cargos locales que confirmaste.",
   faq: [
   {
     "q": "¿Cuánto cuesta el pasaporte colombiano en 2026?",
-    "a": "En Bogotá, $190.000 el ordinario y $323.000 el ejecutivo (tarifas vigentes desde el 6-abr-2026, Resolución 03969). En los departamentos se suman estampillas: en Valle del Cauca el ordinario llega a $343.700 y el ejecutivo a $476.700."
+    "a": "En Bogotá el ordinario cuesta $195.600 ($116.600 de libreta + $79.000 de timbre) y el ejecutivo $335.400 (Resolución 03969 de 2026). Fuera de Bogotá se suman los cargos departamentales que informe la gobernación."
   },
   {
     "q": "¿Por qué el pasaporte cuesta distinto según el departamento?",
-    "a": "Porque las gobernaciones cobran estampillas departamentales sobre el valor nacional (libreta + timbre). Cada asamblea fija las suyas: Bogotá no cobra estampillas y por eso es la opción más barata del país."
+    "a": "Las gobernaciones pueden agregar impuestos y estampillas al subtotal nacional. Consultá el monto local; el calculador no inventa una tarifa departamental."
   },
   {
-    "q": "¿Qué incluye el precio de $190.000 del ordinario?",
-    "a": "Dos componentes nacionales: $111.000 de la libreta (Cancillería) y $79.000 del impuesto de timbre. En Bogotá no se suma nada más; en los departamentos van encima las estampillas locales."
+    "q": "¿Qué incluye el precio de $195.600 del ordinario?",
+    "a": "$116.600 de la libreta más $79.000 de impuesto de timbre, según tarifas de Cancillería. Fuera de Bogotá pueden sumarse cargos locales."
   },
   {
-    "q": "¿Vale la pena el pasaporte ejecutivo?",
-    "a": "Solo si viajas muchísimo: la única diferencia práctica es que trae 48 páginas en vez de 32. La vigencia (10 años para adultos) y la validez internacional son idénticas, y cuesta $133.000 más."
+    "q": "¿Qué diferencia hay entre pasaporte ordinario y ejecutivo?",
+    "a": "El ordinario tiene 32 páginas y el ejecutivo 48; ambos tienen vigencia de 10 años. En Bogotá la diferencia de tarifa es $139.800."
   },
   {
-    "q": "¿Puedo sacar el pasaporte en Bogotá si vivo en otro departamento?",
-    "a": "Sí: cualquier colombiano puede tramitarlo en las sedes de la Cancillería en Bogotá sin importar dónde viva. Para quienes viven en departamentos con estampillas caras (como Valle), el viaje puede pagarse solo con el ahorro."
+    "q": "¿Cuánto tarda la entrega del pasaporte?",
+    "a": "Cancillería informa 24 a 48 horas en Bogotá, 48 horas en gobernaciones (confirmar según operación local) y 8 días hábiles en consulados, sujetos a condiciones operativas."
   },
   {
-    "q": "¿El nuevo diseño del pasaporte 2026 lo hizo más caro?",
-    "a": "No. La Cancillería confirmó que el cambio de diseño y la modernización tecnológica no implican costos adicionales: la tarifa solo se ajustó por IPC, más un aumento de $4.000 en el impuesto de timbre desde enero de 2026."
+    "q": "¿Tengo que cambiar mi pasaporte por el nuevo diseño?",
+    "a": "Cancillería informa que circulan dos diseños válidos. Consultá las reglas de expedición de la Resolución 10927 de 2026 antes de solicitar un nuevo documento."
   },
   {
-    "q": "¿Cuánto se demora la entrega del pasaporte?",
-    "a": "Depende de la sede: en general entre 1 y 8 días hábiles después de la toma de datos biométricos. En Bogotá suele ser más rápido que en las gobernaciones."
+    "q": "¿La cédula de ciudadanía digital por primera vez es gratis?",
+    "a": "Sí, al cumplir 18 años es gratuita. La atención inicial digital es presencial y sin cita según Registraduría."
+  },
+  {
+    "q": "¿Cuánto cuesta duplicar o rectificar la cédula en 2026?",
+    "a": "La tarifa nacional es $76.100 para digital/policarbonato y $67.350 para amarilla con hologramas, según Resolución 1500/2026. Confirmá el formato disponible."
+  },
+  {
+    "q": "¿Cuánto cuesta la cédula de extranjería?",
+    "a": "La expedición inicial tiene tarifa general $294.000 y entrega estimada de 10 días hábiles desde el pago. Hay excepciones por nacionalidad, edad y caso. Consultá Migración Colombia."
   }
 ],
   sources: [
   {
-    "name": "Nuevas tarifas de pasaportes a partir del 6 de abril de 2026 (Resolución 03969)",
-    "url": "https://chicago.consulado.gov.co/sala-de-prensa/noticias/nuevas-tarifas-de-pasaportes-partir-del-6-de-abril-de-2026",
+    "name": "Costos y medios de pago",
+    "url": "https://cancilleria.gov.co/atencion-y-servicio-al-ciudadano/tramites-y-servicios/pasaportes/costos-y-medios-de-pago",
+    "publisher": "Cancillería de Colombia"
+  },
+  {
+    "name": "Resolución 03969 de 2026",
+    "url": "https://www.cancilleria.gov.co/sites/default/files/FOTOS2025/RESOLUCION%2003969%20DE%202026.pdf",
     "publisher": "Cancillería de Colombia",
     "date": "2026"
   },
   {
-    "name": "Precio pasaporte colombiano 2026: tarifas en Valle del Cauca y nuevo diseño",
-    "url": "https://occidente.co/colombia/precio-pasaporte-colombiano-2026-tarifas-valle-del-cauca-nuevo-diseno/",
-    "publisher": "Diario Occidente",
+    "name": "Preguntas frecuentes y requisitos, Resolución 10927",
+    "url": "https://cancilleria.gov.co/atencion-y-servicio-al-ciudadano/tramites-y-servicios/pasaportes/preguntas-frecuentes",
+    "publisher": "Cancillería de Colombia"
+  },
+  {
+    "name": "Tarifas vigentes Resolución 1500/2026",
+    "url": "https://www.registraduria.gov.co/tarifas-vigentes.html",
+    "publisher": "Registraduría Nacional",
     "date": "2026"
   },
   {
-    "name": "Nuevo pasaporte colombiano: precios desde abril de 2026",
-    "url": "https://www.infobae.com/colombia/2026/02/25/nuevo-pasaporte-colombiano-este-es-el-precio-que-deberan-pagar-los-ciudadanos-desde-2026/",
-    "publisher": "Infobae Colombia",
-    "date": "2026"
+    "name": "Cédula digital primera vez",
+    "url": "https://www.registraduria.gov.co/Cedula-digital-Primera-vez-7585.html",
+    "publisher": "Registraduría Nacional"
   },
   {
-    "name": "DANE — información estadística",
-    "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos"
+    "name": "Cédula de extranjería, expedición inicial",
+    "url": "https://www.migracioncolombia.gov.co/tramites-y-servicios/tramites-generales/cedula-de-extranjeria",
+    "publisher": "Migración Colombia"
   }
 ],
   replaces: [
@@ -332,4 +358,5 @@ export const hub: HubData = {
     '/co/calculadora-curp-colombia-cedula-ciudadania-extranjeria-validez', // Absorbida como caso calculable con formulaId curp-colombia-cedula-ciudadania-extranjeria-validez.
   ],
   lastReviewed: '2026-08-16',
+  lastContentUpdate: '2026-12-07',
 };

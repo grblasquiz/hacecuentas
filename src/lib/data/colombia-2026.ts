@@ -379,12 +379,9 @@ export const LIBRETA_MILITAR_2026 = {
 
 /**
  * Pasaporte colombiano 2026 — Resolución 03969 del 26-mar-2026 (rige desde el 06-abr-2026), Cancillería.
- * Bogotá: libreta + impuesto de timbre. Departamentos suman estampillas propias (ej. Valle del Cauca).
+ * Bogotá: libreta + impuesto de timbre. Cargos departamentales: confirmar en cada gobernación.
  */
-export const PASAPORTE_2026 = {
-  bogota: { ordinario: 111_000, ejecutivo: 244_000, impuestoTimbre: 79_000 }, // totales: $190.000 y $323.000
-  valleDelCauca: { ordinarioTotal: 343_700, ejecutivoTotal: 476_700 },
-} as const;
+export { PASAPORTE_2026 } from './colombia-documentos-2026';
 
 /** Ahorro digital 2026 — Cajitas Nu 11,25% EA (desde 09-abr-2026) vs Nequi 0,1% EA (verificado 2026-07-18). */
 export const AHORRO_DIGITAL_2026 = {
