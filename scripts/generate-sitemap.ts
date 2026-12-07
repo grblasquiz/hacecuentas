@@ -21,6 +21,7 @@
  */
 
 import { reportNewsDate } from '../src/lib/monthly-financial-report-series';
+import { colombiaLaborDataDate } from './lib/colombia-labor-lastmod';
 import { escalasConvenios } from '../src/lib/data/escalas-convenios-verificadas.ts';
 import { SALARIO_MINIMO_2027 } from '../src/lib/data/salario-minimo-2027.ts';
 import { readFileSync, writeFileSync, statSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
@@ -290,6 +291,7 @@ function getPageLastMod(pagePath: string, fallback: string): string {
   const pagesDir = join(ROOT, 'src', 'pages');
   const slug = pagePath.replace(/^\/|\/$/g, '') || 'index';
   const trackerReview = minimumWageTrackerReviews.get(slug);
+  let scopedDataRevision: string | null = null;
   const directCandidates = [
     join(pagesDir, `${slug}.astro`),
     join(pagesDir, slug, 'index.astro'),
@@ -331,6 +333,10 @@ function getPageLastMod(pagePath: string, fallback: string): string {
       const rel = relative(ROOT, resolved).replace(/\\/g, '/');
       // El archivo se comparte entre países. La revisión corresponde a cada ficha.
       if (trackerReview && rel === 'src/lib/data/salario-minimo-2027.ts') continue;
+      if (rel === 'src/lib/data/colombia-2026.ts') {
+        const scoped = colombiaLaborDataDate(slug, readFileSync(resolved, 'utf8'));
+        if (scoped) { scopedDataRevision = scoped; continue; }
+      }
       if (rel.startsWith('src/data/') || rel.startsWith('src/lib/data/')) {
         candidates.add(resolved);
       }
@@ -340,7 +346,7 @@ function getPageLastMod(pagePath: string, fallback: string): string {
   if (['simulador-jubilacion-anses','jubilacion/cuanto-voy-a-cobrar','jubilacion/cuando-me-jubilo','jubilacion/pensiones'].includes(slug)) {
     candidates.add(join(ROOT,'src/data/live/anses.json'));
   }
-  let best = trackerReview ?? '';
+  let best = [trackerReview ?? '', scopedDataRevision ?? ''].sort().at(-1) || '';
   for (const c of candidates) {
     if (!existsSync(c)) continue;
     const d = getLastMod(c, '');
