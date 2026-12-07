@@ -6,6 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PreferredSourceCta from '../../components/PreferredSourceCta.astro';
 import { filterByIncremental } from '../../lib/incremental';
+import { monthlyFinancialReportSeries } from '../../lib/monthly-financial-report-series';
 import { ALL_HUBS, allSilos } from '../../lib/hubs/registry';
 import {
   CATEGORIAS as MONO_CATEGORIAS,
@@ -29,13 +30,14 @@ export async function getStaticPaths() {
     'informe-financiero-argentina-2026-07',
     'salario-minimo-mexico-2027-que-se-espera',
   ]);
+  const asOf = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   return filterByIncremental(all, 'blog').filter((p: any) => !dedicatedRoutes.has(p.slug)).map((p: any) => ({
     params: { slug: p.slug },
-    props: { post: p },
+    props: { post: p, monthlySeries: monthlyFinancialReportSeries(all, p.slug, asOf) },
   }));
 }
 
-const { post: rawPost } = Astro.props;
+const { post: rawPost, monthlySeries } = Astro.props;
 
 // La guía nació antes de publicarse la escala definitiva de agosto. Para evitar
 // que vuelva a competir con datos proyectados, reemplazamos el bloque fiscal
@@ -463,6 +465,19 @@ const isYmylBottom = ['finanzas', 'negocios'].includes(post.category);
       </div>
     </header>
 
+    {monthlySeries && (
+      <nav class="bp-monthly-series" aria-label="Ediciones del informe financiero">
+        <p><strong>Edición de {monthlySeries.current.label}.</strong> {monthlySeries.latest ? 'Las cifras reflejan el corte de ese mes.' : 'Es la edición más reciente disponible.'}</p>
+        <div class="bp-monthly-series__links">
+          {monthlySeries.latest && (
+            <a class="bp-monthly-series__latest" href={monthlySeries.latest.href}>Leer informe de {monthlySeries.latest.label} →</a>
+          )}
+          {monthlySeries.previous && <a href={monthlySeries.previous.href}>← {monthlySeries.previous.label}</a>}
+          {monthlySeries.next && <a href={monthlySeries.next.href}>{monthlySeries.next.label} →</a>}
+        </div>
+      </nav>
+    )}
+
     {inlineHeroImage && inlineHeroImageSmall && (
       <figure class="bp-hero-media">
         <img
@@ -842,6 +857,18 @@ const isYmylBottom = ['finanzas', 'negocios'].includes(post.category);
     display: inline-flex; align-items: center; gap: 0.3rem;
     color: var(--success); font-weight: 600;
   }
+
+  .bp-monthly-series {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border, #d9dfeb);
+    border-radius: 0.8rem;
+    margin: 1rem 0;
+    color: inherit;
+  }
+  .bp-monthly-series p { margin: 0 0 0.65rem; }
+  .bp-monthly-series__links { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; }
+  .bp-monthly-series__links a { text-decoration: underline; text-underline-offset: 3px; }
+  .bp-monthly-series__latest { font-weight: 700; }
 
   .bp-hero-media {
     max-width: 820px;
