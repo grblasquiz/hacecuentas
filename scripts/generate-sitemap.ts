@@ -968,7 +968,11 @@ sitemaps.push({
     core('/pe/datos-sueldo-minimo-peru-2027', '0.7', 'monthly'),
     core('/trabajo/salario-real-por-gremio', '0.7', 'monthly'),
     core('/trabajo/sueldo-neto-a-bruto', '0.8', 'monthly'),
-    ...escalasConvenios.map(escala => core(`/trabajo/escalas/${escala.slug}`, '0.8', 'monthly')),
+    ...escalasConvenios.map(escala => {
+      const item=core(`/trabajo/escalas/${escala.slug}`, '0.8', 'monthly');
+      const update=pickIfValid(escala.lastContentUpdate);
+      return {...item,lastmod:update && update>item.lastmod?update:item.lastmod};
+    }),
     core('/',                                    '1.0',  'daily',   true),
     // Pilares (jul-2026): los 4 hubs que concentran la autoridad interna.
     core('/sueldos-y-trabajo',                   '0.95', 'weekly'),

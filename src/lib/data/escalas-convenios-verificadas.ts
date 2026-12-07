@@ -10,6 +10,7 @@ type Escala = {
   note: string;
   source: { name: string; url: string };
   calculator?: { label: string; href: string };
+  lastContentUpdate?: string;
 };
 
 export const escalasConvenios: Escala[] = [
@@ -92,7 +93,8 @@ export const escalasConvenios: Escala[] = [
     slug: 'casas-particulares',
     title: 'Escala salarial de Casas Particulares',
     month: CASAS_MES,
-    description: 'Mínimos por hora y por mes para empleadas domésticas y personal de casas particulares, con y sin retiro.',
+    lastContentUpdate: '2026-12-07',
+    description: 'Escala por hora y por mes de casas particulares, con y sin retiro. Calculá el aguinaldo bruto y conocé el plazo de diciembre.',
     columns: ['Categoría', 'Hora con retiro', 'Hora sin retiro', 'Mes con retiro', 'Mes sin retiro'],
     rows: CASAS_ESCALA.map(({ label, rates }) => [label, ...rates.map(pesosCasas)]),
     note: 'Mínimos desde diciembre, con el aumento del 1,6% que fija la resolución. Si realiza tareas de varias categorías, corresponde la principal habitual. El adicional del 31% se aplica en las zonas que indica el anexo.',

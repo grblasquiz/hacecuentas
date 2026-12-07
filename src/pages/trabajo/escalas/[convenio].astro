@@ -6,6 +6,8 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { escalasConvenios } from '../../../lib/data/escalas-convenios-verificadas';
+import CasasParticularesSac from '../../../components/CasasParticularesSac.astro';
+import { CASAS_SAC_FUENTE } from '../../../lib/casas-sac';
 
 export function getStaticPaths() {
   return escalasConvenios.map(escala => ({ params: { convenio: escala.slug }, props: { escala } }));
@@ -24,7 +26,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: escala.title, inLanguage: 'es-AR',
-      publisher: { '@id': 'https://hacecuentas.com/#organization' }, citation: [escala.source.url] },
+      publisher: { '@id': 'https://hacecuentas.com/#organization' }, citation: [escala.source.url, ...(escala.slug === 'casas-particulares' ? [CASAS_SAC_FUENTE] : [])] },
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map((crumb, index) => ({
       '@type': 'ListItem', position: index + 1, name: crumb.label,
       item: index === crumbs.length - 1 ? canonical : `https://hacecuentas.com${crumb.href}`,
@@ -47,6 +49,7 @@ const schema = {
     </div>
     <p>{escala.note}</p>
     <p>Fuente <a href={escala.source.url}>{escala.source.name}</a>.</p>
+    {escala.slug === 'casas-particulares' && <CasasParticularesSac />}
     <h2>Calculá con los datos de tu recibo</h2>
     <ul>
       {escala.calculator

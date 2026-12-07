@@ -1,0 +1,51 @@
+---
+import { CASAS_ESCALA, CASAS_MES, pesosCasas } from '../lib/data/casas-particulares-escala';
+import { calcularSacCasas, CASAS_SAC_FUENTE } from '../lib/casas-sac';
+const example = CASAS_ESCALA.find(x=>x.key==='tareas-gen')?.rates[2];
+if (typeof example!=='number') throw new Error('Falta importe de referencia de tareas generales con retiro');
+const exampleSac = calcularSacCasas(example,6);
+---
+<section id="aguinaldo-casas" class="sac-panel" aria-labelledby="casas-sac-title">
+  <h2 id="casas-sac-title">Cuánto es el aguinaldo del personal de casas particulares</h2>
+  <p>El medio aguinaldo equivale al <strong>50% de la mayor remuneración mensual del semestre</strong>. En casas particulares, la segunda cuota se paga en la <strong>última jornada laboral de diciembre</strong> (régimen especial Ley 26.844). Si se trabajaron menos de seis meses, corresponde la parte proporcional.</p>
+  <p>Ejemplo orientativo: si el mejor sueldo mensual fue el mínimo de tareas generales con retiro de {CASAS_MES} ({pesosCasas(example)}), y se trabajó el semestre completo, el SAC bruto sería <strong>{pesosCasas(exampleSac)}</strong>. Usá tu remuneración efectiva, con los conceptos remunerativos que correspondan.</p>
+  <form id="casas-sac-form" class="sac-form">
+    <label>Mayor remuneración mensual ($ ARS)
+      <input id="casas-sac-best" type="number" min="0" step="0.01" required value={example} />
+    </label>
+    <label>Meses completos trabajados en el semestre
+      <select id="casas-sac-months">{Array.from({length:7},(_,i)=><option value={i} selected={i===6}>{i}</option>)}</select>
+    </label>
+    <button type="submit">Calcular aguinaldo bruto</button>
+    <p class="sac-result" aria-live="polite">Aguinaldo estimado: <output id="casas-sac-answer">{pesosCasas(exampleSac)}</output></p>
+  </form>
+  <p class="sac-note">Para meses parciales, licencias u otra situación particular, verificá el proporcional exacto según el tiempo de servicio. El cálculo anterior sólo contempla meses completos; no liquida descuentos. <a href={CASAS_SAC_FUENTE}>Fuente oficial: Trabajo — aguinaldo de casas particulares</a>.</p>
+</section>
+<script>
+  import { calcularSacCasas } from '../lib/casas-sac';
+  import { pesosCasas } from '../lib/data/casas-particulares-escala';
+  const f=document.querySelector<HTMLFormElement>('#casas-sac-form');
+  if(f){
+    const output=f.querySelector<HTMLOutputElement>('#casas-sac-answer')!;
+    const update=()=>{
+      try {
+        const raw=f.querySelector<HTMLInputElement>('#casas-sac-best')!.value;
+        if(raw.trim()==='') throw new Error('Ingresá la mayor remuneración.');
+        const months=Number(f.querySelector<HTMLSelectElement>('#casas-sac-months')!.value);
+        output.textContent=pesosCasas(calcularSacCasas(Number(raw),months));
+      }catch(e){ output.textContent=e instanceof Error?e.message:'Revisá los datos.'; }
+    };
+    f.addEventListener('submit',e=>{e.preventDefault();update()});
+    f.addEventListener('input',update);
+  }
+</script>
+<style>
+  .sac-panel{border:1px solid var(--border,#cfd6dd);border-radius:12px;padding:1rem;margin:1.5rem 0}
+  .sac-form{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}
+  .sac-form label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;min-width:0}
+  .sac-form input,.sac-form select{width:100%;min-width:0;padding:.7rem;border:1px solid var(--border,#cfd6dd);border-radius:8px;background:transparent;color:inherit}
+  .sac-form button{padding:.75rem;border:1px solid var(--border,#cfd6dd);border-radius:8px;cursor:pointer;font-weight:600}
+  .sac-result{grid-column:1/-1;margin:0!important;font-size:1.1rem}
+  output{font-weight:750}
+  .sac-note{font-size:.9rem}
+</style>
