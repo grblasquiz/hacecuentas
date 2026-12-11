@@ -27,7 +27,7 @@ export const hub: HubData = {
         answer: 'Al renunciar cobrás lo devengado: días del mes, SAC proporcional y vacaciones no gozadas.',
         yes: [
           'Días trabajados del último mes (sueldo ÷ 30 × días)',
-          'SAC proporcional al tiempo trabajado en el semestre (arts. 121 a 123 LCT)',
+          'SAC proporcional: remuneraciones devengadas en el semestre hasta el cese ÷ 12 (Art. 123 LCT)',
           'Vacaciones no gozadas, a razón de sueldo ÷ 25 por día (Art. 156 LCT)',
           'SAC sobre esas vacaciones (Art. 123 LCT)',
         ],
@@ -99,7 +99,8 @@ export const hub: HubData = {
     { id: 'sueldo', label: 'Último sueldo bruto mensual', prefix: '$', value: '1.500.000', thousands: true },
     { id: 'diasMes', label: 'Días trabajados en el último mes', type: 'number', min: 0, max: 30, value: 15, suffix: 'días' },
     { id: 'diasVac', label: 'Días de vacaciones no gozadas', type: 'number', min: 0, max: 60, value: 14, suffix: 'días' },
-    { id: 'mesesSemestre', label: 'Días trabajados del semestre en curso', type: 'number', min: 0, max: 180, value: 90, suffix: 'días' },
+    { id: 'sacAcumulado', label: 'Total bruto remunerativo del semestre hasta el cese', prefix: '$', value: '4.800.000', thousands: true },
+    { id: 'mesesSemestre', label: 'Días trabajados del semestre en curso (sólo casas particulares)', type: 'number', min: 0, max: 180, value: 90, suffix: 'días' },
     { id: 'anios', label: 'Años de antigüedad', type: 'number', min: 0, max: 50, value: 4 },
     { id: 'meses', label: 'Meses sueltos además de los años', type: 'number', min: 0, max: 11, value: 5 },
   ],
@@ -122,6 +123,10 @@ export const hub: HubData = {
     {
       q: '¿Qué rubros tiene la liquidación final por renuncia?',
       a: 'Como base: días trabajados del mes, aguinaldo proporcional y vacaciones no gozadas. También pueden existir horas extra, comisiones, premios u otros conceptos ya devengados. El SAC sobre vacaciones no gozadas tiene criterios jurídicos divergentes, por eso el resultado debe tomarse como estimación.',
+    },
+    {
+      q: '¿Cómo calculo el aguinaldo proporcional si renuncio?',
+      a: 'En el régimen general, sumá las remuneraciones brutas devengadas desde el comienzo del semestre hasta el cese y dividí por 12 (Art. 123 LCT). Incluí los conceptos remunerativos del último mes parcial; no uses el último sueldo como si fuera el total. Si el acumulado es $3.600.000, el aguinaldo bruto es $300.000.',
     },
     {
       q: '¿Con cuánta anticipación tengo que avisar que renuncio?',

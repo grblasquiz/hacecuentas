@@ -175,7 +175,11 @@ import HubCitableStats from '../../components/hub/HubCitableStats.astro';
       // ---- Rama por defecto: renuncia común (LCT) ----
       const diasTrabajados = (sueldo / 30) * diasMes;
       const vacaciones = (sueldo / 25) * diasVac;
-      const sacProp = (sueldo / 2) * (diasSemestre / 180);
+      const sacBase = v.sacAcumulado;
+      if (typeof sacBase !== 'number' || !Number.isFinite(sacBase) || sacBase < 0) {
+        return { total: 'Pendiente', sub: 'Ingresá las remuneraciones del semestre hasta el cese.', rows: [], chart: [] };
+      }
+      const sacProp = sacBase / 12;
       const sacVac = vacaciones / 12;
       const total = diasTrabajados + vacaciones + sacProp + sacVac;
 
@@ -185,7 +189,7 @@ import HubCitableStats from '../../components/hub/HubCitableStats.astro';
           diasMes + ' días del último mes · ' + diasVac + ' días de vacaciones sin tomar · sin indemnización por antigüedad ni preaviso',
         rows: [
           { k: 'Días trabajados del último mes', ref: 'sueldo ÷ 30', v: diasTrabajados, extra: true },
-          { k: 'Aguinaldo proporcional (' + diasSemestre + '/180 días)', ref: 'Arts. 121 a 123', v: sacProp },
+          { k: 'Aguinaldo proporcional', ref: 'Art. 123 LCT — remuneraciones devengadas ÷ 12', v: sacProp },
           { k: 'Vacaciones no gozadas (' + diasVac + ' días)', ref: 'Art. 156', v: vacaciones },
           { k: 'SAC sobre vacaciones', ref: 'Art. 123', v: sacVac },
         ],
