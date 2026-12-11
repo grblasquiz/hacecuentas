@@ -14,7 +14,7 @@ export const hub: HubData = {
   lede:
     'Partimos del caso más habitual: tenés el bruto y querés saber cuánto cobrás. Si lo tuyo es al revés —cuánto te tienen que poner de bruto para cobrar X— o si sos monotributista, cambiá el caso abajo.',
   stamps: [
-    'Revisado 31-07-2026',
+    'Cálculo revisado 11-12-2026',
     `Tope SIPA ${SIPA_VIGENTE.label.toLowerCase()}`,
     'Ganancias estimada con escala 2026',
     'Cálculo explicado',
@@ -275,6 +275,6 @@ export const hub: HubData = {
     '/calculadora-bonus-anual-marco-fiscal-neto',
   ],
 
-  lastReviewed: '2026-09-20',
+  lastReviewed: '2026-12-11',
   audience: 'AR',
 };
