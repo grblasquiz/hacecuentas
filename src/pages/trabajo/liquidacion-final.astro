@@ -120,18 +120,16 @@ import HubCitableStats from '../../components/hub/HubCitableStats.astro';
         const diasAnio = propVac ? Math.floor((antTotalMeses * 30) / 20) : t.dias;
         const labelVac = propVac ? 'proporcional, Art. 153' : t.label;
         return {
-          total: H.ars(indemn + sacVac),
+          total: H.ars(indemn),
           sub:
             diasVac + ' días no gozados × ' + H.ars(valorDia) + ' por día · te correspondían ' +
-            diasAnio + ' días (' + labelVac + ')',
+            diasAnio + ' días (' + labelVac + ')' + (sacVac > 0 ? ' · Con SAC sobre vacaciones, si corresponde: ' + H.ars(indemn + sacVac) : ''),
           rows: [
             { k: 'Valor del día de vacaciones', ref: 'Art. 155 — sueldo ÷ 25', v: valorDia },
             { k: 'Vacaciones no gozadas (' + diasVac + ' días)', ref: 'Art. 156', v: indemn, extra: true },
-            { k: 'SAC sobre vacaciones', ref: 'Art. 123', v: sacVac },
           ],
           chart: [
             { label: 'Vacaciones no gozadas', value: indemn, tone: 'main' },
-            { label: 'SAC sobre vacaciones', value: sacVac, tone: 'prop' },
           ],
         };
       }
@@ -181,22 +179,21 @@ import HubCitableStats from '../../components/hub/HubCitableStats.astro';
       }
       const sacProp = sacBase / 12;
       const sacVac = vacaciones / 12;
-      const total = diasTrabajados + vacaciones + sacProp + sacVac;
+      const total = diasTrabajados + vacaciones + sacProp;
 
       return {
         total: H.ars(total),
         sub:
-          diasMes + ' días del último mes · ' + diasVac + ' días de vacaciones sin tomar · sin indemnización por antigüedad ni preaviso',
+          diasMes + ' días del último mes · ' + diasVac + ' días de vacaciones sin tomar · sin indemnización por antigüedad ni preaviso' + (sacVac > 0 ? ' · Con SAC sobre vacaciones, si corresponde: ' + H.ars(total + sacVac) : ''),
         rows: [
           { k: 'Días trabajados del último mes', ref: 'sueldo ÷ 30', v: diasTrabajados, extra: true },
           { k: 'Aguinaldo proporcional', ref: 'Art. 123 LCT — remuneraciones devengadas ÷ 12', v: sacProp },
           { k: 'Vacaciones no gozadas (' + diasVac + ' días)', ref: 'Art. 156', v: vacaciones },
-          { k: 'SAC sobre vacaciones', ref: 'Art. 123', v: sacVac },
         ],
         chart: [
           { label: 'Días trabajados del mes', value: diasTrabajados, tone: 'main' },
           { label: 'SAC proporcional', value: sacProp, tone: 'prop' },
-          { label: 'Vacaciones no gozadas + su SAC', value: vacaciones + sacVac, tone: 'good' },
+          { label: 'Vacaciones no gozadas', value: vacaciones, tone: 'good' },
         ],
       };
     });

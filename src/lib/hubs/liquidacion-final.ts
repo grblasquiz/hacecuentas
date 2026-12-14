@@ -29,9 +29,9 @@ export const hub: HubData = {
           'Días trabajados del último mes (sueldo ÷ 30 × días)',
           'SAC proporcional: remuneraciones devengadas en el semestre hasta el cese ÷ 12 (Art. 123 LCT)',
           'Vacaciones no gozadas, a razón de sueldo ÷ 25 por día (Art. 156 LCT)',
-          'SAC sobre esas vacaciones (Art. 123 LCT)',
         ],
         warn: [
+          'El SAC sobre vacaciones no gozadas tiene criterios judiciales distintos. La calculadora muestra ese importe y el total alternativo por separado.',
           'NO cobrás indemnización por antigüedad (Art. 245): eso es exclusivo del despido',
           'NO cobrás preaviso ni integración del mes: al revés, sos vos quien debe preavisar (Art. 240)',
           'Si no preavisás, el empleador puede descontarte el equivalente al plazo omitido',
@@ -65,12 +65,13 @@ export const hub: HubData = {
         answer: 'Las vacaciones no gozadas se pagan siempre, renuncies o te despidan.',
         yes: [
           'Valor del día de vacaciones = sueldo ÷ 25 (Art. 155 LCT)',
-          'Se multiplica por los días no gozados y se suma el SAC sobre ese importe',
+          'Se multiplica por los días no gozados para estimar el importe base',
           'Se cobra cualquiera sea la causa del cese: renuncia, despido o mutuo acuerdo',
         ],
         warn: [
           'Estando el contrato vigente las vacaciones NO se pueden cambiar por plata: sólo se indemnizan al egresar',
           'El divisor es 25, no 30: el día de vacaciones vale más que el día común',
+          'Si corresponde sumar la incidencia de SAC, se muestra un segundo total por separado.',
         ],
         plazo: 'por antigüedad te corresponden 14 días (hasta 5 años), 21 (5-10), 28 (10-20) o 35 (más de 20).',
       },
@@ -110,7 +111,7 @@ export const hub: HubData = {
     type: 'donut',
     title: 'Composición de la liquidación',
     caption:
-      'Cada porción es un rubro devengado: los días trabajados del mes, el aguinaldo proporcional y las vacaciones no gozadas con su SAC. En la renuncia no hay porción de indemnización.',
+      'Cada porción es un rubro devengado: los días trabajados del mes, el aguinaldo proporcional y las vacaciones no gozadas. El SAC sobre esas vacaciones se estima por separado porque hay criterios judiciales distintos. En la renuncia no hay porción de indemnización.',
   },
   breakdownTitle: 'Qué pesa en tu liquidación final',
   breakdownIntro: 'Las barras comparan cada concepto con el rubro más grande.',
@@ -118,11 +119,11 @@ export const hub: HubData = {
   faq: [
     {
       q: 'Si renuncio, ¿cobro indemnización por antigüedad?',
-      a: 'No. La indemnización del Art. 245 LCT es la reparación del despido sin causa. Al renunciar cobrás solamente lo devengado: los días trabajados del último mes, el SAC proporcional y las vacaciones no gozadas con su SAC. Tampoco corresponde preaviso ni integración del mes de egreso.',
+      a: 'No. La indemnización del Art. 245 LCT es la reparación del despido sin causa. Al renunciar cobrás solamente lo devengado: los días trabajados del último mes, el SAC proporcional y las vacaciones no gozadas. El SAC sobre esas vacaciones no se incluye como rubro automático. Tampoco corresponde preaviso ni integración del mes de egreso.',
     },
     {
       q: '¿Qué rubros tiene la liquidación final por renuncia?',
-      a: 'Como base: días trabajados del mes, aguinaldo proporcional y vacaciones no gozadas. También pueden existir horas extra, comisiones, premios u otros conceptos ya devengados. El SAC sobre vacaciones no gozadas tiene criterios jurídicos divergentes, por eso el resultado debe tomarse como estimación.',
+      a: 'Como base: días trabajados del mes, aguinaldo proporcional y vacaciones no gozadas. También pueden existir horas extra, comisiones, premios u otros conceptos ya devengados. El SAC sobre vacaciones no gozadas tiene criterios jurídicos divergentes, por eso mostramos el total base y, si hay vacaciones, el escenario que incluye ese adicional.',
     },
     {
       q: '¿Cómo calculo el aguinaldo proporcional si renuncio?',
@@ -138,7 +139,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cómo se calculan las vacaciones no gozadas al renunciar?',
-      a: 'Se toma el sueldo dividido 25 (Art. 155 LCT) y se multiplica por los días no gozados. Ese divisor 25 hace que el día de vacaciones valga más que el día común, que se calcula sobre 30. Al resultado se le suma el SAC (una doceava parte).',
+      a: 'Se toma el sueldo dividido 25 (Art. 155 LCT) y se multiplica por los días no gozados. Ese divisor 25 hace que el día de vacaciones valga más que el día común, que se calcula sobre 30. Para sueldos mensuales, es la base de la estimación. Hay criterios judiciales distintos sobre si corresponde sumar el SAC sobre ese importe. Mostramos por separado un escenario que suma una doceava parte. No cambia el SAC proporcional devengado del art. 123.',
     },
     {
       q: '¿Cuántos días de vacaciones me corresponden por año?',
@@ -199,7 +200,7 @@ export const hub: HubData = {
     '/calculadora-dias-vacaciones-ganadas-antiguedad-lct',
   ],
 
-  lastReviewed: '2026-08-07',
+  lastReviewed: '2026-12-14',
   audience: 'AR',
 };
 
