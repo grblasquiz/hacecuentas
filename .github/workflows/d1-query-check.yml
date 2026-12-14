@@ -1,0 +1,75 @@
+name: D1 read query check
+on:
+  push:
+    branches: [ops/d1-query-check-20261214]
+    paths: ['.github/workflows/d1-query-check.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check known query categories and index coverage
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: python
+        run: |
+          import os, datetime, json, re, urllib.request, urllib.error
+          acct = os.environ['CLOUDFLARE_ACCOUNT_ID']
+          db = '73216cf9-dba3-4c16-875c-4073d8184bcd'
+          def post(endpoint, body):
+              req = urllib.request.Request('https://api.cloudflare.com/client/v4/'+endpoint, data=json.dumps(body).encode(), headers={'Content-Type':'application/json','Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})
+              try:
+                  with urllib.request.urlopen(req,timeout=15) as response:
+                      data=json.load(response)
+              except urllib.error.HTTPError as exc:
+                  print('Request status',exc.code)
+                  return None
+              except Exception:
+                  print('Service unavailable')
+                  return None
+              if data.get('errors'):
+                  detail = str(data['errors']).lower()
+                  print('Check unavailable:', 'access' if re.search('permission|auth|access|scope|forbidden',detail) else 'window' if 'time' in detail else 'quota' if 'limit' in detail else 'query')
+                  return None
+              return data
+          
+          # Only fixed labels tied to code in this repo. No raw SQL, IDs, usage figures or database values in logs.
+          tables = 'vitals_rate_limits web_vitals calc_suggestions calc_votes fx_live series_live coop_aggregates coop_contributions sessions users user_profile result_alerts push_subscriptions newsletter_subs newsletter_interests auth_codes email_results calc_feedback error_reports legal_leads suggestion_votes'.split()
+          def label(sql):
+              sql=' '.join((sql or '').lower().split())
+              table=next((t for t in tables if re.search(r'\b'+t+r'\b',sql)), 'other')
+              ops='select delete insert update replace'.split()
+              op=next((s for s in ops if sql.startswith(s)), 'other')
+              kind=next((s for s in ['group by','sum(','count(','join ','order by','where','limit '] if s in sql),'simple')
+              return (op,table,kind)
+          query="""query getD1QueriesOverviewQuery($accountTag: string, $filter: ZoneWorkersRequestsFilter_InputObject) {
+           viewer { accounts(filter:{accountTag:$accountTag}) {
+           d1QueriesAdaptiveGroups(limit:50, filter:$filter, orderBy:[sum_rowsRead_DESC]) {
+             sum {rowsRead} count dimensions {query databaseId}
+           } } } }"""
+          now=datetime.datetime.now(datetime.timezone.utc)
+          day=now.replace(hour=0,minute=0,second=0,microsecond=0)
+          def fmt(t): return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+          for period,start,end in [('current',day,now),('previous',day-datetime.timedelta(days=1),day-datetime.timedelta(seconds=1))]:
+              res=post('graphql', {'query':query,'operationName':'getD1QueriesOverviewQuery','variables':{'accountTag':acct,'filter':{'AND':[{'datetimeHour_geq':fmt(start),'datetimeHour_leq':fmt(end)}]}}})
+              if not res: break
+              groups=((res.get('data') or {}).get('viewer') or {}).get('accounts') or []
+              rows=groups[0]['d1QueriesAdaptiveGroups'] if groups else []
+              if not rows:
+                  print(period,'no metrics');continue
+              own=[r for r in rows if r['dimensions']['databaseId']==db]
+              reads=lambda r:r['sum']['rowsRead'] or 0
+              frac=sum(map(reads,own))/max(1,sum(map(reads,rows)))
+              print(period, 'HC dominant' if frac>.8 else 'HC minor' if frac<.2 else 'mixed')
+              for r in own[:5]:
+                  total=reads(r)
+                  print('category',*label(r['dimensions']['query']), 'high' if total>=500000 else 'medium' if total>=50000 else 'low', 'broad' if total/max(1,r['count'])>=100 else 'narrow')
+          # Read only schema metadata, never touch telemetry or form records.
+          sql="SELECT name FROM sqlite_schema WHERE type='index' AND name IN ('vitals_rate_limits_expiry','idx_vitals_ts','idx_votes_slug','idx_coop_dataset_seg','idx_coop_agg_dataset','idx_suggestions_status') LIMIT 6"
+          meta=post('accounts/'+acct+'/d1/database/'+db+'/query',{'sql':sql})
+          if meta and meta.get('success'):
+              present={r['name'] for r in meta['result'][0]['results']}
+              for name in re.findall(r"'([a-z_]+)'",sql):
+                  print('schema',name,'ok' if name in present else 'check')
