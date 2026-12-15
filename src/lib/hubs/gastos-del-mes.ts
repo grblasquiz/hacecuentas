@@ -19,7 +19,7 @@ export const hub: HubData = {
   slug: 'finanzas-personales/gastos-del-mes',
   title: '¿En qué se me va la plata? Calculadora de gastos del mes',
   description:
-    'Cuánto se te va por mes en vivienda, comida, transporte, suscripciones y delivery, con el reparto por rubro en un solo gráfico. Usa la canasta básica del INDEC y la tarifa SUBE vigente. Incluye comparador de precio por kilo.',
+    'Cuánto se te va por mes en vivienda, comida, transporte, suscripciones y delivery, con el reparto por rubro en un solo gráfico. Incluye una referencia de la canasta básica del INDEC y un cálculo de transporte. Incluye comparador de precio por kilo.',
   silo: 'Finanzas personales',
   siloHref: '/finanzas-personales',
 
@@ -42,12 +42,12 @@ export const hub: HubData = {
         answer: 'El reparto de tu mes por rubro: vivienda, comida, transporte, suscripciones y delivery.',
         yes: [
           'Vivienda: alquiler o cuota, más expensas y servicios (luz, gas, agua, internet, celular)',
-          'Comida en casa: lo que gastás en el súper, o la canasta básica total del INDEC según tu hogar',
+          'Comida en casa: lo que cargues como gasto de supermercado',
           'Transporte: los viajes en colectivo del mes con la escala de descuentos SUBE aplicada',
           'Suscripciones, delivery y cigarrillos, que son los rubros que más se subestiman',
         ],
         warn: [
-          'Si dejás el súper en $0 usamos la Canasta Básica Total del INDEC para tu composición de hogar: es un piso de subsistencia, no lo que gasta una familia promedio.',
+          'Si dejás el súper en $0, no suma ningún gasto de comida. La canasta del INDEC de la sección de preguntas frecuentes se muestra sólo como referencia.',
           'No entran los gastos anuales prorrateados (patente, seguro, ABL, vacaciones): sumalos aparte para ver el número real.',
           'Las cuotas de tarjeta ya pagadas no son gasto nuevo del mes, pero sí comprometen ingresos futuros.',
         ],
@@ -126,7 +126,7 @@ export const hub: HubData = {
       prefix: '$',
       value: '0',
       thousands: true,
-      help: 'Dejalo en 0 y usamos la Canasta Básica Total del INDEC para tu hogar.',
+      help: 'Cargá tu gasto mensual. Si lo dejás en 0, no suma al total.',
     },
     { id: 'adultos', label: 'Adultos en el hogar', type: 'number', min: 0, max: 12, value: 2 },
     { id: 'menores', label: 'Menores en el hogar', type: 'number', min: 0, max: 12, value: 1 },
@@ -170,12 +170,12 @@ export const hub: HubData = {
       a: 'Según la Encuesta Nacional de Gastos de los Hogares del INDEC, los tres rubros más pesados son alimentos y bebidas, vivienda y servicios, y transporte. Entre los tres suelen explicar cerca de dos tercios del gasto total. Lo que cambia de hogar a hogar es el orden: en los que alquilan, la vivienda pasa al primer puesto con comodidad.',
     },
     {
-      q: '¿Cuánto sale la canasta básica hoy?',
-      a: 'La Canasta Básica Alimentaria del INDEC para el Gran Buenos Aires está en $220.387 por adulto equivalente al mes, y la Canasta Básica Total —que suma vestimenta, transporte, salud y servicios— se obtiene multiplicándola por el coeficiente de Engel inverso de 2,20, o sea unos $484.851 por adulto equivalente. Un hogar de dos adultos y un chico equivale a 2,63 adultos equivalentes, así que la CBT ronda $1.275.000 mensuales.',
+      q: '¿Cuánto costó la canasta básica en noviembre de 2026?',
+      a: 'En noviembre de 2026, para el Gran Buenos Aires, el INDEC publicó una Canasta Básica Alimentaria (CBA) de $245.193,09 y una Canasta Básica Total (CBT) de $549.232,52 por adulto equivalente. Para el hogar 2 del informe (un varón de 35 años, una mujer de 31, un hijo de 6 y una hija de 8), la CBA fue de $757.646,65 y la CBT de $1.697.128,49. Son umbrales de referencia de indigencia y pobreza, no gastos promedio ni montos precargados en la calculadora.',
     },
     {
       q: '¿Qué es un adulto equivalente?',
-      a: 'Es la unidad con la que el INDEC compara hogares de distinta composición. El varón de 30 a 60 años con actividad moderada vale 1,00 y el resto se pondera según sus requerimientos calóricos: una mujer adulta 0,77 y un menor alrededor de 0,63. Un hogar de dos adultos y un chico no equivale a tres canastas sino a unas 2,63.',
+      a: 'Es la unidad con la que el INDEC compara hogares. La referencia es un varón de 30 a 60 años con actividad moderada; los coeficientes de los demás integrantes varían según la edad y el sexo. Por eso hogares con el mismo número de personas pueden tener distintas canastas.',
     },
     {
       q: '¿Cuánto gasto por mes en SUBE?',
@@ -199,7 +199,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánto cuesta mantener un hijo por mes?',
-      a: 'Depende sobre todo de la escuela y de la salud: con escuela pública y obra social el costo mensual se concentra en alimentación, ropa y actividades; con colegio privado la cuota sola suele ser el rubro más grande. En este hub el chico entra en la canasta como 0,63 de un adulto equivalente, que es el piso alimentario, no el costo total de criarlo.',
+      a: 'Depende sobre todo de la escuela y de la salud: con escuela pública y obra social el costo mensual se concentra en alimentación, ropa y actividades; con colegio privado la cuota sola suele ser el rubro más grande. La canasta alimentaria es un umbral de referencia, no el costo total de criar a un hijo.',
     },
     {
       q: '¿Qué porcentaje del sueldo debería ir a gastos fijos?',
@@ -213,8 +213,8 @@ export const hub: HubData = {
 
   sources: [
     {
-      name: 'Canasta Básica Alimentaria y Canasta Básica Total — informe mensual',
-      url: 'https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149',
+      name: 'Canasta Básica Alimentaria y Canasta Básica Total — noviembre de 2026, GBA',
+      url: 'https://www.indec.gob.ar/uploads/informesdeprensa/canasta_12_26222F03B4C5.pdf',
       publisher: 'INDEC',
     },
     {
