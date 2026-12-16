@@ -6,13 +6,8 @@ import type { HubData } from './types';
  * suscripciones y delivery, y qué conviene comprar (precio por kilo).
  *
  * ─────────────────────────────────────────────────────────────────────────────
- * DATOS: la canasta básica y la tarifa de colectivo NO se inventan acá. Salen
- * de los módulos reales del repo:
- *   - CBA por adulto equivalente e ICE: src/lib/formulas/canasta-basica-hogar-inec-gasto-mensual.ts
- *   - coeficiente de menor: src/lib/formulas/costo-supermercado-canasta-basica.ts
- *   - tarifa, escala de frecuencia y tarifa social: src/lib/formulas/calculadora-sube-argentina-costo-viaje-gasto-mensual.ts
- * Si cambian allá, se actualizan acá. Son valores con fecha, no constantes
- * eternas: la tarifa de colectivo y la CBA se mueven todos los meses.
+ * La canasta usa referencias del INDEC. El transporte usa el importe real
+ * por viaje que carga la persona; no estima tarifas ni subsidios vigentes.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const hub: HubData = {
@@ -27,7 +22,7 @@ export const hub: HubData = {
   h1: '¿En qué se me va la plata?',
   lede:
     'La respuesta casi nunca es "en una cosa grande": son cinco rubros medianos que juntos se comen el sueldo. Cargá lo que gastás y mirá el reparto real de tu mes, rubro por rubro.',
-  stamps: ['Actualizado 27-07-2026', 'CBA y CBT del INDEC · tarifa SUBE vigente', '16 calculadoras adentro'],
+  stamps: ['Actualizado 27-07-2026', 'CBA y CBT del INDEC · transporte con tu tarifa', '16 calculadoras adentro'],
 
   resultLabel: 'Tu gasto mensual',
 
@@ -39,11 +34,11 @@ export const hub: HubData = {
         id: 'fijos',
         label: 'Mis gastos fijos del mes',
         hint: 'El panorama completo',
-        answer: 'El reparto de tu mes por rubro: vivienda, comida, transporte, suscripciones y delivery.',
+        answer: 'El reparto de tus gastos fijos. El transporte y los consumos se pueden estimar en sus modos separados.',
         yes: [
           'Vivienda: alquiler o cuota, más expensas y servicios (luz, gas, agua, internet, celular)',
           'Comida en casa: lo que cargues como gasto de supermercado',
-          'Transporte: los viajes en colectivo del mes con la escala de descuentos SUBE aplicada',
+          'Otros gastos fijos: podés incluir el transporte si ya conocés tu gasto mensual',
           'Suscripciones, delivery y cigarrillos, que son los rubros que más se subestiman',
         ],
         warn: [
@@ -57,22 +52,17 @@ export const hub: HubData = {
       {
         id: 'transporte',
         label: 'Cuánto gasto en transporte',
-        hint: 'SUBE con la escala aplicada',
-        answer: 'El gasto mensual en colectivo con el descuento por viajes frecuentes ya calculado.',
+        hint: 'Con el importe que pagás por viaje',
+        answer: 'El gasto mensual en colectivo se estima con tus viajes y lo que pagás por cada uno.',
         yes: [
-          'Los primeros 20 viajes del mes van a tarifa plena; del 21 al 30 tienen 20% off, del 31 al 40 un 30% y del 41 en adelante un 40%',
-          'El descuento es marginal: cada tramo paga su propio porcentaje, no se aplica plano sobre todo el mes',
-          'La Tarifa Social Federal (55% off) se acumula con la escala por frecuencia',
-          'La tarifa usada es el boleto mínimo de colectivo AMBA con SUBE registrada',
+          'Multiplicá los viajes por día por los días que viajás y por el importe pagado por viaje.',
+          'Si pagás importes distintos, usá el promedio real.',
         ],
         warn: [
-          'La tarifa cambia varias veces al año: verificá el valor vigente antes de tomar el número como definitivo.',
-          'El subte, el tren y el colectivo interurbano tienen tarifas distintas y no entran en esta cuenta.',
-          'El beneficio Red SUBE por combinar medios dentro de las 2 horas (50% y 75% off) es aparte y no está modelado acá.',
-          'La SUBE tiene que estar nominalizada: sin registrar se paga la tarifa sin descuentos.',
+          'No se calculan descuentos automáticamente. Si ya pagás menos por un beneficio, usá el importe efectivamente debitado.',
+          'La escala mensual de viajes frecuentes del Subte no se aplica al colectivo.',
         ],
-        plazo:
-          'la escala de descuentos se reinicia el 1 de cada mes: los viajes no se acumulan de un mes al siguiente.',
+        plazo: 'revisá el importe pagado si cambia la tarifa o tu recorrido.',
       },
       {
         id: 'suscripciones',
@@ -132,16 +122,7 @@ export const hub: HubData = {
     { id: 'menores', label: 'Menores en el hogar', type: 'number', min: 0, max: 12, value: 1 },
     { id: 'viajesDia', label: 'Viajes en colectivo por día', type: 'number', min: 0, max: 12, value: 2 },
     { id: 'diasMes', label: 'Días que viajás por mes', type: 'number', min: 0, max: 31, value: 22 },
-    {
-      id: 'tarifaSocial',
-      label: '¿Tenés Tarifa Social Federal?',
-      type: 'select',
-      value: 'no',
-      options: [
-        { value: 'no', label: 'No' },
-        { value: 'si', label: 'Sí (jubilación, AUH, monotributo social…)' },
-      ],
-    },
+    { id: 'tarifaViaje', label: 'Lo que pagás por viaje', prefix: '$', type: 'number', min: 0, value: '' },
     { id: 'suscripciones', label: 'Suscripciones por mes (streaming, música, gym)', prefix: '$', value: '35.000', thousands: true },
     { id: 'pedidosSemana', label: 'Pedidos de delivery por semana', type: 'number', min: 0, max: 30, value: 2 },
     { id: 'gastoPedido', label: 'Gasto promedio por pedido (con envío y propina)', prefix: '$', value: '18.000', thousands: true },
@@ -152,7 +133,7 @@ export const hub: HubData = {
     { id: 'cantidadB', label: 'Producto B — gramos o mililitros', type: 'number', min: 0, value: 1500 },
   ],
   fineprint:
-    'Es una estimación con datos públicos y tus números: no reemplaza el resumen de tu banco. La canasta del INDEC corresponde al Gran Buenos Aires y la tarifa de colectivo al AMBA; en el interior los valores cambian.',
+    'Es una estimación con datos públicos y tus números: no reemplaza el resumen de tu banco. La canasta del INDEC corresponde al Gran Buenos Aires. Para el colectivo, usá el importe que pagás en tu recorrido.',
 
   chart: {
     type: 'donut',
@@ -178,12 +159,12 @@ export const hub: HubData = {
       a: 'Es la unidad con la que el INDEC compara hogares. La referencia es un varón de 30 a 60 años con actividad moderada; los coeficientes de los demás integrantes varían según la edad y el sexo. Por eso hogares con el mismo número de personas pueden tener distintas canastas.',
     },
     {
-      q: '¿Cuánto gasto por mes en SUBE?',
-      a: 'Se multiplican los viajes por día por los días que viajás y se aplica la escala de descuentos por frecuencia: los primeros 20 viajes van a tarifa plena, del 21 al 30 tienen 20% off, del 31 al 40 un 30% y del 41 en adelante un 40%. Con el boleto mínimo de colectivo AMBA en $728,28 y 44 viajes al mes, el gasto queda bastante por debajo de multiplicar 44 por la tarifa plena.',
+      q: '¿Cuánto gasto al mes en colectivo?',
+      a: 'Multiplicá viajes por día × días al mes × importe que pagás por viaje. Si hacés dos viajes por día durante 22 días y cada uno cuesta $1.000, el total es $44.000. La escala mensual del 20%, 30% y 40% corresponde al Subte, no al colectivo.',
     },
     {
-      q: '¿La Tarifa Social se suma al descuento por viajes frecuentes?',
-      a: 'Sí, los dos beneficios se acumulan. La Tarifa Social Federal descuenta el 55% de la tarifa y la escala por frecuencia se aplica sobre ese valor ya reducido. Corresponde a jubilados y pensionados, titulares de la AUH, monotributistas sociales, personal de casas particulares y beneficiarios de Progresar, entre otros.',
+      q: '¿Se aplican RED SUBE y Tarifa Social automáticamente?',
+      a: 'No. RED SUBE aplica a combinaciones elegibles dentro de dos horas, con condiciones y topes. La Tarifa Social Federal usa una tarifa de referencia. Para estimar tu gasto, cargá lo que pagás efectivamente; si el importe varía entre viajes, usá el promedio.',
     },
     {
       q: '¿Cuánto se gasta en delivery sin darse cuenta?',
@@ -228,9 +209,14 @@ export const hub: HubData = {
       publisher: 'INDEC',
     },
     {
-      name: 'Red SUBE — tarifas, escala de descuentos y Tarifa Social Federal',
-      url: 'https://www.argentina.gob.ar/transporte/sube',
-      publisher: 'Ministerio de Transporte',
+      name: 'RED SUBE — combinaciones elegibles y descuentos',
+      url: 'https://www.argentina.gob.ar/redsube/preguntasfrecuentes',
+      publisher: 'Argentina.gob.ar',
+    },
+    {
+      name: 'Subte de Buenos Aires — tarifas y descuentos por frecuencia',
+      url: 'https://buenosaires.gob.ar/subte/pases-y-tarifas-especiales-0',
+      publisher: 'Buenos Aires Ciudad',
     },
     {
       name: 'Precio por unidad de medida en góndola — Ley 24.240 de Defensa del Consumidor',
@@ -278,23 +264,6 @@ export const ICE = 2.2;
 export const AE_ADULTO = 1.0;
 /** Coeficiente de menor usado por costo-supermercado-canasta-basica.ts. */
 export const AE_MENOR = 0.63;
-
-/**
- * Boleto mínimo (0-3 km) de colectivo AMBA con SUBE registrada, vigente jun-2026.
- * Fuente: Ministerio de Transporte. Espejo de TARIFAS.colectivo_amba.
- */
-export const TARIFA_COLECTIVO = 728.28;
-
-/** Escala mensual de descuento por frecuencia. MARGINAL: cada tramo paga su %. */
-export const ESCALA_SUBE: Array<{ desde: number; hasta: number | null; off: number; label: string }> = [
-  { desde: 1, hasta: 20, off: 0, label: 'Viajes 1 a 20' },
-  { desde: 21, hasta: 30, off: 0.2, label: 'Viajes 21 a 30' },
-  { desde: 31, hasta: 40, off: 0.3, label: 'Viajes 31 a 40' },
-  { desde: 41, hasta: null, off: 0.4, label: 'Viajes 41 en adelante' },
-];
-
-/** Tarifa Social Federal: 55% off, acumulable con la escala por frecuencia. */
-export const TARIFA_SOCIAL_OFF = 0.55;
 
 /** Semanas promedio por mes (52 ÷ 12). Mismo valor que usa cuanto-gasto-en-delivery.ts. */
 export const SEMANAS_MES = 4.33;
