@@ -1,4 +1,4 @@
-# Reddit queue — 2026-12-16 04:54 ART
+# Reddit queue — 2026-12-16 20:06 ART
 
 Threads detectados en últimas 168h con queries que matchean tus calcs.
 Copia-pegá el draft en el thread (5-10 min total).
