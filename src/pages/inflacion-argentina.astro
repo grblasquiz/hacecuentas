@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { freeOfferSchema } from '../lib/offer-schema';
 import { fetchJSON } from '../lib/fetch-timeout';
+import { effectiveUvaRows } from '../lib/uva-effective';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DatosHoyNav from '../components/DatosHoyNav.astro';
@@ -53,7 +54,7 @@ try {
 // Extraer últimos datos
 const lastMensual = inflacionMensual[inflacionMensual.length - 1];
 const lastInteranual = inflacionInteranual[inflacionInteranual.length - 1];
-const lastUva = uva[uva.length - 1];
+const lastUva = effectiveUvaRows(uva).at(-1);
 const last12 = inflacionMensual.slice(-12).reverse();
 const latestIpcPeriod = lastMensual?.fecha.slice(0, 7);
 const showOctoberBulletin = !latestIpcPeriod || latestIpcPeriod <= octoberBulletin.period;
@@ -213,7 +214,7 @@ const schemaBreadcrumb = {
       <div class="stat-card uva">
         <div class="stat-label">UVA</div>
         <div class="stat-value">${lastUva ? lastUva.valor.toFixed(2) : '—'}</div>
-        <div class="stat-sub">valor hoy · {lastUva ? new Date(lastUva.fecha).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '—'}</div>
+        <div class="stat-sub">BCRA · {lastUva ? new Date(lastUva.fecha).toLocaleDateString('es-AR', { timeZone: 'UTC' }) : '—'}</div>
       </div>
       <div class="stat-card tasa">
         <div class="stat-label">TNA plazo fijo promedio</div>

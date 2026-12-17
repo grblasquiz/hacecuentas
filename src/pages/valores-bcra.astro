@@ -9,6 +9,7 @@ import bcraIndicesRaw from '../lib/bcra-indices.json';
 import { getPlazoFijoTop } from '../lib/plazo-fijo';
 import { ICL_VALORES, ICL_LAST_UPDATED } from '../lib/formulas/_bcra-icl';
 import { fetchJSON } from '../lib/fetch-timeout';
+import { effectiveUvaRows, type UvaPoint } from '../lib/uva-effective';
 
 const title = "Valor UVA hoy BCRA: tasas, dólar, CER e ICL actualizados";
 const description = 'Consultá el valor UVA hoy publicado por el BCRA, CER, BADLAR, dólar oficial, MEP, blue, CCL, inflación INDEC, ICL para alquileres y TNA de plazo fijo. Datos oficiales actualizados.';
@@ -20,11 +21,10 @@ function safeFetch<T>(url: string, fallback: T): Promise<T> {
 
 type Dolar = { casa: string; nombre: string; compra: number; venta: number; fechaActualizacion: string };
 type InflacionPoint = { fecha: string; valor: number };
-type UvaPoint = { fecha: string; valor: number };
 
 const dolares = await safeFetch<Dolar[]>('https://dolarapi.com/v1/dolares', []);
 const inflacion = await safeFetch<InflacionPoint[]>('https://api.argentinadatos.com/v1/finanzas/indices/inflacion', []);
-const uva = await safeFetch<UvaPoint[]>('https://api.argentinadatos.com/v1/finanzas/indices/uva', []);
+const uva = effectiveUvaRows(await safeFetch<UvaPoint[]>('https://api.argentinadatos.com/v1/finanzas/indices/uva', []));
 const inflacionInteranual = await safeFetch<InflacionPoint[]>(
   'https://api.argentinadatos.com/v1/finanzas/indices/inflacionInteranual',
   []
@@ -282,7 +282,7 @@ const cerCard = cer ? { label: isFutureDate(cer.fecha) ? 'CER publicada a futuro
 const resumenParts: string[] = [];
 if (blueVenta) resumenParts.push(`el dólar blue cotiza a $${fmtAr(blueVenta)}`);
 if (oficialVenta) resumenParts.push(`el oficial a $${fmtAr(oficialVenta)}`);
-if (ultimaUva) resumenParts.push(`la UVA vale $${fmtAr(ultimaUva.valor)}`);
+if (ultimaUva) resumenParts.push(`la UVA figura a $${fmtAr(ultimaUva.valor)} al ${fmtDate(ultimaUva.fecha)}`);
 if (iclHoy != null) resumenParts.push(`el ICL para alquileres está en ${iclFmt}`);
 if (ultimoIpc) resumenParts.push(`la inflación mensual fue ${ultimoIpc.valor.toFixed(1).replace('.', ',')}%`);
 if (badlar) resumenParts.push(`la tasa BADLAR rinde ${pct(badlar.valor)} anual`);
@@ -463,10 +463,10 @@ const usaCards = [
           <div class="vb-gcard-foot">IPC nacional · INDEC · {ultimoIpc ? fmtShort(ultimoIpc.fecha) : '—'}</div>
         </div>
         <div class="vb-gcard">
-          <div class="vb-gcard-top"><span class="vb-gcard-label">UVA</span><span class="vb-tag">Actual</span></div>
-          <div class="vb-gcard-val" data-uva>{ultimaUva ? `$${fmtAr(ultimaUva.valor)}` : '—'}</div>
-          <div class="vb-gcard-note">{uva30d != null ? `${(uva30d >= 0 ? '+' : '') + uva30d.toFixed(1).replace('.', ',')}% en 30 días` : 'Unidad de Valor Adquisitivo'}</div>
-          <div class="vb-gcard-foot">Unidad · BCRA · {ultimaUva ? fmtShort(ultimaUva.fecha) : '—'}</div>
+          <div class="vb-gcard-top"><span class="vb-gcard-label">UVA</span><span class="vb-tag">Dato BCRA</span></div>
+          <div class="vb-gcard-val" data-uva data-uva-effective-date={ultimaUva?.fecha}>{ultimaUva ? `$${fmtAr(ultimaUva.valor)}` : '—'}</div>
+          <div class="vb-gcard-note" data-uva-note>{uva30d != null ? `${(uva30d >= 0 ? '+' : '') + uva30d.toFixed(1).replace('.', ',')}% en 30 días` : 'Unidad de Valor Adquisitivo'}</div>
+          <div class="vb-gcard-foot" data-uva-date>Unidad · BCRA · {ultimaUva ? fmtShort(ultimaUva.fecha) : '—'}</div>
         </div>
       </div>
     </section>
@@ -1038,6 +1038,8 @@ const usaCards = [
 </style>
 
 <script>
+  import { effectiveUvaRows } from '../lib/uva-effective';
+
   // Refresh híbrido: el HTML llega con los valores del último build (crawleables);
   // al cargar la página los actualizamos en vivo desde las APIs públicas.
   (function () {
@@ -1068,7 +1070,28 @@ const usaCards = [
       }
       const last = (s: PromiseSettledResult<any>) =>
         (s.status === 'fulfilled' && Array.isArray(s.value) && s.value.length) ? s.value[s.value.length - 1] : null;
-      const u = last(uva); if (u) { const el = document.querySelector('[data-uva]'); if (el) el.textContent = '$' + fmt(u.valor); }
+      if (uva.status === 'fulfilled' && Array.isArray(uva.value)) {
+        const rows = effectiveUvaRows(uva.value);
+        const u = rows.at(-1);
+        const el = document.querySelector('[data-uva]');
+        if (u && el && u.fecha >= (el.getAttribute('data-uva-effective-date') || '')) {
+          el.textContent = '$' + fmt(u.valor);
+          el.setAttribute('data-uva-effective-date', u.fecha);
+          const dateEl = document.querySelector('[data-uva-date]');
+          if (dateEl) {
+            const date = new Date(u.fecha + 'T00:00:00Z');
+            dateEl.textContent = 'Unidad · BCRA · ' + date.toLocaleDateString('es-AR', {
+              timeZone: 'UTC', day: 'numeric', month: 'short',
+            }).replace('.', '').replace(' de ', '-');
+          }
+          const noteEl = document.querySelector('[data-uva-note]');
+          const base = rows[Math.max(0, rows.length - 31)]?.valor;
+          if (noteEl && base && rows.length > 1) {
+            const pct = (u.valor / base - 1) * 100;
+            noteEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1).replace('.', ',') + '% en 30 días';
+          }
+        }
+      }
       const m = last(ipc); if (m) { const el = document.querySelector('[data-ipc-mensual]'); if (el) el.textContent = m.valor.toFixed(1).replace('.', ',') + '%'; }
       const a = last(ipcA); if (a) { const el = document.querySelector('[data-ipc-anual]'); if (el) el.textContent = a.valor.toFixed(1).replace('.', ',') + '%'; }
       const t = document.querySelector('[data-updated]');
