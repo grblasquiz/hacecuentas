@@ -1,10 +1,13 @@
 import type { HubData } from './types';
 
+// Vigencia por año de la operación; ambos importes son en ARS.
+export const CABA_SELLOS = { '2026': 226_100_000, '2027': 291_000_000 } as const;
+
 export const hub: HubData = {
   slug: 'vivienda/gastos-de-escritura',
-  title: '¿Cuánto sale escriturar una propiedad? — Gastos de escritura CABA y PBA 2026',
+  title: '¿Cuánto sale escriturar una propiedad? — Gastos de escritura CABA y PBA | 2026 y 2027',
   description:
-    'Calculá los gastos de escritura de una compraventa: honorarios del escribano, impuesto de sellos (2,7% CABA / 2% PBA), comisión inmobiliaria, inscripción registral e impuestos del vendedor. Con la exención de vivienda única aplicada.',
+    'Calculá los gastos de escritura de una compraventa: honorarios del escribano, impuesto de sellos (2,7% o 3,5% CABA; PBA 2026: 2%), comisión inmobiliaria, inscripción registral e impuestos del vendedor. Con la exención de vivienda única aplicada.',
   silo: 'Vivienda',
   siloHref: '/vivienda',
 
@@ -12,7 +15,7 @@ export const hub: HubData = {
   h1: '¿Cuánto sale escriturar una propiedad?',
   lede:
     'Partimos del caso más habitual: comprás en CABA. Ya podés ver una estimación y ajustarla con tus datos. Si comprás en Provincia, es tu primera vivienda o estás vendiendo, lo cambiás abajo: la jurisdicción cambia todo.',
-  stamps: ['Actualizado 27-07-2026', 'Ley Tarifaria CABA 6.927 · Ley Impositiva PBA 15.558', '13 calculadoras adentro'],
+  stamps: ['Actualizado 22-12-2026', 'CABA: Leyes 6.927 (2026) y 7.020 (2027) · PBA 2026: Ley 15.558', '13 calculadoras adentro'],
 
   resultLabel: 'Gastos estimados de escrituración',
 
@@ -28,13 +31,13 @@ export const hub: HubData = {
         answer: 'Comprando en CABA, escriturar suele costar entre 5% y 8% del precio.',
         yes: [
           'Honorarios del escribano por escala del Colegio de Escribanos de CABA, más IVA 21% y aportes a la Caja Notarial',
-          'Impuesto de sellos al 2,7% sobre el precio de escritura si la operación no supera $226.100.000, y 3,5% si lo supera (alícuota diferencial de la Ley Tarifaria 2026); suele repartirse 50% y 50% entre comprador y vendedor',
+          'Sellos CABA al 2,7% si la base no supera $226.100.000 en 2026 o $291.000.000 desde el 1/1/2027; 3,5% sobre toda la base si lo supera. Se suele repartir 50% y 50%.',
           'Comisión inmobiliaria: el tope orientativo de CUCICBA es 4% más IVA por parte',
           'Inscripción en el Registro de la Propiedad Inmueble, certificados de dominio e inhibición y estudio de títulos',
         ],
         warn: [
           'El escribano lo elige y lo paga el comprador salvo pacto en contrario: pedí presupuesto por escrito antes de firmar el boleto',
-          'Los sellos se calculan sobre el mayor valor entre el precio de escritura y la valuación fiscal',
+          'En CABA, los sellos se calculan sobre el mayor entre precio de operación, valuación fiscal homogénea (VFH) y valor inmobiliario de referencia (VIR).',
         ],
         plazo: 'el escribano retiene y deposita los sellos en el acto de escritura: tenés que llevar la plata ese día.',
       },
@@ -60,10 +63,10 @@ export const hub: HubData = {
         label: 'Es mi primera vivienda',
         hint: 'Exención de sellos',
         answer:
-          'En CABA la vivienda única, familiar y de ocupación permanente está exenta de sellos hasta $226.100.000; sobre el excedente se paga 3,5%.',
+          'En CABA la vivienda única, familiar y de ocupación permanente que cumple los requisitos está exenta hasta $226.100.000 en 2026 y $291.000.000 desde el 1/1/2027; sobre el excedente se paga 3,5%.',
         yes: [
-          'Exención total del impuesto de sellos en CABA si el inmueble es vivienda única, familiar y de ocupación permanente y no supera $226.100.000',
-          'Si el precio supera ese tope, el 3,5% se aplica sólo sobre el excedente, no sobre todo el valor',
+          'Exención total en CABA si el inmueble es vivienda única, familiar y de ocupación permanente de cada adquirente y la base no supera el tope de la fecha: $226.100.000 (2026) o $291.000.000 (2027).',
+          'Si la base supera ese tope, el 3,5% se aplica sólo sobre el excedente, no sobre todo el valor',
           'Los honorarios del escribano, la comisión y la inscripción registral NO están exentos: se pagan igual',
         ],
         warn: [
@@ -80,7 +83,7 @@ export const hub: HubData = {
         answer:
           'El ITI del 1,5% fue derogado y desde 2026 el impuesto cedular del 15% está eximido para personas humanas no habitualistas.',
         yes: [
-          'Tu mitad del impuesto de sellos (1,35% en CABA, 1% en PBA) salvo pacto distinto',
+          'Tu mitad estimada del impuesto de sellos (1,35% o 1,75% de la base en CABA sin exención, según el umbral vigente; PBA 2026: 1%) salvo pacto distinto',
           'La comisión inmobiliaria del vendedor, más IVA',
           'El impuesto cedular del 15% sobre la ganancia sólo si sos habitualista, desarrollador o persona jurídica',
         ],
@@ -132,12 +135,12 @@ export const hub: HubData = {
 
   faq: [
     {
-      q: '¿Cuánto sale escriturar una propiedad en 2026?',
-      a: 'Comprando en CABA, entre 5% y 8% del precio: honorarios del escribano (alrededor de 1% a 1,25% más IVA y aportes), tu mitad del impuesto de sellos (1,35%), la comisión inmobiliaria (hasta 4% más IVA) y unos cientos de miles de pesos de inscripción y certificados. En PBA los sellos bajan a 1% por parte, así que el total baja.',
+      q: '¿Cuánto sale escriturar una propiedad?',
+      a: 'Comprando en CABA, entre 5% y 8% del precio: honorarios del escribano (alrededor de 1% a 1,25% más IVA y aportes), tu mitad del impuesto de sellos (1,35% o 1,75%, según la base y el año, sin exención), la comisión inmobiliaria (hasta 4% más IVA) y unos cientos de miles de pesos de inscripción y certificados. En PBA los sellos bajan a 1% por parte, así que el total baja.',
     },
     {
       q: '¿Cuál es la alícuota del impuesto de sellos en CABA y en PBA?',
-      a: 'En CABA la Ley Tarifaria 2026 (Ley 6.927, art. 34) fijó una alícuota diferencial: 2,7% cuando el precio, el valor fiscal o el valor inmobiliario de referencia no supera $226.100.000, y 3,5% cuando lo supera. No son tramos marginales: si la operación pasa el umbral, el 3,5% se aplica sobre todo el valor. La vivienda única, familiar y de ocupación permanente está exenta hasta $226.100.000 y tributa 3,5% sólo sobre el excedente. En Provincia de Buenos Aires la alícuota es única, 20‰ = 2% (Ley Impositiva 15.558), repartida en 1% cada parte.',
+      a: 'En CABA, la base es el mayor entre precio de la operación, VFH y VIR. La tasa general es 2,7% si la base es igual o inferior a $226.100.000 en 2026 (Ley 6.927) o $291.000.000 a partir del 1/1/2027 (Ley 7.020, arts. 34 y 37 del anexo). Si supera el umbral, se aplica 3,5% a toda la base. Si califica como vivienda única, familiar y de ocupación permanente, queda exenta hasta el tope del año y paga 3,5% sólo sobre el excedente. En Provincia de Buenos Aires esta herramienta conserva la referencia 2026: 2% (Ley 15.558), estimado en partes iguales.',
     },
     {
       q: '¿Quién paga los gastos de escritura, el comprador o el vendedor?',
@@ -145,7 +148,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánto es el tope de exención por primera vivienda?',
-      a: 'En CABA la vivienda única, familiar y de ocupación permanente está exenta de sellos hasta $226.100.000; si el precio lo supera, se tributa 3,5% sólo sobre el excedente. En PBA el beneficio existe pero se mide sobre la valuación fiscal con un tope del orden de $1.154.400, por lo que rara vez alcanza.',
+      a: 'En CABA, si se cumplen los requisitos del art. 365, inciso 1, del Código Fiscal, la exención de vivienda única, familiar y de ocupación permanente llega a $226.100.000 en 2026 y a $291.000.000 desde el 1/1/2027. Si la base supera el tope, se aplica 3,5% sólo al excedente. En PBA el beneficio se mide sobre la valuación fiscal; la referencia 2026 es del orden de $1.154.400.',
     },
     {
       q: '¿Se sigue pagando el ITI al vender?',
@@ -161,7 +164,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Sobre qué valor se calculan los sellos: el precio o la valuación fiscal?',
-      a: 'Sobre el mayor de los dos. Si la valuación fiscal supera el precio pactado, el fisco toma la valuación. Por eso conviene pedir el certificado catastral antes de cerrar el presupuesto, sobre todo en PBA.',
+      a: 'En CABA se toma el mayor entre el valor de la operación, la VFH y el VIR. Si no conocés alguno, el resultado sólo estima con los valores ingresados; confirmá la base oficial con el escribano. En PBA se debe verificar la valuación fiscal.',
     },
     {
       q: '¿La comisión inmobiliaria tiene tope legal?',
@@ -178,6 +181,18 @@ export const hub: HubData = {
   ],
 
   sources: [
+    {
+      name: 'Ley Impositiva CABA 2027 (Ley 7.020, vigencia 1/1/2027), Anexo I, arts. 34 y 37',
+      url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-7020-26-ANX.pdf#page=20',
+      publisher: 'Boletín Oficial de la Ciudad de Buenos Aires',
+      date: '16-12-2026',
+    },
+    {
+      name: 'Código Fiscal CABA, art. 365 inciso 1 — exención para vivienda única',
+      url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PE-DEC-AJG-AJG-147-26-ANX.pdf#page=161',
+      publisher: 'Boletín Oficial de la Ciudad de Buenos Aires',
+      date: '2026',
+    },
     {
       name: 'Ley Tarifaria 2026 de la Ciudad de Buenos Aires (Ley 6.927), art. 34 — alícuotas de sellos y exención de vivienda única',
       url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-6927-25-ANX.pdf',
@@ -230,7 +245,7 @@ export const hub: HubData = {
     '/calculadora-estampillado-sellado-inmueble-pba-caba-2026',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-22',
   audience: 'AR',
 };
 
