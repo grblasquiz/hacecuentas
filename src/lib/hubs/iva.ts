@@ -25,7 +25,7 @@ export const hub: HubData = {
   h1: 'Calculadora de IVA en Argentina',
   lede:
     'Partimos del caso que más se busca: tenés un precio final con IVA incluido y querés saber cuánto es neto y cuánto es impuesto. Ojo con el atajo: no se resta el 21%, se divide por 1,21.',
-  stamps: ['Actualizado 27-07-2026', 'Ley 23.349 (t.o. 1997) · ARCA', '5 calculadoras adentro'],
+  stamps: ['Actualizado 22-12-2026', 'Ley 23.349 (t.o. 1997) · ARCA', '5 calculadoras adentro'],
 
   resultLabel: 'IVA contenido en el precio',
 
@@ -52,7 +52,7 @@ export const hub: HubData = {
           'Si la operación tiene alícuota reducida, dividir por 1,21 sobrefactura el impuesto',
         ],
         plazo:
-          'la DDJJ de IVA (F.2051 / F.731) vence entre el 18 y el 22 del mes siguiente, según la terminación de tu CUIT.',
+          'si sos responsable inscripto, presentá IVA Simple (F. 2051) por Portal IVA para períodos desde noviembre de 2025. Consultá la Agenda de Vencimientos de ARCA para presentar y pagar según tu CUIT y régimen.',
       },
       {
         id: 'agregar',
@@ -121,7 +121,7 @@ export const hub: HubData = {
     },
   ],
   fineprint:
-    'Estimación sobre operaciones gravadas. No contempla exenciones, operaciones no alcanzadas, percepciones, retenciones ni regímenes especiales. Para la DDJJ mandan tus libros IVA compras y ventas.',
+    'Estimación sobre operaciones gravadas. No contempla exenciones, operaciones no alcanzadas, percepciones, retenciones ni regímenes especiales. Para la DDJJ considerá los comprobantes y ajustes registrados en Portal IVA y la determinación correspondiente al período.',
 
   chart: {
     type: 'stacked',
@@ -172,7 +172,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuándo vence la declaración jurada de IVA?',
-      a: 'Es mensual y vence entre el 18 y el 22 del mes siguiente al período, según la terminación del CUIT, con el F.2051 (Libro IVA Digital) y el F.731 o F.810 según el contribuyente. Los monotributistas no presentan DDJJ de IVA: el impuesto ya está dentro de la cuota mensual del régimen simplificado.',
+      a: 'Los responsables inscriptos presentan la declaración mensual mediante IVA Simple (F. 2051), en Portal IVA, para períodos fiscales desde noviembre de 2025, tanto originales como rectificativas (RG 5705). Los períodos anteriores tienen reglas de transición. Para presentar y pagar consultá la Agenda de Vencimientos de ARCA según tu CUIT y régimen: las fechas pueden variar. Los monotributistas no presentan DDJJ de IVA por las operaciones comprendidas en el régimen simplificado.',
     },
   ],
 
@@ -189,13 +189,19 @@ export const hub: HubData = {
       publisher: 'InfoLeg',
     },
     {
-      name: 'IVA — información general, alícuotas y vencimientos',
-      url: 'https://www.afip.gob.ar/iva/',
+      name: 'IVA Simple — cronograma de implementación',
+      url: 'https://www.arca.gob.ar/iva/iva-simple/cronograma-implementacion.asp',
       publisher: 'ARCA (ex AFIP)',
     },
     {
-      name: 'Libro IVA Digital — RG 4597 y presentación del F.2051',
-      url: 'https://www.afip.gob.ar/libro-iva-digital/',
+      name: 'IVA Simple — RG 5705/2025, formulario F. 2051 y vencimientos',
+      url: 'https://biblioteca.arca.gob.ar/search/query/norma.aspx?p=t%3ARAG%7Cn%3A5705%7Co%3A9%7Ca%3A2025%7Cf%3A30%2F05%2F2025',
+      publisher: 'ARCA (ex AFIP)',
+      date: '2025-06-02',
+    },
+    {
+      name: 'ARCA — Agenda de Vencimientos vigente',
+      url: 'https://www.arca.gob.ar/vencimientos/',
       publisher: 'ARCA (ex AFIP)',
     },
   ],
@@ -208,7 +214,7 @@ export const hub: HubData = {
     '/calculadora-iva-mexico-frontera-norte-sur-8-vs-16-comparador',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-22',
   audience: 'AR',
 };
 
