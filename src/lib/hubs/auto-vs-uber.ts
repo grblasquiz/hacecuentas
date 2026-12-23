@@ -363,7 +363,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánto pago de patente y de dónde sale ese porcentaje?',
-      a: 'La patente es un impuesto provincial: se calcula como un porcentaje de la valuación fiscal del vehículo. La alícuota va de 1,8% en Tierra del Fuego a 3,5% en CABA. Este hub usa la misma tabla de alícuotas provinciales que la calculadora de patente del sitio, así que los dos números coinciden siempre.',
+      a: 'Para comparar costos usamos alícuotas representativas de 2026, no liquidaciones oficiales. El resultado puede diferir de la boleta y de otras calculadoras por el valor fiscal, tramos, recargos y descuentos. En CABA, desde el 1/1/2027 rige la Ley 7020, con escala por tramos y una bonificación vinculada a la obligación de 2026. Consultá la boleta de AGIP antes de presupuestar el costo real.',
     },
     {
       q: '¿Conviene más el auto o el colectivo?',
