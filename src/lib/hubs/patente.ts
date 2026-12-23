@@ -195,6 +195,10 @@ export const hub: HubData = {
 
   faq: [
     {
+      q: '¿Qué cambia en la patente de CABA desde el 1 de enero de 2027?',
+      a: 'La Ley 7020 fija para autos y motos una escala de cuota fija más alícuota marginal sobre el excedente del tramo, con un incremento del 10% para Fondo Subte. Para personas humanas, la bonificación limita la obligación de 2027 al importe que correspondía liquidar en 2026; para los demás contribuyentes, la ley dispone que sea igual al importe correctamente determinado de 2026. No aplica a embarcaciones deportivas o recreativas en los términos de la primera cláusula transitoria. Si la base de 2026 tuvo errores, se toma la obligación corregida, no el pago efectivo. Para altas sin antecedente, exenciones u otros casos particulares consultá AGIP. La calculadora de esta página conserva referencias de 2026: no determina la boleta 2027.',
+    },
+    {
       q: '¿Cómo se calcula la patente de un auto en Argentina?',
       a: 'Se multiplica la valuación fiscal del vehículo por la alícuota que fija la ley impositiva de la provincia donde está radicado. Un auto de $25.000.000 de valuación fiscal en Buenos Aires, con alícuota representativa del 3%, paga alrededor de $750.000 al año.',
     },
@@ -274,6 +278,18 @@ export const hub: HubData = {
       publisher: 'Dirección Nacional de los Registros de la Propiedad Automotor',
     },
     {
+      name: 'CABA — Ley 7020, vigencia 2027 y primera cláusula transitoria de Patentes',
+      url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/ck_PL-LEY-LCABA-LCBA-7020-26-7515.pdf',
+      publisher: 'Boletín Oficial de la Ciudad Autónoma de Buenos Aires',
+      date: '2026-12-16',
+    },
+    {
+      name: 'CABA — Anexo I de Ley 7020, artículo 51, escala de Patentes 2027',
+      url: 'https://documentosboletinoficial.buenosaires.gob.ar/publico/PL-LEY-LCABA-LCBA-7020-26-ANX.pdf#page=26',
+      publisher: 'Boletín Oficial de la Ciudad Autónoma de Buenos Aires',
+      date: '2026-12-16',
+    },
+    {
       name: 'Código Tributario de la Provincia de Córdoba — Ley 6.006 (texto ordenado)',
       url: 'https://www.rentascordoba.gob.ar/normativa',
       publisher: 'Gobierno de Córdoba',
@@ -288,7 +304,7 @@ export const hub: HubData = {
     '/calculadora-patente-moto-provincias-2026-alicuota',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-22',
   audience: 'AR',
 };
 
