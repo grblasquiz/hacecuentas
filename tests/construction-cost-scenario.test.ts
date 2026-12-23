@@ -14,7 +14,7 @@ function mount(input = defaults, costs = M2, hash = '') {
     'm2-reference-data': '',
   };
   const ids: Record<string, any> = {};
-  for (const id of [...Object.keys(values), 'm2-total', 'm2-unit', 'm2-area', 'm2-usd', 'm2-monthly', 'm2-plan-label', 'm2-verdict', 'm2-detail-total', 'm2-update', 'm2-share', 'presupuesto']) {
+  for (const id of [...Object.keys(values), 'm2-total', 'm2-unit', 'm2-area', 'm2-usd', 'm2-monthly', 'm2-plan-label', 'm2-verdict', 'm2-detail-total', 'm2-detail-base', 'm2-detail-extras', 'm2-detail-reserve', 'm2-update', 'm2-share', 'presupuesto']) {
     ids[id] = { value: String(values[id] ?? ''), textContent: id === 'm2-reference-data' ? JSON.stringify({ COSTS: costs, defaults: input }) : '', innerHTML: '', scrollIntoView() {}, listeners: {} as Record<string, () => void>, addEventListener(k: string, fn: () => void) { this.listeners[k] = fn; } };
   }
   const createButtons = () => Object.keys(costs).map(cat => ({ dataset: { cat, catCard: cat }, classList: { toggle() {} }, listeners: {} as Record<string, () => void>, addEventListener(k: string, fn: () => void) { this.listeners[k] = fn; }, querySelector: () => ({ textContent: '' }) }));
@@ -34,6 +34,9 @@ function assertServerClient(input = defaults, costs = M2) {
   const result = calculate(input, costs[input.category][input.zone]), server = view(result), ui = mount(input, costs);
   expect(ui.ids['m2-total'].textContent).toBe(server.total);
   expect(ui.ids['m2-detail-total'].textContent).toBe(server.total);
+  expect(ui.ids['m2-detail-base'].textContent).toBe(money(result.work));
+  expect(ui.ids['m2-detail-extras'].textContent).toBe(money(result.subtotal - result.work));
+  expect(ui.ids['m2-detail-reserve'].textContent).toBe(money(result.total - result.subtotal));
   expect(ui.ids['m2-unit'].textContent).toBe(server.unit);
   expect(ui.ids['m2-area'].textContent).toBe(server.area);
   expect(ui.ids['m2-usd'].textContent).toBe(server.usd);
@@ -68,6 +71,20 @@ describe('construction initial SSR/client agreement without changing the existin
     expect(calculate(input, reference)).toMatchObject({ area: 135, work: 209520000, subtotal: 212520000, total: 255024000 });
     assertServerClient(input);
   });
+  it('shows the base, optional extras and separate reserve without changing the total', () => {
+    const input = { ...defaults, covered: 100, semi: 0, customUnitPrice: 1000000, extras: 2000000, contingencyPercent: 10 };
+    const ui = assertServerClient(input);
+    expect(ui.ids['m2-detail-base'].textContent).toBe('$100.000.000');
+    expect(ui.ids['m2-detail-extras'].textContent).toBe('$2.000.000');
+    expect(ui.ids['m2-detail-reserve'].textContent).toBe('$10.200.000');
+    expect(ui.ids['m2-detail-total'].textContent).toBe('$112.200.000');
+    ui.ids['m2-contingency'].value = '0'; ui.ids['m2-contingency'].listeners.input();
+    expect(ui.ids['m2-detail-reserve'].textContent).toBe('$0');
+    expect(ui.ids['m2-detail-total'].textContent).toBe('$102.000.000');
+    expect(source).toContain('id="m2-detail-base">{constructionMoney(initial.work)}');
+    expect(source).toContain('id="m2-detail-extras">{constructionMoney(initial.subtotal - initial.work)}');
+    expect(source).toContain('id="m2-detail-reserve">{constructionMoney(initial.total - initial.subtotal)}');
+  });
   it('preserves input clamps and rounding', () => {
     expect(calculate({ ...defaults, covered: -20, semi: 10, semiFactorPercent: 150, extras: -100, contingencyPercent: 60 }, reference)).toMatchObject({ area: 10, total: 23280000, contingency: .5 });
     expect(view(calculate({ ...defaults, covered: 1, semi: 0, contingencyPercent: 0 }, { ars: 100.5, usd: 1 })).total).toBe('$101');
@@ -82,6 +99,9 @@ describe('construction initial SSR/client agreement without changing the existin
     expect(ui.ids['m2-zone'].value).toBe(defaults.zone);
     expect(ui.ids['m2-area'].textContent).toBe('80 m²');
     expect(ui.ids['m2-total'].textContent).toBe('$198.000.000');
+    expect(ui.ids['m2-detail-base'].textContent).toBe('$160.000.000');
+    expect(ui.ids['m2-detail-extras'].textContent).toBe('$5.000.000');
+    expect(ui.ids['m2-detail-reserve'].textContent).toBe('$33.000.000');
   });
   it('retains category/input handlers and the existing calculator-submit event payload', () => {
     const ui = assertServerClient();
