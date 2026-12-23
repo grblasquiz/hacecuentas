@@ -113,7 +113,7 @@ export const M2: Record<string, Record<string, { ars: number; usd: number }>> = 
 const _muestra = costoM2Construccion({ m2: 1000, tipo: 'estandar', provincia: 'gba_sur' });
 export const SHARES: Array<{ label: string; share: number }> = _muestra._chart.slices.map(
   (s: { label: string; value: number }) => ({
-    label: s.label,
+    label: s.label === 'Permisos + contingencias' ? 'Permisos y previsiones base' : s.label,
     share: s.value / _muestra.costoTotalUSD,
   }),
 );
@@ -136,7 +136,7 @@ export const hub: HubData = {
   lede:
     'Poné los metros, elegí terminación y zona, o cargá una cotización local. Vas a obtener un rango orientativo con supuestos visibles, no un precio cerrado.',
   stamps: [
-    'Experiencia revisada 18-11-2026',
+    'Desglose revisado 23-12-2026',
     `Referencia editorial estándar US$${USD_M2_ESTANDAR}/m²`,
     `Pesos calculados al ${FX.label} $${FX.value.toLocaleString('es-AR')} (${FX.date})`,
     '7 calculadoras adentro',
@@ -180,7 +180,7 @@ export const hub: HubData = {
     type: 'stacked',
     title: '¿En qué se te va la plata?',
     caption:
-      'Una sola barra partida en cuatro: materiales, mano de obra, honorarios profesionales y permisos más contingencias. Es el reparto típico de una obra nueva en Argentina; en reformas la mano de obra pesa más y los materiales menos.',
+      'Las cuatro partes reparten el costo base: materiales, mano de obra, honorarios profesionales y permisos con previsiones base. La reserva adicional editable y otros costos se muestran aparte.',
   },
   breakdownTitle: 'Cómo se reparte el costo de tu obra',
   breakdownIntro: 'Las barras comparan cada rubro con el más grande, que casi siempre son los materiales.',
@@ -190,10 +190,10 @@ export const hub: HubData = {
     copy:
       'Los semicubiertos usan el porcentaje que cargues: 50% es sólo el valor inicial editable. El costo por m² sale de la categoría y zona, o de tu cotización local. Se suman otros costos presupuestados y después se aplica la contingencia sobre ese subtotal.',
     yes: [
-      'Materiales: alrededor de la mitad del costo total de la obra',
+      'Materiales: alrededor de la mitad del costo base de la obra',
       'Mano de obra: gremios, contratistas y cargas sociales del personal de obra',
       'Honorarios profesionales: proyecto, dirección técnica y visado del colegio (CPIC / CPAU / colegios provinciales)',
-      'Permisos, derechos de construcción, agrimensura y contingencias',
+      'Permisos, derechos de construcción, agrimensura y previsiones incluidas en el costo base, distintas de la reserva adicional editable',
       'Otros costos que cargues: la medianera no se calcula automáticamente ni se presume un reparto con el vecino',
     ],
     warn: [
@@ -296,6 +296,6 @@ export const hub: HubData = {
     '/calculadora-proyectos-hogar',
   ],
 
-  lastReviewed: '2026-11-18',
+  lastReviewed: '2026-12-23',
   audience: 'AR',
 };
