@@ -1,10 +1,10 @@
 // Histórico del Índice para Contratos de Locación (ICL) del BCRA.
 // Fuente: api.bcra.gob.ar/estadisticas/v4.0/Monetarias/40 (base 30.6.20=1).
 // Actualizado en build. Para refrescar: npm run bcra:update-icl
-// Última fecha: 2026-12-22, valor: 38.44
-// Total: 2366 días hábiles desde 2020-07-01.
+// Última fecha: 2026-12-23, valor: 38.47
+// Total: 2367 días hábiles desde 2020-07-01.
 
-export const ICL_LAST_UPDATED = '2026-12-22';
+export const ICL_LAST_UPDATED = '2026-12-23';
 
 // Arrays paralelos ordenados por fecha ascendente (búsqueda binaria).
 export const ICL_FECHAS: ReadonlyArray<string> = [
@@ -2374,6 +2374,7 @@ export const ICL_FECHAS: ReadonlyArray<string> = [
   '2026-12-20',
   '2026-12-21',
   '2026-12-22',
+  '2026-12-23',
 ];
 
 export const ICL_VALORES: ReadonlyArray<number> = [
@@ -4743,4 +4744,5 @@ export const ICL_VALORES: ReadonlyArray<number> = [
   38.39,
   38.41,
   38.44,
+  38.47,
 ];
