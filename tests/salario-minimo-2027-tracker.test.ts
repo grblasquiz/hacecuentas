@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SALARIO_MINIMO_2027 } from '../src/lib/data/salario-minimo-2027';
+import { SALARIO_MINIMO_2027, MEXICO_SM2027 } from '../src/lib/data/salario-minimo-2027';
 
 // Guardas del tracker 2027: vigencia, novedades verificadas y enlaces válidos.
 describe('trackers salario mínimo 2027', () => {
@@ -19,12 +19,24 @@ describe('trackers salario mínimo 2027', () => {
     }
   });
 
-  it('identifica los montos que siguen pendientes en Chile, Colombia, México y Perú', () => {
+  it('identifica los montos que siguen pendientes en Chile, Colombia y Perú', () => {
     const señal = /NO está definido|no existe todavía|sin decreto|se conocerá|pendiente/i;
-    for (const key of ['chile', 'colombia', 'mexico', 'peru']) {
+    for (const key of ['chile', 'colombia', 'peru']) {
       const p = SALARIO_MINIMO_2027[key];
       expect(señal.test(p.estado2027 + ' ' + p.advertencia), `${p.pais}: ${p.estado2027}`).toBe(true);
     }
+  });
+
+  it('distingue los valores de México 2026 de la resolución 2027', () => {
+    const mx = SALARIO_MINIMO_2027.mexico;
+    expect(mx.vigenteHoy).toContain('31 de diciembre');
+    expect(mx.estado2027).toContain('348,12');
+    expect(mx.estado2027).toContain('462,91');
+    expect(mx.estado2027).toContain('10.588,65');
+    expect(mx.estado2027).toContain('14.080,18');
+    expect(MEXICO_SM2027.generalDaily * 365 / 12).toBeCloseTo(MEXICO_SM2027.generalMonthly, 2);
+    expect(MEXICO_SM2027.borderDaily * 365 / 12).toBeCloseTo(MEXICO_SM2027.borderMonthly, 2);
+    expect(mx.fuentes.some(({url}) => url === MEXICO_SM2027.source)).toBe(true);
   });
 
   it('distingue el SBU vigente de Ecuador de los USD 500 dispuestos para enero de 2027', () => {
