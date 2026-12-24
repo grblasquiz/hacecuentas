@@ -29,7 +29,7 @@ const description = pageDescription ?? `Salario mínimo ${pais} 2027: cuándo se
 const faq = [
   { q: `¿Ya se sabe cuánto será el salario mínimo de ${pais} en 2027?`, a: `${estado2027} ${advertencia}` },
   { q: `¿Cuándo se define el salario mínimo 2027 en ${pais}?`, a: definicion },
-  { q: audience === "MX" ? "¿Cuáles son los valores de 2026 y cuándo cambian?" : `¿Cuál es el ${nombreDelMinimo} vigente hoy en ${pais}?`, a: `${vigenteHoy}. ${vigenteDetalle}` },
+  { q: ["MX", "CO"].includes(audience) ? "¿Cuáles son los valores de 2026 y cuándo cambian?" : `¿Cuál es el ${nombreDelMinimo} vigente hoy en ${pais}?`, a: `${vigenteHoy}. ${vigenteDetalle}` },
   { q: `¿Quién fija el salario mínimo en ${pais}?`, a: mecanismo },
   { q: `¿Cuánto aumentó el salario mínimo en ${pais} los últimos años?`, a: historico.map((h) => `${h.anio}: ${h.valor}${h.detalle ? ` (${h.detalle})` : ''}`).join(' · ') + '.' },
   { q: `¿Qué anuncios reales hay para 2027?`, a: queSeSabe.join(' ') },
@@ -68,9 +68,9 @@ const schema = { '@context': 'https://schema.org', '@graph': [
 
       <section class="estado-grid">
         <div class="card card-vigente">
-          <span class="card-label">{audience === "MX" ? "Referencia 2026" : "Vigente hoy"} ({nombreDelMinimo})</span>
+          <span class="card-label">{["MX", "CO"].includes(audience) ? "Referencia 2026" : "Vigente hoy"} ({nombreDelMinimo})</span>
           <span class="card-value">{vigenteHoy}</span>
-          <p class="card-note">{vigenteDetalle} <a href={slug2026}>{audience === "MX" ? "Ver ficha de 2026" : "Ver la ficha completa del valor vigente"} →</a></p>
+          <p class="card-note">{vigenteDetalle} <a href={slug2026}>{["MX", "CO"].includes(audience) ? "Ver ficha de 2026" : "Ver la ficha completa del valor vigente"} →</a></p>
         </div>
         <div class="card card-2027">
           <span class="card-label">Definición del valor 2027</span>
@@ -120,7 +120,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       {calcRelacionada && (
         <section class="calc-cta-box">
           <h2>Calculá con el valor vigente</h2>
-          <p>{audience === "MX" ? "Usá la calculadora de sueldo neto; verificá el año de sus parámetros de nómina." : "Usá la calculadora para estimar tu sueldo con el valor vigente indicado arriba."} <a href={calcRelacionada.href}>→ {calcRelacionada.label}</a></p>
+          <p>{["MX", "CO"].includes(audience) ? "Usá la calculadora de sueldo neto; verificá el año de sus parámetros de nómina." : "Usá la calculadora para estimar tu sueldo con el valor vigente indicado arriba."} <a href={calcRelacionada.href}>→ {calcRelacionada.label}</a></p>
         </section>
       )}
 
