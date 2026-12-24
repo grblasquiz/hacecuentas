@@ -19,9 +19,9 @@ describe('trackers salario mínimo 2027', () => {
     }
   });
 
-  it('identifica los montos que siguen pendientes en Chile, Colombia y Perú', () => {
+  it('identifica los montos que siguen pendientes en Chile y Perú', () => {
     const señal = /NO está definido|no existe todavía|sin decreto|se conocerá|pendiente/i;
-    for (const key of ['chile', 'colombia', 'peru']) {
+    for (const key of ['chile', 'peru']) {
       const p = SALARIO_MINIMO_2027[key];
       expect(señal.test(p.estado2027 + ' ' + p.advertencia), `${p.pais}: ${p.estado2027}`).toBe(true);
     }
@@ -37,6 +37,18 @@ describe('trackers salario mínimo 2027', () => {
     expect(MEXICO_SM2027.generalDaily * 365 / 12).toBeCloseTo(MEXICO_SM2027.generalMonthly, 2);
     expect(MEXICO_SM2027.borderDaily * 365 / 12).toBeCloseTo(MEXICO_SM2027.borderMonthly, 2);
     expect(mx.fuentes.some(({url}) => url === MEXICO_SM2027.source)).toBe(true);
+  });
+
+  it('distingue el salario mínimo de Colombia y el auxilio de transporte 2027', () => {
+    const co = SALARIO_MINIMO_2027.colombia;
+    expect(co.vigenteHoy).toMatch(/31 de diciembre.*1\.750\.905.*249\.095/);
+    expect(co.estado2027).toMatch(/1 de enero de 2027.*1\.927\.746.*294\.254.*2\.222\.000/);
+    expect(co.queSeSabe.join(' ')).toContain('3.855.492');
+    expect(co.advertencia).toContain('no es salario base ni sueldo neto');
+    expect(1927746 + 294254).toBe(2222000);
+    expect(1927746 * 2).toBe(3855492);
+    expect(co.fuentes[0].url).toContain('1985');
+    expect(co.fuentes[1].url).toContain('1986');
   });
 
   it('distingue el SBU vigente de Ecuador de los USD 500 dispuestos para enero de 2027', () => {
