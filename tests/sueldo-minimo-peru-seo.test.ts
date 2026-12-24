@@ -6,13 +6,16 @@ const sitemap = readFileSync('scripts/generate-sitemap.ts', 'utf8');
 
 describe('SEO canónico del sueldo mínimo de Perú', () => {
   it('responde la consulta y el valor directamente en title, H1 y descripción', () => {
-    expect(source).toContain("const title = 'Sueldo mínimo Perú 2026: RMV S/1.130 y neto'");
-    expect(source).toContain('<h1>Sueldo mínimo Perú 2026: S/1.130 al mes</h1>');
-    expect(source).toContain('El sueldo mínimo en Perú 2026 es de <strong>S/ 1.130 mensuales</strong>');
+    expect(source).toContain("const title = 'Sueldo mínimo Perú 2026: RMV S/1.230 y neto'");
+    expect(source).toContain('<h1>Sueldo mínimo Perú 2026: S/1.230 al mes</h1>');
+    expect(source).toContain('Desde el 1 de octubre de 2026, el salario mínimo del régimen laboral privado en Perú es de <strong>S/ 1.230 mensuales</strong>');
   });
 
   it('da una respuesta útil verificable sobre el neto con ONP', () => {
-    expect(source).toContain('S/ 983,10');
+    expect(source).toContain('S/ 1.070,10');
+    expect(source).toContain('Hasta el 30 de septiembre era S/ 1.130');
+    expect(source).toContain('https://busquedas.elperuano.pe/dispositivo/EX/2559163-1');
+    expect(1230 * 0.87).toBeCloseTo(1070.10, 2);
     expect(source).toContain('SUNAFIL, 12 de marzo de 2026');
     expect(source).toContain('noticias/1364909-');
   });
