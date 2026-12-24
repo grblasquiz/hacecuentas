@@ -26,21 +26,33 @@ const argentina = {
   dataAsOf: '2026-12-05',
 };
 
+const normaUruguay = 'https://www.impo.com.uy/diariooficial/2026/12/23/documentos.pdf#page=8';
+const fuenteUruguay2026 = 'https://www.gub.uy/ministerio-trabajo-seguridad-social/comunicacion/noticias/salario-minimo-nacional-24572-desde-1o-enero-2026/';
+const uruguay = {
+  pais: 'Uruguay',
+  slug: null,
+  vigenteHoy: 'UYU $25.383 mensuales desde el 1 de julio de 2026 hasta el 31 de diciembre de 2026.',
+  estado2027: 'El Decreto 333/026 fija el Salario Mínimo Nacional en UYU $26.300 mensuales desde el 1 de enero de 2027 ($1.052 por jornal; $131,50 por hora) y UYU $27.150 desde el 1 de julio de 2027 ($1.086 por jornal; $135,75 por hora). Son valores del mínimo nacional, no el sueldo líquido ni mínimos por categoría.',
+  definicion: 'El Decreto 333/026, publicado el 23 de diciembre de 2026, fija los dos tramos de 2027. Los equivalentes se calculan dividiendo el monto mensual por 25 (jornal) o por 200 (hora).',
+  dataAsOf: '2026-12-23',
+};
+
 const PAISES = [
   ...['colombia', 'mexico', 'chile', 'peru', 'ecuador'].map((key) => SALARIO_MINIMO_2027[key]),
   argentina,
+  uruguay,
 ];
 const latestReview = PAISES.map((country) => country.dataAsOf).sort().at(-1);
 
 const canonical = 'https://hacecuentas.com/datos-salario-minimo-latam-2027';
 const title = 'Salario mínimo 2027 por país: qué se sabe y cuándo se define';
 const description =
-  'Salario mínimo 2027 en Latinoamérica: qué se sabe hoy en Argentina, Colombia, México, Chile, Perú y Ecuador, cuándo se define cada uno y qué aumentos ya están legislados o anunciados.';
+  'Salario mínimo 2027 en Latinoamérica: qué se sabe hoy en Argentina, Colombia, México, Chile, Perú, Ecuador y Uruguay, cuándo se define cada uno y qué aumentos ya están legislados o anunciados.';
 
 const faq = [
   {
     q: '¿Ya se sabe el salario mínimo 2027 de algún país?',
-    a: `México: ${SALARIO_MINIMO_2027.mexico.estado2027} Colombia: ${SALARIO_MINIMO_2027.colombia.estado2027} Ecuador: ${SALARIO_MINIMO_2027.ecuador.estado2027} Argentina: ${argentina.estado2027}`,
+    a: `México: ${SALARIO_MINIMO_2027.mexico.estado2027} Colombia: ${SALARIO_MINIMO_2027.colombia.estado2027} Ecuador: ${SALARIO_MINIMO_2027.ecuador.estado2027} Argentina: ${argentina.estado2027} Uruguay: ${uruguay.estado2027}`,
   },
   {
     q: '¿Cuánto será el salario mínimo de Argentina al comenzar 2027?',
@@ -60,7 +72,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: 'es', dateModified: latestReview, mainEntity: { '@id': `${canonical}#dataset` } },
   { '@type': 'Dataset', '@id': `${canonical}#dataset`,
     name: 'Salario mínimo 2027 por país — tracker regional',
-    description: 'Estado de definición del salario mínimo 2027 en Argentina, Colombia, México, Chile, Perú y Ecuador: valor vigente, fecha de definición y anuncios oficiales.',
+    description: 'Estado de definición del salario mínimo 2027 en Argentina, Colombia, México, Chile, Perú, Ecuador y Uruguay: valor vigente, fecha de definición y anuncios oficiales.',
     url: canonical, dateModified: latestReview, temporalCoverage: '2026/2027', spatialCoverage: 'Latinoamérica',
     license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
     creator: { '@type': 'Organization', name: 'Hacé Cuentas', url: 'https://hacecuentas.com' } },
@@ -94,7 +106,13 @@ const schema = { '@context': 'https://schema.org', '@graph': [
             <td>{p.vigenteHoy}</td>
             <td>{p.estado2027}</td>
             <td>
-              <a href={`/${p.slug}`}>{p.pais === 'Argentina' ? 'Ver cronograma Argentina' : `Ver tracker ${p.pais}`} →</a>
+              {p.slug && <a href={`/${p.slug}`}>{p.pais === 'Argentina' ? 'Ver cronograma Argentina' : `Ver tracker ${p.pais}`} →</a>}
+              {p.pais === 'Uruguay' && (
+                <>
+                  <a href={normaUruguay} target="_blank" rel="noopener noreferrer">Decreto 333/026 (Diario Oficial) →</a>
+                  <p><a href={fuenteUruguay2026} target="_blank" rel="noopener noreferrer">MTSS: valor 2026</a></p>
+                </>
+              )}
               {p.pais === 'Argentina' && (
                 <p><a href={normaArgentina.url} target="_blank" rel="noopener noreferrer">Resolución oficial</a></p>
               )}
