@@ -47,21 +47,31 @@ export const MEXICO_SM2027_SESSION = {
   source: 'https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-se-instala-en-sesion-permanente-para-definir-los-salarios-minimos-de-2027',
 } as const;
 
+export const MEXICO_SM2027 = {
+  source: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309',
+  starts: '1 de enero de 2027',
+  published: '21 de diciembre de 2026',
+  generalDaily: 348.12, borderDaily: 462.91,
+  generalMonthly: 10588.65, borderMonthly: 14080.18,
+} as const;
+
 export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
   mexico: {
     pais: 'México', audience: 'MX',
     slug: 'mx/datos-salario-minimo-mexico-2027',
     slug2026: '/mx/datos-salario-minimo-mexico-2026',
     nombreDelMinimo: 'salario mínimo',
-    vigenteHoy: '$315,04 diarios (zona general) · $440,87 (ZLFN)',
-    vigenteDetalle: 'La resolución publicada en el DOF el 9 de diciembre de 2025 fija equivalentes de $9.582,47 mensuales en zona general y $13.409,80 en la Zona Libre de la Frontera Norte. Rige desde el 1 de enero de 2026.',
-    estado2027: `La CONASAMI instaló la sesión permanente el ${MEXICO_SM2027_SESSION.label}. El monto de 2027 sigue pendiente.`,
-    definicion: 'El Consejo de Representantes fija los nuevos montos y su resolución se publica en el DOF. El boletín indica vigencia a partir del 1 de enero de 2027.',
+    pageTitle: 'Salario mínimo México 2027: $348.12 diarios desde enero',
+    pageDescription: 'La resolución del DOF fija MXN $348.12 diarios en la zona general y $462.91 en la frontera norte desde el 1 de enero de 2027. Consulta equivalentes mensuales y aumentos.',
+    vigenteHoy: '2026 (hasta el 31 de diciembre): $315,04 diarios (zona general) · $440,87 (ZLFN)',
+    vigenteDetalle: 'La resolución del 9 de diciembre de 2025 fijó esos valores para 2026, con equivalentes de $9.582,47 y $13.409,80 mensuales. Desde el 1 de enero de 2027 aplican los nuevos montos de la resolución del 21 de diciembre de 2026.',
+    estado2027: 'Desde el 1 de enero de 2027: MXN $348,12 diarios en la zona general (+10,5%) y $462,91 en la Zona Libre de la Frontera Norte (+5%). Equivalen a $10.588,65 y $14.080,18 mensuales (día × 365/12), según la resolución del DOF.',
+    definicion: 'La resolución de CONASAMI se publicó el 21 de diciembre de 2026 en el DOF; los montos rigen desde el 1 de enero de 2027.',
     mecanismo: 'Lo fija el Consejo de Representantes de la CONASAMI (gobierno + sector obrero + sector empresarial), en general por consenso. La fórmula reciente combina un monto fijo de recuperación (MIR) más un porcentaje: para 2026 fue MIR de $17,01 + 6,5% en la zona general (total +13%) y +5% en la ZLFN.',
     cronograma: [
       { fecha: '6 de noviembre de 2026', hito: 'Se informó que la Comisión Consultiva entregó su informe al Consejo de Representantes.' },
       { fecha: MEXICO_SM2027_SESSION.label, hito: 'El Consejo se instaló en sesión permanente para deliberar sobre las propuestas salariales.' },
-      { fecha: 'Fecha por confirmar', hito: 'Acuerdo sobre los montos y publicación de la resolución en el DOF.' },
+      { fecha: MEXICO_SM2027.published, hito: 'Publicación de la resolución en el DOF con los importes por zona.' },
       { fecha: '1-ene-2027', hito: 'Entra en vigor el salario mínimo 2027' },
     ],
     historico: [
@@ -77,12 +87,14 @@ export const SALARIO_MINIMO_2027: Record<string, SalarioMinimo2027Pais> = {
     queSeSabe: [
       'La Dirección Técnica presentó su informe anual sobre la economía al Consejo. El boletín lo identifica como insumo para deliberar.',
       'El boletín recoge el objetivo del gobierno de alcanzar en 2030 un mínimo equivalente a 2,5 veces la Línea de Pobreza por Ingresos Urbana.',
-      'Los ajustes de ambas zonas pueden diferir. Para 2026 el aumento fue 13% en la zona general y 5% en la Zona Libre de la Frontera Norte.',
+      'Para 2027 el aumento es de 10,5% en zona general (MIR de $11,83 más 6,5% de fijación) y 5% en frontera norte (sin MIR).',
+      'El punto Cuarto publica los equivalentes mensuales de $10.588,65 y $14.080,18; no son importes netos ni representan un mes exacto de 30 días.',
     ],
-    advertencia: 'El boletín confirma el inicio de la sesión permanente. Los montos y porcentajes de 2027 siguen pendientes de resolución.',
-    proximaRevision: 'cuando CONASAMI anuncie el acuerdo o el DOF publique la resolución',
-    dataAsOf: '2026-12-03',
+    advertencia: 'Los montos corresponden al mínimo general de cada zona desde enero de 2027. No son UMA, salarios profesionales ni estimaciones de nómina neta.',
+    proximaRevision: 'al entrar en vigor los montos de 2027 o ante nueva normativa',
+    dataAsOf: '2026-12-23',
     fuentes: [
+      { nombre: 'DOF · Resolución del 21 de diciembre de 2026, puntos Tercero y Cuarto', url: MEXICO_SM2027.source },
       { nombre: 'CONASAMI · instalación de la sesión permanente, boletín 08/2026', url: MEXICO_SM2027_SESSION.source },
       { nombre: 'CONASAMI — Incremento a los salarios mínimos para 2026', url: 'https://www.gob.mx/conasami/articulos/incremento-a-los-salarios-minimos-para-2026?idiom=es' },
       { nombre: 'DOF — Resolución de salarios mínimos 2026 (9-dic-2025)', url: 'https://www.dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09/12/2025' },
