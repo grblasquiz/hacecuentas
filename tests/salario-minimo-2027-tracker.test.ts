@@ -27,6 +27,21 @@ describe('trackers salario mínimo 2027', () => {
     }
   });
 
+  it('Perú conserva la RMV anterior y distingue el segundo decreto pendiente', () => {
+    const pe = SALARIO_MINIMO_2027.peru;
+    expect(pe.vigenteHoy).toContain('S/ 1.230');
+    expect(pe.vigenteHoy).toContain('1 de octubre de 2026');
+    expect(pe.vigenteDetalle).toContain('S/ 1.130');
+    expect(pe.estado2027).toContain('S/ 1.300');
+    expect(pe.estado2027).toContain('requiere otro decreto');
+    expect(pe.definicion).toContain('primer semestre de 2027');
+    expect(pe.cronograma[1].hito).toContain('No hay fecha');
+    expect(pe.fuentes[0].url).toBe('https://busquedas.elperuano.pe/dispositivo/EX/2559163-1');
+    expect(pe.calcRelacionada).toBeUndefined();
+    expect(1230 * 0.87).toBeCloseTo(1070.10, 2);
+    expect(1230 * 0.1).toBe(123);
+  });
+
   it('distingue los valores de México 2026 de la resolución 2027', () => {
     const mx = SALARIO_MINIMO_2027.mexico;
     expect(mx.vigenteHoy).toContain('31 de diciembre');
