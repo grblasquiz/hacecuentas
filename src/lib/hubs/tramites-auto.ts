@@ -11,10 +11,10 @@ export const hub: HubData = {
   eyebrow: 'Guía y estimación de costos',
   h1: 'Transferencia, licencia y multas: ¿cuánto sale cada trámite?',
   lede:
-    'Casi todo lo que pagás en el registro son dos cosas: un arancel nacional de la DNRPA y un impuesto provincial de sellos que se mueve con el valor del auto. Arrancamos por la transferencia, que es el trámite más consultado, y lo cambiás por el tuyo.',
-  stamps: ['Actualizado 27-07-2026', 'DNRPA · Ley 24.449 · sellos provinciales', '7 calculadoras adentro'],
+    'Para transferir o patentar un auto, distinguí el arancel registral nacional del impuesto de Sellos de la jurisdicción y de otros cargos. La estimación muestra componentes y no reemplaza la liquidación oficial.',
+  stamps: ['Transferencia y 0 km revisados 25-12-2026', 'DNRPA · Ley 24.449 · sellos provinciales', '7 calculadoras adentro'],
 
-  resultLabel: 'Costo estimado del trámite',
+  resultLabel: 'Componentes estimados del trámite',
 
   cases: {
     title: '¿Qué trámite estás haciendo?',
@@ -24,36 +24,36 @@ export const hub: HubData = {
         id: 'transferir',
         label: 'Transferir un auto usado',
         hint: 'El trámite más consultado',
-        answer: 'La transferencia sale alrededor del 2,5% de la valuación fiscal más los gastos fijos del registro.',
+        answer: 'La transferencia común tiene un arancel registral del 1% (0,8% por RUNA si corresponde), con mínimo en MRPA, más el impuesto de Sellos y otros cargos aplicables.',
         yes: [
-          'Arancel de la DNRPA sobre la valuación fiscal del vehículo (~1,5%)',
-          'Impuesto de sellos provincial sobre la misma valuación (~1%)',
+          'Arancel nacional: 1% en Registro Seccional (mínimo 32 MRPA), o 0,8% por RUNA (mínimo 26 MRPA), cuando esa vía esté habilitada',
+          'Impuesto de Sellos según jurisdicción y base imponible; CABA 3% en compraventa general de usados en 2026 y 2027',
           'Verificación policial del vehículo, formularios 08/12 e informe de dominio',
-          'Si el auto cambia de provincia, el registro suma el costo de la nueva radicación',
+          'El arancel general incluye envío de legajo y alta o baja impositiva por cambio de radicación; otros cargos se verifican aparte',
         ],
         warn: [
-          'La base es la VALUACIÓN FISCAL de la tabla del registro, no el precio que pagaste: si comprás barato igual pagás sobre la tabla',
+          'Para el arancel nacional considerá la tabla de valuación DNRPA y el valor declarado; se aplica el mayor que corresponda. Sellos puede tener otra base',
           'El certificado de libre deuda de patentes y de infracciones se pide aparte y tiene que estar vigente el día de la firma',
-          'La gestoría es opcional pero real: sumá entre $80.000 y $200.000 si no hacés el trámite vos',
+          'La gestoría es opcional; pedí cotización y confirmá qué incluye',
           'Sin la transferencia hecha, las multas y la responsabilidad civil siguen cayendo en el vendedor',
         ],
         plazo:
-          'el comprador tiene 10 días hábiles desde la firma del 08 para presentar el trámite; el vendedor puede hacer la denuncia de venta si el otro no lo presenta.',
+          'la guía oficial de transferencia indica 30 días desde la firma del formulario 08; verificá los requisitos antes del trámite.',
       },
       {
         id: 'patentar',
         label: 'Patentar un 0km',
         hint: 'Inscripción inicial DNRPA',
-        answer: 'Inscribir un 0km sale un arancel fijo más un 0,8% del valor y los sellos de tu provincia.',
+        answer: 'Inscribir un 0 km común tiene un arancel del 1% (0,8% por RUNA si corresponde), con mínimo en MRPA, más Sellos y otros cargos aplicables.',
         yes: [
-          'Arancel de inscripción inicial de la DNRPA: una parte fija más un 0,8% del valor de fábrica',
-          'Impuesto de sellos provincial: 1,5% en CABA y 2% en la provincia de Buenos Aires',
-          'Chapas patente, cédula verde y título del automotor',
+          'Arancel nacional del 1% (mínimo 52 MRPA), o 0,8% por RUNA (mínimo 42 MRPA) cuando esté habilitado',
+          'Impuesto de Sellos según jurisdicción: CABA 3% en autos nuevos en 2026 y 2027',
+          'Placas, cédula y título están incluidos en el arancel general de inscripción inicial según su modalidad',
           'Lo suele gestionar la concesionaria, pero lo pagás vos y va aparte del precio de lista',
         ],
         warn: [
           'El precio de lista publicado casi nunca incluye gastos de patentamiento: preguntá el total antes de señar',
-          'La alícuota de sellos cambia por provincia y hay regímenes promocionales para autos nacionales',
+          'Confirmá la base, la alícuota y las exenciones aplicables con tu jurisdicción; no se presupone una tasa para otras provincias',
           'Si vas a radicar el auto en otra provincia que la del concesionario, los sellos se pagan en la de radicación',
         ],
         plazo:
@@ -111,7 +111,7 @@ export const hub: HubData = {
       prefix: '$',
       value: '15.000.000',
       thousands: true,
-      help: 'Para transferencia: la valuación de la tabla del registro. Para 0km: el valor de fábrica.',
+      help: 'Ingresá el valor computable según la tabla DNRPA o el precio declarado/facturado, el mayor aplicable; verificá la base de Sellos por separado.',
     },
     {
       id: 'provincia',
@@ -124,7 +124,7 @@ export const hub: HubData = {
         { value: 'cba', label: 'Córdoba' },
         { value: 'sfe', label: 'Santa Fe' },
       ],
-      help: 'Define la alícuota de sellos y el costo del libre deuda.',
+      help: 'Define la jurisdicción para consultar la alícuota de Sellos.',
     },
     {
       id: 'radicacion',
@@ -135,7 +135,7 @@ export const hub: HubData = {
         { value: 'misma', label: 'No, sigue en el mismo registro' },
         { value: 'cambio', label: 'Sí, cambia de radicación' },
       ],
-      help: 'Solo para transferencia: el cambio de radicación suma costo.',
+      help: 'Solo para transferencia: verificá si corresponde algún cargo local adicional.',
     },
     {
       id: 'licenciaTipo',
@@ -189,13 +189,13 @@ export const hub: HubData = {
     },
   ],
   fineprint:
-    'Es una estimación de referencia. Los aranceles de la DNRPA, las alícuotas de sellos y los aranceles municipales de licencia cambian por jurisdicción y se actualizan varias veces al año.',
+    'La transferencia e inscripción inicial muestran un subtotal parcial basado en la Resolución 586/2026, no una liquidación. Consultá mínimos y otros cargos en el estimador oficial. Las licencias y multas dependen de cada jurisdicción.',
 
   chart: {
     type: 'donut',
     title: 'Quién cobra qué',
     caption:
-      'El gráfico parte el costo del trámite entre los organismos que efectivamente lo cobran: el arancel nacional de la DNRPA, el impuesto de sellos de tu provincia, los formularios y verificaciones, y la gestoría si la contratás.',
+      'El desglose distingue arancel DNRPA y Sellos; los formularios, verificaciones y la gestoría se consultan aparte.',
   },
   breakdownTitle: 'Cómo se arma el costo del trámite',
   breakdownIntro: 'Las barras comparan cada concepto con el rubro más grande del trámite.',
@@ -203,7 +203,7 @@ export const hub: HubData = {
   faq: [
     {
       q: '¿Cuánto sale transferir un auto en 2026?',
-      a: 'Como referencia, alrededor del 2,5% de la valuación fiscal más los gastos fijos del registro. Sobre un auto valuado en $15.000.000 son unos $225.000 entre arancel DNRPA (~1,5%) y sellos provinciales (~1%), más unos $60.000 de verificación policial, formularios 08 y 12 e informe de dominio. Si además cambia la radicación, sumá el costo de la nueva jurisdicción.',
+      a: 'En la compraventa común, desde el 2 de diciembre de 2026 el arancel nacional es 1% (mínimo 32 MRPA), o 0,8% (mínimo 26 MRPA) a través de RUNA si está habilitado. En CABA, Sellos es 3% para usados comunes en 2026 y 2027. Sobre una base imponible de $15.000.000, Sellos es $450.000 y el componente porcentual nacional ordinario $150.000, antes de verificar el mínimo y otros cargos. La suma de $600.000 es sólo un subtotal hipotético, no el total del trámite. Consultá el estimador oficial.',
     },
     {
       q: '¿Quién paga la transferencia, el comprador o el vendedor?',
@@ -211,11 +211,19 @@ export const hub: HubData = {
     },
     {
       q: '¿Sobre qué valor se calculan el arancel y los sellos?',
-      a: 'Sobre la valuación fiscal que figura en la tabla del registro automotor, no sobre el precio que aparece en el 08. Si el precio pactado es mayor que la valuación, varias provincias liquidan sellos sobre el mayor de los dos. Por eso conviene consultar la valuación antes de cerrar la operación.',
+      a: 'Para el arancel nacional, la Resolución 586/2026 establece la base computable de la tabla DNRPA y el valor declarado para usados o el precio de venta con gastos e impuestos de la factura para nuevos, tomando el mayor que corresponda. El impuesto de Sellos tiene sus propias bases y exenciones locales; no necesariamente coinciden.',
     },
     {
       q: '¿Cuánto cuesta patentar un 0km?',
-      a: 'El arancel de inscripción inicial de la DNRPA tiene una parte fija de aproximadamente $85.000 más un 0,8% del valor del vehículo, y encima va el impuesto de sellos provincial: 1,5% en CABA y 2% en la provincia de Buenos Aires. Sobre un auto de $30.000.000 eso da cerca de $775.000 en CABA. El precio de lista publicado casi nunca lo incluye.',
+      a: 'El arancel nacional general es 1% (mínimo 52 MRPA), o 0,8% por RUNA cuando corresponda (mínimo 42 MRPA). Si la base imponible de Sellos de un auto nuevo es $30.000.000 en CABA, sólo ese impuesto al 3% asciende a $900.000 (2026 y 2027). La parte porcentual del arancel ordinario sobre la misma base sería $300.000 antes de verificar el mínimo. No es una liquidación total: consultá el estimador oficial por tu operación.',
+    },
+    {
+      q: '¿Cómo cambia el arancel con RUNA y qué es el MRPA?',
+      a: 'La Resolución 586/2026 diferencia el trámite en Registro Seccional (1%) del trámite remoto por RUNA (0,8%). El mínimo se expresa en MRPA, cuyo valor cambia cuatrimestralmente según la Resolución 308/2026. El Ministerio anunció RUNA Ciudadano desde el 4 de enero de 2027 para inscripción de 0 km y transferencia de usados sin prenda entre particulares; verificá que ya esté habilitado antes de elegir la vía. No es un descuento de Sellos.',
+    },
+    {
+      q: '¿El 3% de Sellos de CABA tiene excepciones?',
+      a: 'Los artículos 32 y 33 de las leyes impositivas 6.927 y 7.020 fijan el 3% para transferencias generales de autos usados y nuevos. El 1,5% de usados corresponde a la adquisición por agencias o concesionarios registrados como comerciantes habitualistas para reventa, no a la compraventa común de un particular. Esta estimación no contempla regímenes especiales ni exenciones.',
     },
     {
       q: '¿Cuánto sale la licencia de conducir y cada cuánto se renueva?',
@@ -235,7 +243,7 @@ export const hub: HubData = {
     },
     {
       q: 'Si el auto cambia de provincia, ¿qué trámite extra hay que hacer?',
-      a: 'Hay que recaratular el legajo en el registro de la nueva jurisdicción. Se paga un arancel fijo de alrededor de $85.000 más el impuesto de sellos de la provincia de destino sobre el valor del auto, y el legajo tarda entre 5 y 15 días en viajar. Recién cuando llega te entregan la cédula y las chapas nuevas.',
+      a: 'Si cambia la radicación durante una transferencia, el arancel general incluye el envío del legajo y las altas o bajas impositivas previstas. Verificá con el Registro y la jurisdicción los requisitos y eventuales cargos adicionales; no corresponde sumar automáticamente una segunda alícuota ni un monto fijo universal.',
     },
     {
       q: '¿Puedo hacer los trámites del auto sin gestor?',
@@ -249,9 +257,34 @@ export const hub: HubData = {
 
   sources: [
     {
-      name: 'Aranceles vigentes del Registro Automotor',
-      url: 'https://www.argentina.gob.ar/dnrpa/aranceles',
+      name: 'Resolución 586/2026, Anexo I Automotor (vigente desde 2/12/2026)',
+      url: 'https://www.dnrpa.gov.ar/portal_dnrpa/guia_tramites/RESOL-2026-586-anexo1_7866588.pdf',
       publisher: 'DNRPA — Ministerio de Justicia',
+    },
+    {
+      name: 'Resolución MJ 308/2026: valor y periodicidad del MRPA',
+      url: 'https://www.argentina.gob.ar/normativa/nacional/norma-427475/texto',
+      publisher: 'Ministerio de Justicia',
+    },
+    {
+      name: 'RUNA Ciudadano: lanzamiento anunciado para el 4 de enero de 2027',
+      url: 'https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-presento-runa-ciudadano-el-nuevo-registro-unico-nacional-del',
+      publisher: 'Ministerio de Justicia',
+    },
+    {
+      name: 'Estimador de costos de inscripción inicial y transferencia',
+      url: 'https://www.argentina.gob.ar/propiedadautomotor',
+      publisher: 'DNRPA',
+    },
+    {
+      name: 'CABA Ley 6.927, artículos 32 y 33 (2026)',
+      url: 'https://www.cedom.gob.ar/legislacion/normas/leyes/RepoLeyes/anexos/al6927.html',
+      publisher: 'Legislatura CABA',
+    },
+    {
+      name: 'CABA Ley 7.020, anexo I artículos 32 y 33 (2027)',
+      url: 'https://www.agip.gob.ar/filemanager/source/PL-LEY-LCABA-LCBA-7020-26-ANX.pdf',
+      publisher: 'AGIP',
     },
     {
       name: 'Transferencia de automotor — requisitos y formularios',
@@ -295,7 +328,7 @@ export const hub: HubData = {
     '/calculadora-certificado-libre-deuda-auto-costo',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-25',
   audience: 'AR',
 };
 
@@ -306,19 +339,19 @@ export const hub: HubData = {
 export const TRAMITE_MATH = {
   /** src/lib/formulas/transfer-auto-costo-registro.ts */
   transferencia: {
-    arancelPct: 0.015,
-    selladoPct: 0.01,
-    verificacionPolicial: 35000,
-    formularios: 15000,
-    informeDominio: 10000,
-    extraRadicacion: 50000,
+    arancelPct: 0.01,
+    arancelRunaPct: 0.008,
+    minMrpa: 32,
+    minRunaMrpa: 26,
+    sellosCabaPct: 0.03,
   },
   /** src/lib/formulas/registro-dnrpa-auto-0km-arancel.ts */
   patentamiento: {
-    dnrpaFijo: 85000,
-    dnrpaPct: 0.008,
-    /** Alícuota de sellos del 0km: PBA 2%, resto 1,5% (fórmula original). */
-    sellosPct: { caba: 0.015, pba: 0.02, cba: 0.015, sfe: 0.015 } as Record<string, number>,
+    dnrpaPct: 0.01,
+    dnrpaRunaPct: 0.008,
+    minMrpa: 52,
+    minRunaMrpa: 42,
+    sellosCabaPct: 0.03,
   },
   /** src/lib/formulas/licencia-conducir-costo-categoria-b1-a.ts */
   licencia: {
@@ -327,9 +360,8 @@ export const TRAMITE_MATH = {
   },
   /** src/lib/formulas/titularidad-caratular-auto-trasladar-provincia.ts */
   radicacion: {
-    fijo: 85000,
-    sellosPct: { caba: 0.015, pba: 0.02, cba: 0.02, sfe: 0.018 } as Record<string, number>,
-    sellosDefault: 0.02,
+    // Envío de legajo incluido en el arancel general de transferencia.
+    incluidoEnTransferencia: true,
   },
   /** src/lib/formulas/certificado-libre-deuda-auto-costo.ts */
   libreDeuda: { caba: 15000, pba: 18000, cba: 14000, sfe: 15000 } as Record<string, number>,
