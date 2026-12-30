@@ -12,7 +12,7 @@ export const hub: HubData = {
   h1: 'Transferencia, licencia y multas: ¿cuánto sale cada trámite?',
   lede:
     'Para transferir o patentar un auto, distinguí el arancel registral nacional del impuesto de Sellos de la jurisdicción y de otros cargos. La estimación muestra componentes y no reemplaza la liquidación oficial.',
-  stamps: ['Transferencia y 0 km revisados 25-12-2026', 'DNRPA · Ley 24.449 · sellos provinciales', '7 calculadoras adentro'],
+  stamps: ['Transferencia y 0 km revisados 30-12-2026', 'DNRPA · Ley 24.449 · sellos provinciales', '7 calculadoras adentro'],
 
   resultLabel: 'Componentes estimados del trámite',
 
@@ -28,12 +28,12 @@ export const hub: HubData = {
         yes: [
           'Arancel nacional: 1% en Registro Seccional (mínimo 32 MRPA), o 0,8% por RUNA (mínimo 26 MRPA), cuando esa vía esté habilitada',
           'Impuesto de Sellos según jurisdicción y base imponible; CABA 3% en compraventa general de usados en 2026 y 2027',
-          'Verificación policial del vehículo, formularios 08/12 e informe de dominio',
+          'Verificación policial cuando corresponda, documentación del vehículo e informe de dominio',
           'El arancel general incluye envío de legajo y alta o baja impositiva por cambio de radicación; otros cargos se verifican aparte',
         ],
         warn: [
           'Para el arancel nacional considerá la tabla de valuación DNRPA y el valor declarado; se aplica el mayor que corresponda. Sellos puede tener otra base',
-          'El certificado de libre deuda de patentes y de infracciones se pide aparte y tiene que estar vigente el día de la firma',
+          'Consultá deudas, patentes e infracciones antes de comprar: en RUNA Ciudadano son obligaciones separadas del trámite nacional',
           'La gestoría es opcional; pedí cotización y confirmá qué incluye',
           'Sin la transferencia hecha, las multas y la responsabilidad civil siguen cayendo en el vendedor',
         ],
@@ -94,7 +94,7 @@ export const hub: HubData = {
           'El rango de UF de cada infracción es amplio: el juez de faltas fija el monto exacto dentro del rango',
           'La reincidencia duplica el monto y, en las infracciones graves, agrega inhabilitación',
           'Pagar la multa es reconocer la infracción: si la vas a apelar, no pagues el voluntario',
-          'Las multas impagas frenan la transferencia, la renovación de la licencia y la VTV',
+          'Consultá el efecto de las multas impagas según el trámite y la jurisdicción; en RUNA Ciudadano no impiden por sí solas finalizar el trámite registral nacional',
         ],
         plazo:
           'el pago voluntario con descuento suele vencer a los 30 días de notificada; después va a juzgado de faltas.',
@@ -219,7 +219,15 @@ export const hub: HubData = {
     },
     {
       q: '¿Cómo cambia el arancel con RUNA y qué es el MRPA?',
-      a: 'La Resolución 586/2026 diferencia el trámite en Registro Seccional (1%) del trámite remoto por RUNA (0,8%). El mínimo se expresa en MRPA, cuyo valor cambia cuatrimestralmente según la Resolución 308/2026. El Ministerio anunció RUNA Ciudadano desde el 4 de enero de 2027 para inscripción de 0 km y transferencia de usados sin prenda entre particulares; verificá que ya esté habilitado antes de elegir la vía. No es un descuento de Sellos.',
+      a: 'La Resolución 586/2026 diferencia el trámite en Registro Seccional (1%) del trámite remoto por RUNA (0,8%). El mínimo se expresa en MRPA, cuyo valor cambia cuatrimestralmente según la Resolución 308/2026. El Ministerio anunció RUNA Ciudadano desde el 4 de enero de 2027 para transferir usados sin prenda e inscribir 0 km sin prenda por cuenta propia. Verificá que esté habilitado antes de elegir la vía. La diferencia del 20% corresponde a las alícuotas nacionales antes de aplicar mínimos; no es una rebaja del costo total ni del impuesto de Sellos.',
+    },
+    {
+      q: '¿Qué necesito para transferir por RUNA Ciudadano?',
+      a: 'Según la DNRPA, el lanzamiento está anunciado para el 4 de enero de 2027. Para un auto o moto usados sin prenda, inicia el titular registral y completa los datos el comprador. Ambos requieren identidad validada y firma digital vigente compatible; para la biometría necesitás DNI, internet y cámara. En un 0 km sin prenda, la concesionaria debe generar y firmar digitalmente el formulario 01D. Consultá los requisitos oficiales y verificá que el trámite esté disponible.',
+    },
+    {
+      q: '¿RUNA Ciudadano incluye los impuestos y las deudas del vehículo?',
+      a: 'No. La plataforma cobra el arancel registral nacional. Según la DNRPA, no es requisito pagar Sellos, patentes, multas ni otros cargos locales para finalizar la inscripción nacional por esta vía; esas obligaciones no se extinguen y deben regularizarse ante la jurisdicción correspondiente. La verificación policial se exige en los casos indicados por la DNRPA, incluido cuando la solicita el comprador.',
     },
     {
       q: '¿El 3% de Sellos de CABA tiene excepciones?',
@@ -239,7 +247,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Qué es el certificado de libre deuda y cuánto cuesta?',
-      a: 'Es la constancia de que el auto no tiene patentes ni infracciones impagas, y el registro la exige vigente al momento de firmar la transferencia. Cuesta entre $14.000 y $18.000 según la provincia y se tramita online en 24 a 48 horas. Pedilo cerca de la fecha de la firma: suele tener validez corta.',
+      a: 'Sirve para consultar si hay patentes o infracciones pendientes. Los requisitos, canales, plazos y costos dependen de la jurisdicción y del trámite. Consultalos antes de concretar la compra. En RUNA Ciudadano, la DNRPA distingue esas obligaciones locales del trámite registral nacional: su pago no es requisito para finalizar la inscripción por esta vía, pero las deudas no desaparecen.',
     },
     {
       q: 'Si el auto cambia de provincia, ¿qué trámite extra hay que hacer?',
@@ -247,7 +255,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Puedo hacer los trámites del auto sin gestor?',
-      a: 'Sí. La transferencia, el libre deuda y el cambio de radicación se pueden hacer directamente en el registro seccional con turno previo, y el trámite de licencia es siempre personal. La gestoría cuesta entre $80.000 y $200.000 y lo que compra es tiempo: sirve sobre todo cuando el legajo tiene observaciones o hay que cambiar de jurisdicción.',
+      a: 'Sí. La transferencia y el cambio de radicación se pueden gestionar ante el Registro Seccional; con RUNA Ciudadano, los trámites habilitados también pueden hacerse por cuenta propia en línea. Consultá el libre deuda en la jurisdicción correspondiente. El trámite de licencia es personal. La gestoría cuesta entre $80.000 y $200.000 y lo que compra es tiempo: sirve sobre todo cuando el legajo tiene observaciones o hay que cambiar de jurisdicción.',
     },
     {
       q: '¿Qué pasa si no transfiero el auto que vendí?',
@@ -270,6 +278,11 @@ export const hub: HubData = {
       name: 'RUNA Ciudadano: lanzamiento anunciado para el 4 de enero de 2027',
       url: 'https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-presento-runa-ciudadano-el-nuevo-registro-unico-nacional-del',
       publisher: 'Ministerio de Justicia',
+    },
+    {
+      name: 'RUNA Ciudadano: requisitos, firma digital e impuestos locales',
+      url: 'https://www.dnrpa.gov.ar/portal_dnrpa/runa/RUNA_Ciudadano.php',
+      publisher: 'DNRPA',
     },
     {
       name: 'Estimador de costos de inscripción inicial y transferencia',
@@ -328,7 +341,7 @@ export const hub: HubData = {
     '/calculadora-certificado-libre-deuda-auto-costo',
   ],
 
-  lastReviewed: '2026-12-25',
+  lastReviewed: '2026-12-30',
   audience: 'AR',
 };
 
