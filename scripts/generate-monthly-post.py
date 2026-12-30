@@ -97,6 +97,9 @@ def generate_post():
     inflacion = fetch_inflacion()
     plazofijo = fetch_plazofijo()
 
+    if not dolares.get('oficial', {}).get('venta') or not inflacion or not plazofijo:
+        raise ValueError('Fuentes incompletas. Se conserva la edición anterior.')
+
     # --- Build content ---
     oficial_v = dolares.get('oficial', {}).get('venta', 0)
     blue_v = dolares.get('blue', {}).get('venta', 0)
@@ -133,7 +136,12 @@ def generate_post():
     pf_issuer_note = ""
     if plazofijo:
         pf_rows = []
+        seen = set()
         for pf in plazofijo[:10]:
+            key = (pf.get('entidad', '').strip().casefold(), pf.get('tnaClientes'))
+            if key in seen:
+                continue
+            seen.add(key)
             entidad = pf.get('entidad', '')
             if entidad.strip().casefold() == 'cocos':
                 entidad = 'Banco Voii S.A. (app de Cocos)'
@@ -144,56 +152,58 @@ def generate_post():
     else:
         pf_table = '<p><em>Datos de plazo fijo no disponibles.</em></p>'
 
-    # --- Narrative ---
-    content_html = f'''<p>Informe mensual con la foto financiera de Argentina con corte al <strong>{today.day} de {mes_es} de {today.year}</strong>: cotización del dólar en todas sus variantes, inflación reciente, tasas de plazo fijo y qué conviene hacer con tus pesos este mes. Datos actualizados desde fuentes oficiales (BCRA, INDEC, dolarapi).</p>
+    # Un ejemplo a partir del corte de esta edición, sin recomendar instrumentos.
+    def ars(amount):
+        return f'{amount:,.2f}'.translate(str.maketrans(',.', '.,'))
 
-<h2 id="dolar">Dólar hoy: oficial, blue, MEP, CCL</h2>
+    comparison = ''
+    if mep_v and oficial_v:
+        delta = (mep_v - oficial_v) * 100
+        comparison = (
+            f'<p>Para un gasto de USD 100, las referencias vendedoras del {today.day} de {mes_es} '
+            f'dan ${ars(100*oficial_v)} al oficial y ${ars(100*mep_v)} al MEP. '
+            f'La diferencia MEP menos oficial es de ${ars(delta)} antes de cargos. '
+            'Si tenés un monto en pesos, dividilo por la cotización vendedora para estimar cuántos dólares cubre.</p>'
+        )
+    base_rate = plazofijo[0].get('tnaClientes') or 0
+    interest = ars(100000 * base_rate * 30 / 365)
+    # --- Narrative ---
+    content_html = f'''<p>Informe mensual con la foto financiera de Argentina con corte al <strong>{today.day} de {mes_es} de {today.year}</strong>: cotizaciones de compra y venta, inflación publicada y ofertas de depósitos a 30 días. Los importes están expresados en pesos argentinos.</p>
+
+<h2 id="dolar">Cotizaciones de {mes_es} por tipo de dólar</h2>
 <p>Al {today.day} de {mes_es} de {today.year} la cotización del dólar en sus distintas variantes:</p>
 {dolar_table}
+{comparison}
 '''
 
-    if brecha_blue or brecha_mep:
+    if any(b is not None for b in (brecha_blue, brecha_mep, brecha_ccl)):
         content_html += f'<h3>Brecha cambiaria</h3><ul>'
-        if brecha_blue:
+        if brecha_blue is not None:
             content_html += f'<li><strong>Blue vs oficial</strong>: {brecha_blue}%</li>'
-        if brecha_mep:
+        if brecha_mep is not None:
             content_html += f'<li><strong>MEP vs oficial</strong>: {brecha_mep}%</li>'
-        if brecha_ccl:
+        if brecha_ccl is not None:
             content_html += f'<li><strong>CCL vs oficial</strong>: {brecha_ccl}%</li>'
         content_html += '</ul>'
-        content_html += '<p>Si la brecha está baja (menos del 15%), la presión cambiaria es contenida. Si está sobre el 40%, hay tensión acumulada. Para profundizar, consultá nuestro <a href="/finanzas-personales/dolar">hub del dólar</a> actualizado en tiempo real.</p>'
+        content_html += '<p>Dividimos el precio de venta de cada alternativa por la venta oficial, restamos uno y multiplicamos por cien. Un signo negativo indica que la alternativa estaba por debajo de la referencia en ese corte.</p>'
 
     content_html += f'''
 <h2 id="inflacion">Inflación reciente</h2>
 <p>El IPC mensual de los últimos 6 meses (INDEC):</p>
 {inf_table}
-<p>Si tu ahorro está en pesos, el interés tiene que <strong>superar la inflación</strong> para que realmente rinda. Consultá nuestro <a href="/inflacion-argentina">hub de inflación argentina</a> para ver cuánto perdió tu dinero.</p>
+<p>Si tu ahorro está en pesos, el interés tiene que <strong>superar la inflación</strong> para que realmente rinda. Consultá nuestro <a href="/calculadora-actualizacion-inflacion-ipc">cálculo por IPC</a> para ver cuánto perdió tu dinero.</p>
 
 <h2 id="plazo-fijo">Plazo fijo: tasas de referencia</h2>
 <p>Tasas TNA de plazo fijo tradicional a 30 días al {today.day} de {mes_es} de {today.year}:</p>
 {pf_table}
 {pf_issuer_note}
-<p>Para simular tu rendimiento exacto con esta tasa, usá el <a href="/inversiones/plazo-fijo">hub de plazo fijo</a>. Comparalo con la inflación: si el rendimiento efectivo del período es <em>menor</em> al IPC, tu dinero pierde poder adquisitivo aunque el saldo nominal crezca.</p>
+<p>Para probar otro importe, usá el <a href="/inversiones/plazo-fijo">hub de plazo fijo</a>. Comparalo con la inflación: si el rendimiento efectivo del período es <em>menor</em> al IPC, tu dinero pierde poder adquisitivo aunque el saldo nominal crezca.</p>
 
-<h2 id="recomendaciones">Qué hacer con tus pesos este mes</h2>
-<p>Regla pragmática para el contexto actual:</p>
-<ol>
-<li><strong>Fondo de emergencia:</strong> mantené disponible la plata que podrías necesitar de un día para otro. Un <a href="https://www.bcra.gob.ar/plazos-fijos-tipos-plazos-y-rentabilidad/">plazo fijo tradicional</a> a 30 días no se puede cancelar antes del vencimiento; reservá esa opción para plata que puedas dejar inmovilizada. Si evaluás un FCI money market, verificá el plazo y el horario de rescate, incluidos los fines de semana y feriados.</li>
-<li><strong>Ahorro de mediano plazo</strong> en dólar MEP (100% legal vía cuenta comitente). No es inversión, es cobertura anti-inflación.</li>
-<li><strong>Ahorro de largo plazo</strong> en CEDEARs o ONs en USD. Diversificar emisores (YPF, Pampa, Telecom) baja el riesgo.</li>
-<li><strong>Nunca</strong> dejar todo en pesos en caja de ahorro a tasa 0. Es el peor escenario.</li>
-</ol>
-<p>No es consejo financiero. Las decisiones importantes deberían consultarse con un contador o asesor.</p>
-
-<h2 id="calcs">Calculadoras útiles para tu planificación</h2>
-<ul>
-<li><a href="/presupuesto-familiar">Presupuesto familiar 50/30/20</a></li>
-<li><a href="/inversiones/interes-compuesto">Interés compuesto</a></li>
-<li><a href="/inversiones/plazo-fijo">Plazo fijo — rendimiento real</a></li>
-<li><a href="/finanzas-personales/dolar">Brecha del dólar</a></li>
-<li><a href="/inflacion-argentina">Inflación acumulada</a></li>
-<li><a href="/simulador-jubilacion-anses">Simulador de jubilación ANSES</a></li>
-</ul>
+<h2 id="recomendaciones">Cómo comparar las tasas en {mes_es}</h2>
+<p>Un depósito ilustrativo de $100.000 a la tasa nominal anual del {round(base_rate*100,2)}% de la primera fila generaría ${interest} de interés simple en 30 días con base de 365 días. Multiplicá el capital por la tasa en forma decimal y por 30/365. Verificá si la oferta elegida requiere cuenta, monto mínimo o un canal de contratación específico.</p>
+<p>La última observación de precios es del {escape(str(inflacion[-1]['fecha']))}. Compará períodos completos y coincidentes. Si todavía no se conoce el IPC del período del depósito, el rendimiento real final sigue pendiente.</p>
+<h2 id="calcs">Fuentes y metodología</h2>
+<p>Las cotizaciones proceden de <a href="https://dolarapi.com/docs/argentina/">DolarAPI</a>. ArgentinaDatos aporta las series de <a href="https://api.argentinadatos.com/v1/finanzas/indices/inflacion">inflación</a> y <a href="https://api.argentinadatos.com/v1/finanzas/tasas/plazoFijo">tasas</a>. Contrastá las fechas con el <a href="https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31">IPC del INDEC</a> y las condiciones con el <a href="https://www.bcra.gob.ar/plazos-fijos-online/">comparador del BCRA</a>.</p>
 '''
 
     post = {
@@ -233,6 +243,8 @@ def generate_post():
         ],
     }
 
+    if out.exists() and json.loads(out.read_text()).get('newsSitemap') is False:
+        post['newsSitemap'] = False
     out.write_text(json.dumps(post, ensure_ascii=False, indent=2))
     print(f'✅ Post generado: {out}')
     print(f'   Dólar oficial: ${oficial_v}')

@@ -20,7 +20,19 @@ if (!iibbPage.includes('provData.specificExample') || !iibbPage.includes('revenu
 
 const iibb = JSON.parse(read('src/content/argentina/ingresos-brutos.json'));
 const provinces = JSON.parse(read('src/content/argentina/provincias.json'));
+const cases = JSON.parse(read('src/lib/seo/iibb-cases.json'));
+const codes = new Set(), examples = new Set();
 for (const province of provinces) {
+  const entry = cases[province.slug];
+  if (!entry?.revenueAgency || !/^9(0[1-9]|1[0-9]|2[0-4])$/.test(entry.code) || codes.has(entry.code)) {
+    failures.push('IIBB: falta organismo o código único para ' + province.slug);
+  }
+  const sample = entry?.specificExample;
+  if (!sample?.title || !sample.body || examples.has(sample.body) || !(sample.base > 0 && sample.paid >= 0)) {
+    failures.push('IIBB: falta un ejemplo diferenciado para ' + province.slug);
+  }
+  codes.add(entry?.code);
+  examples.add(sample?.body);
   const data = iibb.provinceData?.[province.slug];
   if (!data?.details || !data?.localNotes || !data?.metrics?.['Organismo recaudador']) {
     failures.push(`IIBB ${province.slug}: falta detalle, particularidad u organismo local.`);

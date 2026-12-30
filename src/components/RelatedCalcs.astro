@@ -19,11 +19,12 @@ export interface Props {
   currentSlug: string;
   category: string;
   limit?: number;
+  guides?: { path: string; title: string }[];
   manualSlugs?: string[]; // override manual desde el JSON de la calc (relatedSlugs)
   lang?: 'es' | 'en' | 'pt' | 'pt-pt' | 'es-ES' | 'co' | 'mx' | 'cl' | 'pe' | 'ec' | 've' | 'py' | 'uy' | 'do';
 }
 
-const { currentSlug, category, limit = 4, manualSlugs = [], lang = 'es' } = Astro.props;
+const { currentSlug, category, limit = 4, guides = [], manualSlugs = [], lang = 'es' } = Astro.props;
 
 // Load calcs by lang
 const esModules = import.meta.glob<any>('../content/calcs/*.json', { eager: true });
@@ -157,14 +158,22 @@ const hasCategoryHubs = lang === 'es' && CATEGORY_HUBS.has(category);
 const seeAllHref = hasCategoryHubs && category ? `/categoria/${category}` : homeHref;
 ---
 
-{related.length > 0 && (
+{(related.length > 0 || guides.length > 0) && (
   <section class="related">
     <div class="related-header">
       <h2>{headerTitle}</h2>
       <a href={seeAllHref} class="see-all">{seeAllLabel}</a>
     </div>
     <div class="related-grid">
-      {related.map((c: any) => (
+      {guides.slice(0, limit).map(guide => (
+        <a href={linkPrefix + guide.path} class="related-card">
+          <div class="related-body">
+            <div class="related-cat">Guía práctica</div>
+            <div class="related-title">{guide.title}</div>
+          </div>
+        </a>
+      ))}
+      {related.slice(0, Math.max(0, limit - guides.length)).map((c: any) => (
         <a href={`${linkPrefix}${c.slug}`} class="related-card">
           <div class="related-icon">{c.icon}</div>
           <div class="related-body">

@@ -1,0 +1,97 @@
+---
+import { compareRent } from '../lib/rent-comparison';
+const example = [1200000, 420000, 1300000, 550000];
+const result = compareRent(example)!;
+const pesos = (n: number) => '$' + n.toLocaleString('es-AR');
+---
+<section id="sueldo-y-alquiler" aria-labelledby="rent-heading">
+  <div class="intro">
+    <span>SUELDO Y VIVIENDA</span>
+    <h2 id="rent-heading">¿Te alcanza el aumento para cubrir el nuevo alquiler?</h2>
+    <p>Si cobrás $100.000 más y la vivienda sube $130.000, te quedan $30.000 menos para el resto del mes. Probá con tus importes en pesos, sin centavos.</p>
+    <details>
+      <summary>Cómo hacer la cuenta</summary>
+      <p>Restá alquiler y expensas del ingreso en mano de cada mes. La diferencia entre los dos saldos te dice cuánto ganás o perdés en pesos. Para conservar el saldo anterior, sumalo al nuevo costo de vivienda. Si es negativo, también necesitás cubrir ese faltante.</p>
+      <p>La comparación es nominal. Podés <a href="/alquiler/aumento-de-alquiler">calcular el ajuste del contrato</a> o <a href="/trabajo/sueldo-vs-inflacion">comparar tu sueldo con la inflación</a>.</p>
+    </details>
+  </div>
+  <div class="panel" data-clarity-mask="true">
+    <div class="fields" hidden>
+      {['Mes anterior', 'Mes nuevo'].map((month, i) => (
+        <fieldset>
+          <legend>{month}</legend>
+          {['Ingreso en mano', 'Alquiler y expensas'].map((label, j) => (
+            <label>{label}<input type="text" inputmode="numeric" autocomplete="off" maxlength="18" value={example[2*i+j].toLocaleString('es-AR')} /></label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <noscript>En el ejemplo, el ingreso pasa de $1.200.000 a $1.300.000 y la vivienda de $420.000 a $550.000.</noscript>
+    <div role="status" aria-atomic="true">
+      <p class="summary">Te quedan {pesos(-result.change)} menos</p>
+      <p class="balances">Antes te quedaban {pesos(result.before)} y ahora te quedan {pesos(result.after)}.</p>
+      <p class="target">Para conservar el saldo anterior necesitás cobrar {pesos(result.breakEven)} en mano.</p>
+    </div>
+    <button type="button" hidden>Restaurar ejemplo</button>
+  </div>
+</section>
+<script>
+  import { compareRent, parsePesos } from '../lib/rent-comparison';
+  const root = document.getElementById('sueldo-y-alquiler')!;
+  const fields = root.querySelector<HTMLElement>('.fields')!;
+  const inputs = Array.from(fields.querySelectorAll('input'));
+  const reset = root.querySelector('button')!;
+  const pesos = (n: number) => '$' + Math.abs(n).toLocaleString('es-AR');
+  const balance = (n: number) => n < 0 ? 'faltan ' + pesos(n) : 'quedan ' + pesos(n);
+  function update() {
+    const values = inputs.map(el => parsePesos(el.value));
+    const data = compareRent(values);
+    inputs.forEach((el, i) => el.setAttribute('aria-invalid', String(!Number.isFinite(values[i]) || values[i] > 999_999_999_999)));
+    const message = root.querySelector('.summary')!;
+    const balances = root.querySelector('.balances')!;
+    const target = root.querySelector('.target')!;
+    if (!data) {
+      message.textContent = 'Completá los cuatro importes en pesos enteros, de 0 a 999.999.999.999.';
+      balances.textContent = target.textContent = '';
+      return;
+    }
+    const { before, after, change, breakEven } = data;
+    message.textContent = change === 0 ? 'El saldo es el mismo' :
+      'El saldo ' + (change > 0 ? 'sube ' : 'baja ') + pesos(change);
+    balances.textContent = 'Mes anterior, ' + balance(before) + '. Mes nuevo, ' + balance(after) + '.';
+    target.textContent = before < 0 ? 'Para cubrir la vivienda este mes necesitás ' + pesos(values[3]) + ' en mano.' :
+      'Para conservar el saldo anterior necesitás cobrar ' + pesos(breakEven) + ' en mano.';
+  }
+  fields.addEventListener('input', update);
+  for (const input of inputs) input.addEventListener('blur', () => {
+    const n = parsePesos(input.value);
+    if (Number.isSafeInteger(n) && n <= 999_999_999_999) input.value = n.toLocaleString('es-AR');
+  });
+  reset.addEventListener('click', () => {
+    for (const input of inputs) input.value = input.defaultValue;
+    update();
+  });
+  reset.hidden = fields.hidden = false;
+  update();
+</script>
+<style>
+  section { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:clamp(24px,5vw,76px); padding:clamp(22px,4vw,58px); border-radius:24px; background:#edf4ff; color:#174b7a; }
+  .intro span { font-size:12px; font-weight:800; letter-spacing:.1em; }
+  h2 { margin:12px 0 20px; font-size:clamp(30px,3.4vw,46px); line-height:1.07; letter-spacing:-.04em; }
+  p { color:#384f69; line-height:1.55; margin:8px 0; }
+  summary, button, a { font-weight:700; color:#174b7a; cursor:pointer; }
+  summary { padding:13px 0; }
+  .panel { min-width:0; background:white; padding:clamp(16px,2vw,28px); border-radius:16px; box-shadow:0 6px 22px #174b7a0d; }
+  .fields:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  fieldset { min-width:0; margin:0; padding:0; border:none; }
+  legend { padding:0; font-weight:800; }
+  label { display:block; font-size:13px; font-weight:600; margin-top:12px; color:#384f69; }
+  input { display:block; width:100%; min-width:0; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #9fb6cf; color:#12395d; background:white; font:inherit; font-size:16px; box-sizing:border-box; }
+  input:focus-visible { outline:3px solid #3775d5; outline-offset:2px; }
+  input[aria-invalid=true] { border-color:#ad3e28; }
+  [role=status] { margin-top:20px; border-top:1px solid #d5e1ed; padding-top:8px; font-size:14px; }
+  .summary { color:#174b7a; font-weight:800; font-size:clamp(20px,2vw,27px); line-height:1.2; overflow-wrap:anywhere; }
+  button { background:none; border:none; font:inherit; font-size:14px; text-decoration:underline; padding:10px 0; }
+  @media(max-width:860px){ section{grid-template-columns:1fr;} }
+  @media(max-width:520px){section{padding:18px 12px;} .intro{padding-inline:6px;} .fields:not([hidden]){gap:10px;} label{min-width:0;font-size:12px;display:grid;grid-template-rows:2.9em auto;} input{padding:9px 5px;} legend{font-size:14px;} }
+</style>

@@ -55,6 +55,11 @@ def generate(dry_run=False):
         sys.exit(1)
 
     serie = [x for x in serie if x.get('valor') is not None]
+    if len(serie) < 12:
+        raise ValueError('Se necesitan doce meses de IPC para la variación interanual.')
+    months = [int(x['fecha'][:4])*12 + int(x['fecha'][5:7]) for x in serie[-12:]]
+    if any(new != old + 1 for old, new in zip(months, months[1:])):
+        raise ValueError('La serie de IPC tiene meses faltantes o duplicados.')
     target = serie[-1]
     fecha = target['fecha']                 # 'YYYY-MM-DD'
     year, month = int(fecha[:4]), int(fecha[5:7])
@@ -89,37 +94,34 @@ def generate(dry_run=False):
     today = datetime.now()
     slug = f'inflacion-{mes_nombre}-{year}-cuanto-perdiste'
 
-    content = f'''<p>El INDEC publicó el IPC de <strong>{mes_nombre} {year}</strong>: la inflación del mes fue del <strong>{ipc_mes}%</strong>. En lo que va del año acumula <strong>{ytd}%</strong> y en los últimos 12 meses, <strong>{last12}%</strong>. Traducido a tu bolsillo: <strong>$100.000</strong> que guardaste en pesos hace un año hoy tienen el poder de compra de apenas <strong>${poder_s}</strong> — perdiste cerca de <strong>${perdida_s}</strong> de valor real solo por la inflación. Visto al revés: lo que hace un año comprabas con $100.000, hoy te cuesta <strong>${cuesta_s}</strong>.</p>
+    prev = serie[-2]
+    prev_name = MESES[int(prev['fecha'][5:7]) - 1]
+    prev_rate = round(prev['valor'], 1)
+    delta = round(ipc_mes - prev_rate, 1)
+    direction = 'subió' if delta > 0 else 'bajó' if delta < 0 else 'se mantuvo'
+    prev_cost = 200000 * (1 + prev_rate / 100)
+    total_cost = prev_cost * (1 + ipc_mes / 100)
+    six = accumulate([x['valor'] for x in serie[-6:]])
+    content = f'''<p>El INDEC publicó el IPC de <strong>{mes_nombre} {year}</strong>: la inflación del mes fue del <strong>{ipc_mes}%</strong>. Al encadenar las variaciones mensuales redondeadas, en lo que va del año acumula aproximadamente <strong>{ytd}%</strong> y en los últimos 12 meses, <strong>{last12}%</strong>. Traducido a tu bolsillo: <strong>$100.000</strong> que guardaste en pesos hace un año hoy tienen el poder de compra de apenas <strong>${poder_s}</strong> — perdiste cerca de <strong>${perdida_s}</strong> de valor real solo por la inflación. Visto al revés: lo que hace un año comprabas con $100.000, hoy te cuesta <strong>${cuesta_s}</strong>.</p>
 
 <h2 id="dato">Inflación de {mes_nombre} {year}: el dato</h2>
 <p>IPC mensual de los últimos 6 meses según INDEC:</p>
 {tabla}
-<p>Para ver cuánto perdió tu dinero en un período exacto, usá la <a href="/calculadora-inflacion-acumulada-periodo">calculadora de inflación acumulada</a>: ponés el monto y las fechas, y te dice el poder de compra real.</p>
-
-<h2 id="que-significa">¿Qué significa para tus ahorros?</h2>
-<p>La regla es simple: si tu plata rinde <em>menos</em> que la inflación, perdés poder de compra aunque el número nominal suba. Con una inflación mensual del {ipc_mes}%, cualquier instrumento en pesos tiene que superar ese piso solo para empatar.</p>
-<ul>
-<li><strong>Plazo fijo</strong>: compará la TNA mensual equivalente contra el {ipc_mes}% del mes. Si la tasa mensual es menor, perdés en términos reales. Simulalo en la <a href="/calculadora-plazo-fijo">calculadora de plazo fijo</a>.</li>
-<li><strong>Sueldo</strong>: si tu aumento del mes fue menor al {ipc_mes}%, en la práctica cobrás menos. Mirá cuánto te queda en mano con la <a href="/sueldo-en-mano-argentina">calculadora de sueldo</a>.</li>
-<li><strong>Dólar y cobertura</strong>: muchos comparan la inflación contra la suba del dólar para decidir dónde refugiarse. Mirá la <a href="/calculadora-dolar-blue-vs-oficial-brecha">brecha del dólar</a> actualizada.</li>
-</ul>
-
-<h2 id="como-cubrirte">Cómo cubrirte de la inflación</h2>
-<ol>
-<li><strong>No dejar pesos quietos</strong> en caja de ahorro a tasa 0: es donde la inflación pega más fuerte.</li>
-<li><strong>Fondo de emergencia</strong> en FCI money market o plazo fijo corto, para no perder liquidez pero al menos devengar tasa.</li>
-<li><strong>Mediano/largo plazo</strong>: cobertura en dólar MEP (legal vía cuenta comitente), CEDEARs u ONs en USD para diversificar.</li>
-<li><strong>Medí el rendimiento REAL</strong>, no el nominal: usá la <a href="/calculadora-retorno-real-inversion-descontando-inflacion">calculadora de rendimiento real</a> que descuenta inflación.</li>
-</ol>
-<p>No es consejo financiero: es síntesis de datos públicos del INDEC. Para decisiones importantes, consultá con un contador o asesor matriculado.</p>
+<p>Los seis cambios de la tabla acumulan cerca del {six}%. Para reproducir la cuenta, multiplicá un factor por mes. Cada factor equivale a uno más la tasa mensual dividida por cien. La serie oficial sin redondear puede dar una diferencia de décimas.</p>
+<h2 id="que-significa">Qué cambió desde {prev_name}</h2>
+<p>La tasa mensual {direction}. En {prev_name} se registró {prev_rate}% y en {mes_nombre}, {ipc_mes}%. La diferencia entre las tasas fue de {abs(delta)} puntos porcentuales en valor absoluto. Para ver el efecto en pesos hay que considerar que la segunda tasa se aplica sobre el precio actualizado del primer mes.</p>
+<p>Si una lista de compras costaba $200.000 antes de empezar {prev_name}, al cierre de ese mes habría costado ${ars(round(prev_cost))} siguiendo el índice general. Al cierre de {mes_nombre} llegaría a ${ars(round(total_cost))}. La variación en pesos del segundo mes sería de ${ars(round(total_cost - prev_cost))}. Es una simulación con cantidades fijas. Tu gasto también depende de qué productos elegiste y en qué proporción.</p>
+<h2 id="como-cubrirte">Cómo comparar tu ingreso con esta serie</h2>
+<p>Tomá dos recibos con períodos equivalentes y separá los ingresos extraordinarios. Dividí el ingreso final por el inicial y después por el factor de inflación del mismo intervalo. Al restar uno y multiplicar por cien obtenés la diferencia porcentual de poder de compra. Podés <a href="/trabajo/sueldo-vs-inflacion">comparar tus recibos</a> o <a href="/calculadora-actualizacion-inflacion-ipc">actualizar un monto por fechas</a>.</p>
+<p>La serie corresponde al <a href="https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31">IPC del INDEC</a> y se obtiene de <a href="https://api.argentinadatos.com/v1/finanzas/indices/inflacion">ArgentinaDatos</a>.</p>
 '''
 
     post = {
         'slug': slug,
-        'title': f'Inflación de {mes_nombre} {year}: {ipc_mes}% — cuánto perdiste y cómo cubrirte | Hacé Cuentas',
+        'title': f'Inflación de {mes_nombre} de {year} y poder de compra',
         'ogTitle': f'Inflación de {mes_nombre} {year}: cuánto perdió tu plata',
         'description': (f'La inflación de {mes_nombre} {year} fue {ipc_mes}% (INDEC). Acumulada del año {ytd}%, '
-                        f'12 meses {last12}%. Cuánto perdió tu poder de compra y cómo cubrirte en pesos.'),
+                        f'12 meses {last12}%. Comparación en pesos con {prev_name}.'),
         'seoKeywords': [
             f'inflacion {mes_nombre} {year}',
             f'inflacion argentina {year}',
@@ -143,19 +145,19 @@ def generate(dry_run=False):
         ],
         'faq': [
             {'q': f'¿Cuál fue la inflación de {mes_nombre} {year}?',
-             'a': f'Según el INDEC, el IPC de {mes_nombre} {year} fue del {ipc_mes}%. En lo que va del año acumula {ytd}% y en los últimos 12 meses, {last12}%.'},
+             'a': f'Según el INDEC, el IPC de {mes_nombre} {year} fue del {ipc_mes}%. Al encadenar las variaciones mensuales redondeadas, en lo que va del año acumula aproximadamente {ytd}% y en los últimos 12 meses, {last12}%.'},
             {'q': '¿Cuánto perdió mi plata por la inflación?',
              'a': f'Con la inflación interanual del {last12}%, $100.000 de hace un año equivalen hoy a unos ${poder_s} de poder de compra: perdiste cerca de ${perdida_s} de valor real. Para tu monto exacto, usá la calculadora de inflación acumulada.'},
             {'q': '¿Cómo se calcula la inflación acumulada?',
              'a': 'No se suman los porcentajes: se multiplican los factores. Cada mes multiplica (1 + IPC/100); el acumulado es el producto menos 1. Por eso varios meses al 2-3% terminan dando un acumulado mayor a la suma simple.'},
             {'q': '¿El plazo fijo le gana a la inflación?',
              'a': f'Depende del mes. Hay que comparar la TNA mensual equivalente contra el IPC del mes ({ipc_mes}% en {mes_nombre}). Si la tasa mensual es menor, el plazo fijo pierde en términos reales aunque el saldo nominal crezca.'},
-            {'q': '¿Qué conviene hacer con los pesos para no perder?',
-             'a': 'No dejarlos quietos a tasa 0. Liquidez en FCI money market o plazo fijo corto; mediano/largo plazo con cobertura en dólar MEP, CEDEARs u ONs en USD. Siempre medir el rendimiento real (neto de inflación), no el nominal.'},
+            {'q': '¿El IPC mide mi gasto personal?',
+             'a': 'El IPC representa una canasta promedio. Tu gasto también cambia con las cantidades, las marcas y las promociones que elegís.'},
             {'q': '¿De dónde sale este dato?',
              'a': 'Del IPC oficial del INDEC, vía argentinadatos.com. La fecha de publicación arriba indica cuándo se actualizó esta nota.'},
             {'q': '¿Cada cuánto se actualiza esta nota?',
-             'a': 'Se regenera cada mes cuando el INDEC publica el IPC del mes anterior (mediados de mes), con el dato más reciente.'},
+             'a': 'Cada edición conserva el dato del mes indicado. Para los períodos siguientes se publica una edición separada.'},
         ],
     }
 

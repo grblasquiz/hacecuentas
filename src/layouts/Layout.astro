@@ -5,7 +5,7 @@ import ProfileStore from '../components/ProfileStore.astro';
 import HubInterlinking from '../components/HubInterlinking.astro';
 import SeoUsefulResources from '../components/SeoUsefulResources.astro';
 import HubCountryVariants from '../components/HubCountryVariants.astro';
-import { isAdsenseApprovedPath, isAdsenseExcludedPath } from '../lib/adsense';
+import { ADSENSE_SERVING_ENABLED, isAdsenseApprovedPath, isAdsenseExcludedPath } from '../lib/adsense';
 import { HC_ALLOWED_PARAMS } from '../lib/analytics';
 import HubCalculationTracking from '../components/HubCalculationTracking.astro';
 import HubEngagementTools from '../components/HubEngagementTools.astro';
@@ -802,9 +802,11 @@ const globalSchema = {
          siguen entrando por calculator_used en GA4 e importación a Google Ads. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-789KMTKWX2"></script>
 
-    <!-- AdSense: código oficial en el head global para verificación y anuncios automáticos. -->
+    <!-- La propiedad se acredita con la meta y ads.txt, sin iniciar solicitudes de anuncios. -->
     <meta name="google-adsense-account" content="ca-pub-6276944768601561" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6276944768601561" crossorigin="anonymous"></script>
+    {ADSENSE_SERVING_ENABLED && !effectiveNoAds && (
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6276944768601561" crossorigin="anonymous"></script>
+    )}
 
     <!-- Microsoft Clarity (signal positiva para Bing/Copilot rankings) -->
     <!-- Se activa solo si está seteada la env var PUBLIC_MS_CLARITY_ID en build. -->

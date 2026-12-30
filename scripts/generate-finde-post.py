@@ -10,7 +10,7 @@ enlazada — acá van reglas de oro establecidas, cero invención de cifras prec
 
 Anti-thin-content (dominio joven en sandbox + campaña anti scaled-content):
   - Como MUCHO 1 post por semana ISO (skip-if-exists por semana).
-  - Rota entre 6 temas GENUINAMENTE distintos y oportunos (no el mismo template).
+  - Rota entre 5 temas estacionales y evita publicar una segunda URL de una guía fija.
   - No colisiona con finde-largo-* (±4 días) ni con el Mundial (11-jun/19-jul,
     que ya tiene su propio generador generate-mundial-weekend-post.py).
 
@@ -301,57 +301,9 @@ TEMAS = [
 <p>Tenés estas conversiones y las demás cuentas de finde en la {_hub_link()}.</p>'''
     },
 
-    # 6) MASCOTA ────────────────────────────────────────────────────────────────
-    {
-        'key': 'mascota',
-        'meses': [],  # todo el año
-        'emoji': '🐶',
-        'category': 'mascotas',
-        'title_tpl': 'El finde con tu mascota: comida, paseos y peso ideal según la raza',
-        'og_tpl': 'El finde con tu perro: comida, paseos y peso ideal sin adivinar',
-        'desc': ('El finde tenés tiempo para tu mascota: cuántos gramos de comida por día, su peso ideal según '
-                 'la raza, su edad en años humanos y cuántos paseos necesita. Reglas claras + las calculadoras.'),
-        'keywords': ['cuanta comida darle a mi perro', 'peso ideal perro por raza',
-                     'edad de mi perro en años humanos', 'cuantos paseos necesita mi perro',
-                     'cuidados perro fin de semana'],
-        'reading': 4,
-        'related': [
-            'calculadora-comida-diaria-raza-perro',
-            'calculadora-peso-ideal-perro-raza',
-            'calculadora-edad-perro-anos-humanos',
-            'calculadora-paseos-diarios-perro-raza',
-        ],
-        'content': f'''<p>El finde es cuando de verdad tenés tiempo para tu perro: sacarlo a caminar bien, revisar si está en su peso y, si querés, ordenar de una vez cuánto debería comer. Son cuatro cuentas simples que muchos hacen "a ojo" toda la vida. Acá van las reglas, y el número exacto para tu raza lo dan las calculadoras.</p>
+    # La guía de mascotas se mantiene en su URL original. No generar
+    # recomendaciones de alimentación por raza sin revisión veterinaria.
 
-<h2 id="comida">Cuánta comida por día</h2>
-<p>La cantidad de alimento balanceado depende del <strong>peso, la edad y el nivel de actividad</strong> — no de cuánto te pide con cara de hambre. Como orientación muy general, un perro adulto come en torno al <strong>2-3% de su peso corporal en balanceado seco</strong> por día, pero la cifra real varía mucho según la marca y las calorías del alimento. Sacala bien con la <a href="/calculadora-comida-diaria-raza-perro">calculadora de comida diaria por raza</a> y respetá lo que dice la bolsa.</p>
-
-<h2 id="peso">¿Está en su peso ideal?</h2>
-<p>El sobrepeso es el problema de salud más común y más silencioso en perros. La prueba casera: tenés que <strong>poder palpar las costillas sin apretar</strong> y verle "cintura" desde arriba. Para el rango de peso ideal según su raza, usá la <a href="/calculadora-peso-ideal-perro-raza">calculadora de peso ideal por raza</a> y ajustá la comida si está fuera de rango.</p>
-
-<h2 id="paseos">Cuántos paseos necesita</h2>
-<p>La regla cambia muchísimo entre un bulldog y un border collie. Orientación general:</p>
-<table>
-<thead><tr><th>Tipo de perro</th><th>Ejercicio diario aprox.</th></tr></thead>
-<tbody>
-<tr><td>Razas tranquilas / braquicéfalas</td><td>30-45 min</td></tr>
-<tr><td>Tamaño medio activo</td><td>1 - 1,5 h</td></tr>
-<tr><td>Razas de trabajo / alta energía</td><td>2 h o más</td></tr>
-</tbody>
-</table>
-<p>El detalle para tu raza lo da la <a href="/calculadora-paseos-diarios-perro-raza">calculadora de paseos diarios por raza</a>. El finde es ideal para sumar el paseo largo que durante la semana no sale.</p>
-
-<h2 id="edad">Su edad en años humanos</h2>
-<p>El viejo mito de "1 año perro = 7 humanos" es falso: los primeros dos años envejecen mucho más rápido y después depende del tamaño (los grandes envejecen antes). Calculá la edad real de tu perro con la <a href="/calculadora-edad-perro-anos-humanos">calculadora de edad en años humanos</a> — sirve para saber cuándo pasa a "senior" y ajustar comida y controles.</p>
-
-<h2 id="finde">Aprovechá el finde para los controles</h2>
-<ul>
-<li>Pesalo en casa (subite a la balanza con y sin él) y anotá el dato.</li>
-<li>Revisá almohadillas y uñas después del paseo largo.</li>
-<li>Si está pasado de peso, bajá un 10% la ración y sumá caminata, no ayuno.</li>
-</ul>
-<p>Tenés estas calculadoras de mascotas (y las de cocina, viajes y fitness) en la {_hub_link()}.</p>'''
-    },
 ]
 
 
@@ -439,22 +391,7 @@ FAQS = {
         {'q': '¿Por qué no hay que abrir el horno al principio?',
          'a': 'Los primeros 20 minutos el batido está levando: abrir la puerta baja la temperatura de golpe y se desinfla. Esperá a que esté firme antes de espiar.'},
     ],
-    'mascota': [
-        {'q': '¿Cuánta comida le doy a mi perro por día?',
-         'a': 'Depende del peso, la edad y la actividad, no de cuánto pida. Como orientación general ronda el 2-3% del peso corporal en balanceado seco, pero varía según las calorías del alimento. La calculadora de comida diaria por raza te da la cifra precisa.'},
-        {'q': '¿Cómo sé si mi perro está en su peso ideal?',
-         'a': 'Prueba casera: tenés que poder palparle las costillas sin apretar y verle cintura desde arriba. Para el rango exacto según su raza usá la calculadora de peso ideal por raza.'},
-        {'q': '¿Cuántos paseos necesita mi perro?',
-         'a': 'Cambia mucho por raza: 30-45 min para razas tranquilas, 1-1,5 h para tamaño medio activo, 2 h o más para razas de trabajo. La calculadora de paseos diarios por raza te da el detalle.'},
-        {'q': '¿Cuántos años humanos tiene mi perro?',
-         'a': 'El "1 año = 7 humanos" es un mito: los primeros dos años envejecen más rápido y después depende del tamaño. La calculadora de edad en años humanos te da la cifra real según raza y tamaño.'},
-        {'q': '¿Cómo peso a mi perro en casa?',
-         'a': 'Subite a la balanza con él en brazos, anotá el peso, pesate solo y restá. Para perros grandes, la balanza de la veterinaria es más precisa, pero el método casero sirve para seguir la tendencia.'},
-        {'q': '¿Qué hago si mi perro está pasado de peso?',
-         'a': 'Bajá la ración un 10% y sumá caminata; nunca ayuno. Recalculá la comida con la calculadora por raza y controlá el peso cada un par de semanas para ver si baja gradual.'},
-        {'q': '¿Cuándo mi perro pasa a ser "senior"?',
-         'a': 'Depende del tamaño: los perros grandes entran a la etapa senior antes (≈7 años) que los chicos (≈10-11). Calculá su edad humana para saber cuándo ajustar comida y controles veterinarios.'},
-    ],
+
 }
 
 
@@ -540,6 +477,12 @@ def generate():
     mes_nombre = MESES[today.month - 1]
     slug = f'finde-{tema["key"]}-{today.day}-{mes_nombre}-{today.year}'
 
+    # Estos temas son guías evergreen con un texto fijo. Otra fecha en la
+    # URL no es una nueva edición. Conservar su primera URL publicada.
+    existing = sorted(BLOG.glob(f'finde-{tema["key"]}-*.json'))
+    if any(item.stem != slug for item in existing):
+        print(f'• guía ya publicada para {tema["key"]}: {existing[0].name}')
+        return
     out = BLOG / f'{slug}.json'
     if out.exists() and not force:
         print(f'• ya existe (skip): {out}')
