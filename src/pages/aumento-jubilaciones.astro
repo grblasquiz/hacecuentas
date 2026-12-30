@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ActionCard from '../components/ui/ActionCard.astro';
 import inflacion from '../data/live/inflacion.json';
-import { ANSES_VIGENTE as anses } from '../lib/data/anses-vigente';
+import { ANSES_VIGENTE as ansesVigente } from '../lib/data/anses-vigente';
 
 const siteUrl = 'https://hacecuentas.com';
 const URL_PAGE = `${siteUrl}/aumento-jubilaciones`;
@@ -40,10 +40,28 @@ const ymLabelCap = (ym: Ym) => ymLabel(ym).charAt(0).toUpperCase() + ymLabel(ym)
 const hoyAR = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }));
 const mesActual: Ym = { y: hoyAR.getFullYear(), m0: hoyAR.getMonth() };
 
-// Aumento del mes M = IPC(M-2). null si INDEC todavía no publicó ese IPC.
-const aumentoDe = (ym: Ym): number | null => ymKey(ym) === anses.mes
-  ? anses.movilidadPct
-  : serieIpc.get(ymKey(ymShift(ym, -2))) ?? null;
+// Resoluciones oficiales mensuales tienen prioridad sobre el IPC redondeado de la serie.
+// Conservar diciembre al publicar la vista previa de enero y durante el cambio de mes.
+type DatosPrevisionales = Pick<typeof ansesVigente, 'mes' | 'periodo' | 'haberMinimo' | 'haberMaximo' | 'puam' | 'movilidadPct' | 'bonoMaximo' | 'fuente' | 'fuenteUrl' | 'bonoFuenteUrl' | 'lastReviewed'>;
+const oficiales = new Map<string, DatosPrevisionales>([
+  [ansesVigente.mes, ansesVigente],
+  ['2026-12', {
+    mes: '2026-12', periodo: 'diciembre 2026', haberMinimo: 453796.70, haberMaximo: 3053622.04,
+    puam: 363037.36, movilidadPct: 2.17, bonoMaximo: 70000,
+    fuente: 'Resolución ANSES 327/2026', fuenteUrl: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351086/20261201',
+    bonoFuenteUrl: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/351018/20261130', lastReviewed: '2026-12-03',
+  }],
+  ['2027-01', {
+    mes: '2027-01', periodo: 'enero 2027', haberMinimo: 460694.41, haberMaximo: 3100037.10,
+    puam: 368555.53, movilidadPct: 1.52, bonoMaximo: 70000,
+    fuente: 'Resolución ANSES 347/2026', fuenteUrl: 'https://nuevaweb.boletinoficial.gob.ar/detalleAviso/primera/352500/20261230',
+    bonoFuenteUrl: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/352241/20261223', lastReviewed: '2026-12-30',
+  }],
+]);
+const mesActualKey = ymKey(mesActual);
+const anses = [...oficiales.values()].filter(d => d.mes <= mesActualKey).sort((a,b) => b.mes.localeCompare(a.mes))[0] ?? ansesVigente;
+const aumentoDe = (ym: Ym): number | null => oficiales.get(ymKey(ym))?.movilidadPct
+  ?? serieIpc.get(ymKey(ymShift(ym, -2))) ?? null;
 
 // Mes mostrado: el corriente; si el cron quedó rezagado, retrocedemos hasta encontrar dato real.
 let mesMostrado: Ym = mesActual;
@@ -58,6 +76,7 @@ const ipcBaseMes = ymShift(mesMostrado, -2); // el mes de IPC que define el aume
 // Próximo mes: SOLO si el IPC que lo define ya está publicado (dato real).
 const mesProximo = ymShift(mesMostrado, 1);
 const aumentoProximo = aumentoDe(mesProximo);
+const datosProximo = oficiales.get(ymKey(mesProximo));
 
 // Próxima publicación de INDEC: el mes siguiente al último de la serie,
 // que sale a mediados del mes subsiguiente y define el aumento de +2.
@@ -77,7 +96,8 @@ const historial = Array.from({ length: 6 }, (_, i) => ymShift(mesMostrado, -(5 -
 // Los haberes y el bono se publican por mes, no se reconstruyen con IPC redondeado.
 const haberesMesActual = anses.mes === ymKey(mesActual);
 const bonoConfirmado = haberesMesActual && anses.bonoMaximo > 0 && !!anses.bonoFuenteUrl;
-const bonoTotal = Math.round((anses.haberMinimo + anses.bonoMaximo) * 100) / 100;
+const totalConBono = (datos: DatosPrevisionales) => Math.round((datos.haberMinimo + datos.bonoMaximo) * 100) / 100;
+const bonoTotal = totalConBono(anses);
 const calendarioDiciembre = {
   mes: '2026-12',
   url: 'https://www.argentina.gob.ar/sites/default/files/infoleg/res349-12-420270.pdf',
@@ -87,14 +107,17 @@ const calendarioDiciembre = {
 };
 const calendarioActual = ymKey(mesActual) === calendarioDiciembre.mes;
 const resumenCalendario = 'En diciembre de 2026, las PNC del anexo tienen inicio del 9 al 11, el primer intervalo SIPA del 9 al 16 y el intervalo superior del 17 al 23, según la terminación del DNI. El calendario SIPA incluye la segunda cuota del aguinaldo. Consultá en mi ANSES cuál es tu fecha.';
+const textoBonoEnero = (datos: DatosPrevisionales) => `En ${datos.periodo}, el Decreto 1524/2026 establece un bono extraordinario de hasta ${fmtAr(datos.bonoMaximo)} para titulares elegibles. Si la suma de sus prestaciones elegibles vigentes no supera la mínima, corresponde el bono completo; si la supera, sólo la diferencia necesaria para alcanzar ${fmtAr(totalConBono(datos))}, y desde ese tope no corresponde bono. Los copartícipes de una misma pensión se consideran un solo titular. Una jubilación mínima con bono completo suma ${fmtAr(totalConBono(datos))} antes de descuentos del haber. El bono no integra el haber ni el aguinaldo.`;
 const textoBono = bonoConfirmado
-  ? `Para ${anses.periodo}, el bono extraordinario es de hasta ${fmtAr(anses.bonoMaximo)} para quienes reúnen los requisitos. Una jubilación mínima con bono completo suma ${fmtAr(bonoTotal)} antes de aguinaldo y descuentos. El bono es separado del haber y no integra el aguinaldo.`
+  ? anses.mes === '2027-01' ? textoBonoEnero(anses) : `Para ${anses.periodo}, el bono extraordinario es de hasta ${fmtAr(anses.bonoMaximo)} para quienes reúnen los requisitos. Una jubilación mínima con bono completo suma ${fmtAr(bonoTotal)} antes de aguinaldo y descuentos. El bono es separado del haber y no integra el aguinaldo.`
   : 'El bono no forma parte de la movilidad ni del aguinaldo. Verificá si se publicó un decreto para el mes corriente: el importe del mes anterior no se traslada automáticamente.';
+
+const textoHaberesProximos = datosProximo ? `Los valores oficiales de ${datosProximo.periodo} son: haber mínimo bruto ${fmtAr(datosProximo.haberMinimo)}, máximo ${fmtAr(datosProximo.haberMaximo)} y PUAM ${fmtAr(datosProximo.puam)}, según ${datosProximo.fuente}.` : '';
 
 const faqItems = [
   {
     q: '¿Cuánto aumentan las jubilaciones este mes?',
-    a: `El aumento de ${ymLabel(mesMostrado)} es del ${fmtPct(aumentoMes)}, igual a la inflación (IPC) de ${ymLabel(ipcBaseMes)} publicada por INDEC. Desde el DNU 274/2024 la movilidad es mensual y automática: cada mes los haberes suben según el IPC de dos meses atrás.`
+    a: `El aumento de ${ymLabel(mesMostrado)} es del ${fmtPct(aumentoMes)}, según la movilidad basada en el IPC de ${ymLabel(ipcBaseMes)}. Desde el DNU 274/2024 la movilidad es mensual y automática: cada mes los haberes suben según el IPC de dos meses atrás.`
   },
   {
     q: '¿Cómo se calcula el aumento de las jubilaciones en Argentina?',
@@ -102,7 +125,7 @@ const faqItems = [
   },
   {
     q: '¿Cuándo se anuncia el próximo aumento?',
-    a: `El próximo dato que falta es el IPC de ${ymLabel(proximoIpcMes)}, que INDEC publica a mediados de ${ymLabel(proximoIpcPublicacion)}. Ese número define automáticamente el aumento de ${ymLabel(aumentoQueDefine)}. No hay anuncio discrecional: la fórmula es automática, sólo falta conocer el dato de inflación.`
+    a: datosProximo ? `El aumento de ${datosProximo.periodo} ya está confirmado: ${fmtPct(datosProximo.movilidadPct)}, según ${datosProximo.fuente}. ${textoHaberesProximos} ${datosProximo.mes === '2027-01' ? textoBonoEnero(datosProximo) : ''}`.trim() : `El próximo dato que falta es el IPC de ${ymLabel(proximoIpcMes)}, que INDEC publica a mediados de ${ymLabel(proximoIpcPublicacion)}. Ese número define automáticamente el aumento de ${ymLabel(aumentoQueDefine)}. No hay anuncio discrecional: la fórmula es automática, sólo falta conocer el dato de inflación.`
   },
   {
     q: '¿Cuál es el haber mínimo jubilatorio hoy?',
@@ -146,7 +169,7 @@ const schema = {
       isPartOf: { '@id': `${siteUrl}/#website` },
       inLanguage: 'es-AR',
       datePublished: '2026-04-16',
-      dateModified: (inflacion as any)._meta?.fetchedAt?.slice(0, 10) ?? '2026-07-11',
+      dateModified: [anses.lastReviewed, datosProximo?.lastReviewed, (inflacion as any)._meta?.fetchedAt?.slice(0, 10) ?? '2026-07-11'].filter(Boolean).sort().at(-1),
     },
     {
       '@type': 'BreadcrumbList',
@@ -187,7 +210,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
       <h1>Aumento de jubilaciones: cuánto suben los haberes este mes</h1>
       <p class="lead">
         Las jubilaciones y pensiones se actualizan <strong>todos los meses</strong> por la inflación de dos meses atrás (movilidad por IPC, DNU 274/2024).
-        En <strong>{ymLabel(mesMostrado)}</strong> el aumento es del <strong>{fmtPct(aumentoMes)}</strong>, el IPC de {ymLabel(ipcBaseMes)} publicado por INDEC.
+        En <strong>{ymLabel(mesMostrado)}</strong> el aumento es del <strong>{fmtPct(aumentoMes)}</strong>, correspondiente a la movilidad basada en el IPC de {ymLabel(ipcBaseMes)}.
         Esta página se actualiza sola con cada dato nuevo de inflación.
       </p>
       <div class="hero-meta">
@@ -202,7 +225,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
         <div class="highlight-main">
           <div class="highlight-label">Aumento de {ymLabel(mesMostrado)}</div>
           <div class="highlight-value">{fmtPct(aumentoMes)}</div>
-          <div class="highlight-sub">= IPC de {ymLabel(ipcBaseMes)} (movilidad mensual, DNU 274/2024)</div>
+          <div class="highlight-sub">Según IPC de {ymLabel(ipcBaseMes)} (movilidad mensual, DNU 274/2024)</div>
         </div>
         <div class="highlight-side">
           <div class="highlight-item">
@@ -212,6 +235,10 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
           <div class="highlight-item">
             <span class="hl-label">Haber máximo · {anses.periodo}</span>
             <span class="hl-value">{fmtAr(anses.haberMaximo)}</span>
+          </div>
+          <div class="highlight-item">
+            <span class="hl-label">PUAM · {anses.periodo}</span>
+            <span class="hl-value">{fmtAr(anses.puam)}</span>
           </div>
           {bonoConfirmado && <div class="highlight-item">
             <span class="hl-label">Mínima con bono completo · {anses.periodo}</span>
@@ -266,8 +293,9 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
       {aumentoProximo !== null ? (
         <div class="next-box confirmed">
           <p>
-            <strong>El aumento de {ymLabel(mesProximo)} ya está definido: {fmtPct(aumentoProximo)}</strong> — es el IPC de {ymLabel(ymShift(mesProximo, -2))} que INDEC ya publicó. Se aplica automáticamente en los haberes de {ymLabel(mesProximo)}.
+            <strong>El aumento de {ymLabel(mesProximo)} ya está definido: {fmtPct(aumentoProximo)}</strong> — {datosProximo ? <>según <a href={datosProximo.fuenteUrl}>{datosProximo.fuente}</a>, por la variación de IPC de {ymLabel(ymShift(mesProximo, -2))}.</> : <>según el IPC de {ymLabel(ymShift(mesProximo, -2))} publicado por INDEC.</>} Se aplica en los haberes de {ymLabel(mesProximo)}.
           </p>
+          {datosProximo && <p>{textoHaberesProximos} {datosProximo.mes === '2027-01' && <>{textoBonoEnero(datosProximo)} <a href={datosProximo.bonoFuenteUrl}>Decreto del bono</a>.</>}</p>}
         </div>
       ) : (
         <div class="next-box">
@@ -291,7 +319,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
       <div class="formula-note">
         <p><strong>Aumento del mes M = inflación (IPC) del mes M − 2</strong></p>
         <p>
-          Ejemplo: el aumento de {ymLabel(mesMostrado)} ({fmtPct(aumentoMes)}) replica el IPC de {ymLabel(ipcBaseMes)}.
+          Ejemplo: el aumento de {ymLabel(mesMostrado)} ({fmtPct(aumentoMes)}) se determina a partir del IPC de {ymLabel(ipcBaseMes)}.
           El rezago existe porque INDEC publica el IPC a mediados del mes siguiente y ANSES necesita el dato para liquidar.
         </p>
       </div>
@@ -324,7 +352,7 @@ const description = `Las jubilaciones aumentan ${fmtPct(aumentoMes)} en ${ymLabe
         </table>
       </div>
       <p class="table-note">
-        Fuente: serie de IPC mensual de INDEC. La inflación acumulada de los últimos 12 meses es del {inflacion.acumulado_12m_pct?.toLocaleString('es-AR')}%.
+        Fuente: resoluciones oficiales ANSES cuando están disponibles; en los restantes meses, serie de IPC mensual de INDEC. La inflación acumulada de los últimos 12 meses es del {inflacion.acumulado_12m_pct?.toLocaleString('es-AR')}%.
       </p>
     </section>
 
