@@ -540,6 +540,6 @@ export const hub: HubData = {
     '/calculadora-carbon-asado-kg',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2026-12-21',
   audience: 'AR',
 };
