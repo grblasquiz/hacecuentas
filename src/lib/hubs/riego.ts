@@ -39,7 +39,7 @@ export const hub: HubData = {
           'Ajuste por etapa de desarrollo, estación y clima',
         ],
         warn: [
-          'El número es un punto de partida: la tierra manda. Regá cuando los primeros 2 o 3 cm estén secos al tacto',
+          'El número es un punto de partida: comprobá la humedad a la profundidad de las raíces y considerá la especie, el drenaje y la lluvia',
           'El exceso de agua mata más plantas que la falta: pudre las raíces y no da aviso hasta que es tarde',
         ],
         plazo: 'regá temprano a la mañana: al mediodía se evapora buena parte antes de llegar a la raíz.',
@@ -72,7 +72,7 @@ export const hub: HubData = {
         ],
         warn: [
           'El suelo arcilloso no absorbe rápido: si ves charcos, dividí el ciclo en dos con media hora de pausa',
-          'Una semana lluviosa reemplaza uno o dos ciclos: los programadores sin sensor de lluvia riegan igual',
+          'La lluvia puede cubrir parte o toda la necesidad de riego; comprobá cuánto infiltró y la humedad del suelo antes de activar el programador',
         ],
         plazo: 'revisá la programación en cada cambio de estación, no una vez al año.',
       },
@@ -182,7 +182,7 @@ export const hub: HubData = {
     },
   ],
   fineprint:
-    'Estimación de cantidades y consumo. La tierra manda: regá cuando los primeros centímetros del sustrato estén secos, no por reloj.',
+    'Estimación orientativa de cantidades y consumo, no una programación automática. Considerá la humedad en la zona de las raíces y la lluvia efectiva antes de regar.',
 
   chart: {
     type: 'scale',
@@ -204,7 +204,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cada cuánto hay que regar?',
-      a: 'La frecuencia depende del suelo, no del calendario. En suelo arenoso, riegos más seguidos y más cortos, porque el agua drena rápido. En arcilloso, más espaciados y con ciclos partidos, porque absorbe despacio y se encharca. La prueba práctica: meté el dedo 3 cm en la tierra; si sale seco, regá.',
+      a: 'La frecuencia depende de la especie, la profundidad de sus raíces, el suelo, el clima y la lluvia efectiva. Un suelo arenoso suele requerir aplicaciones más frecuentes; en arcilloso conviene evitar encharcamientos y dividir el ciclo si hay escurrimiento. No alcanza con revisar los primeros centímetros: verificá la humedad a la profundidad de las raíces.',
     },
     {
       q: '¿Cuántos minutos hay que dejar el riego por goteo?',
@@ -220,7 +220,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuánta agua consume un césped por metro cuadrado?',
-      a: 'Alrededor de 5 litros por metro cuadrado por día en pleno verano. Un jardín de 100 m² de césped se lleva unos 500 litros diarios, es decir 15 m³ al mes. Un cantero mixto consume cerca de 4 L/m² y uno de especies xerófilas, apenas 1,5.',
+      a: 'Depende del tipo de césped, el clima, el sol, el suelo y la lluvia efectiva. Un milímetro de agua equivale a 1 litro por m²: si a 100 m² todavía les faltan 6 mm, el aporte neto es 600 litros. No es una dosis universal. Medí la lluvia, la humedad de las raíces y cuánto entregan los aspersores antes de definir el riego.',
     },
     {
       q: '¿Cuánto se ahorra regando por goteo en vez de por aspersión?',

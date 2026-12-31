@@ -40,12 +40,12 @@ export const hub: HubData = {
         hint: 'Rubro por rubro',
         answer: 'El presupuesto se arma sumando alojamiento, comida, transporte, actividades y extras fijos.',
         yes: [
-          'Alojamiento por noche multiplicado por las noches, que son los días menos uno',
+          'Alojamiento por noche multiplicado por las noches efectivas de hotel y, si corresponde, por las habitaciones',
           'Comida, transporte y actividades por día y por persona',
           'Extras fijos: pasajes, seguro de viaje y traslados al aeropuerto',
         ],
         warn: [
-          'Un viaje de 7 días tiene 6 noches de hotel: contar 7 es el error más común y sobrestima el alojamiento',
+          'El caso de lunes a domingo son 6 noches. Si el paquete indica 7 noches, usá 7; si incluye hotel, no vuelvas a sumar ese costo',
           'El presupuesto es una suma de tus supuestos: si los precios de partida están viejos, el total también',
         ],
         plazo: 'revisá el presupuesto cuando cierres los pasajes: es el rubro que más se mueve.',
@@ -257,7 +257,7 @@ export const hub: HubData = {
   faq: [
     {
       q: '¿Cuántas noches de hotel tiene un viaje de 7 días?',
-      a: 'Seis. Las noches son los días menos uno, porque el último día se hace el check-out sin dormir esa noche. Contar siete noches para siete días infla el rubro más caro del presupuesto.',
+      a: 'Si ingresás al hotel el lunes y salís el domingo, son 6 noches. Usá las fechas reales de check-in y check-out o las noches que indica el paquete: un paquete de 7 noches requiere presupuestar 7, no 6. Si el alojamiento ya está incluido en el paquete, no lo sumes otra vez.',
     },
     {
       q: '¿Qué rubros tengo que incluir en el presupuesto de un viaje?',
