@@ -7,7 +7,7 @@ export const hub: HubData = {
  silo: 'Alquiler', siloHref: '/alquiler', eyebrow: 'Antes de reservar',
  h1: '¿Cuánta plata necesito para entrar a un alquiler?',
  lede: 'Calculá los importes pactados y cotizados. Separá dinero inmovilizado de gastos definitivos y compará dos propiedades con el mismo presupuesto.',
- stamps: ['Revisado 30-09-2026', 'Depósito: art. 1196 vigente', 'Ejemplos editables'],
+ stamps: ['Información revisada 01-01-2027', 'Depósito: art. 1196 vigente', 'Ejemplos editables'],
  resultLabel: 'Plata de entrada estimada',
  cases: {title:'¿Cuál es tu situación?',intro:'Los importes son editables; cada modo responde una decisión diferente.',items:[
   {id:'deposito',label:'Entrada con depósito',hint:'Importes pactados',answer:'Entrada = primer mes + expensas + depósito + comisión cotizada + otros.',yes:['Sumá los gastos iniciales reales','Separá el depósito inmovilizado del gasto definitivo'],warn:[LEGAL],plazo:'Confirmá condiciones antes de reservar.'},
@@ -39,13 +39,14 @@ export const hub: HubData = {
   {q:'¿Las expensas se estiman por metro cuadrado?',a:'No. Cargá la liquidación o una estimación propia identificada como tal. Edificio, servicios, superficie y fecha cambian el costo; un precio fijo por metro cuadrado sin una fuente vigente puede desorientarte.'},
   {q:'¿El 30% del ingreso es un requisito legal?',a:'No: es un criterio de presupuesto editable. La cuenta divide el costo mensual por el porcentaje que elegís. No determina si una inmobiliaria aceptará tus ingresos, ni garantiza que te alcance: considerá otras deudas, gastos y futuros ajustes.'},
   {q:'¿Cómo comparo dos propiedades?',a:'A toma los datos del formulario principal; B permite cargar sus propios alquiler, expensas, depósito, comisión, caución, otros costos y servicios. Mirá la diferencia inicial y mensual por separado. Una propiedad puede exigir menos para entrar y costar más cada mes.'},
-  {q:'¿Quién paga impuestos y expensas?',a:'El art. 1209 distingue gastos habituales vinculados a servicios del inmueble de cargas que gravan la cosa y expensas extraordinarias. La etiqueta ordinaria o extraordinaria no basta: pedí la liquidación detallada y revisá contrato, régimen y normativa aplicable. La herramienta sólo suma los gastos que cargás.'},
+  {q:'¿Quién paga impuestos y expensas?',a:'El art. 1209 distingue gastos habituales vinculados a servicios del inmueble de cargas que gravan la cosa y expensas extraordinarias. La etiqueta ordinaria o extraordinaria no basta: pedí la liquidación detallada y revisá contrato, régimen y normativa aplicable. En CABA, la boleta Inmobiliario/ABL reúne dos conceptos distintos: el Impuesto Inmobiliario y la tasa de servicios ABL. Si te corresponde esta última, cargá solo su importe en Servicios mensuales estimados; no sumes todo el tributo ni vuelvas a incluirlo si ya está computado. En una boleta no vencida figura en Composición de la Cuota; el propietario también puede gestionar el desdoblamiento ante AGIP. No extrapoles ese reparto a otros municipios o provincias. La herramienta sólo suma los gastos que cargás.'},
   {q:'¿Puedo negociar las condiciones de entrada?',a:'Pedí por escrito los importes, cobertura de garantías y condiciones de devolución antes de reservar. Las condiciones negociables dependen de las partes y de las normas aplicables; esta estimación no valida cláusulas ni resuelve controversias.'},
  ],
  sources: [
   {name:'Código Civil y Comercial actualizado — arts. 1196 y 1209',url:'https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion',publisher:'Argentina.gob.ar',date:'Consultado 2026-09-30'},
   {name:'Ley 5.859 CABA — comisión en locaciones de vivienda',url:'https://boletinoficial.buenosaires.gob.ar/normativaba/norma/398889',publisher:'Boletín Oficial CABA'},
   {name:'Ley 27.551 — texto del régimen anterior',url:'https://www.boletinoficial.gob.ar/detalleAviso/primera/231663/20200630',publisher:'Boletín Oficial',date:'2020-06-30'},
+  {name:'AGIP — Inmobiliario/ABL: componentes y boleta desdoblada',url:'https://imagenes.agip.gob.ar/impuestos/inmobiliario-abl',publisher:'AGIP (CABA)',date:'Consultado 2027-01-01'},
   {name:'SSN — aseguradoras autorizadas y normativa',url:'https://www.argentina.gob.ar/ssn',publisher:'Superintendencia de Seguros de la Nación'},
  ],
   replaces: [
@@ -60,5 +61,5 @@ export const hub: HubData = {
     // Absorbidas en el cierre del catálogo (27-07-2026): ya no existen como calc suelta.
     '/calculadora-poliza-juridica-arrendamiento-mexico',
   ],
- lastReviewed:'2026-09-30', audience:'AR',
+ lastReviewed:'2027-01-01', audience:'AR',
 };
