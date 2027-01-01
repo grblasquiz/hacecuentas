@@ -4133,7 +4133,7 @@ export const PRUNING_REDIRECTS: Record<string, string> = {
   '/decidir/puedo-hacer-esta-compra': '/matematica/area-y-perimetro',
   '/decidir/puedo-mantener-este-auto': '/auto/nafta-y-peajes',
   '/decidir/puedo-pagar-este-prestamo': '/finanzas-personales/prestamo',
-  '/decidir/que-categoria-de-monotributo-me-corresponde': '/impuestos/ganancias-cuarta-categoria',
+  '/decidir/que-categoria-de-monotributo-me-corresponde': '/impuestos/recategorizacion-monotributo',
   '/decidir/que-decision-mejora-mas-mis-finanzas': '/finanzas-personales/prestamo',
   '/decidir/que-hago-con-mis-ahorros': '/matematica/regla-de-tres',
   '/decidir/que-pasa-si-pierdo-mi-ingreso': '/trabajo/indemnizacion-por-despido',
