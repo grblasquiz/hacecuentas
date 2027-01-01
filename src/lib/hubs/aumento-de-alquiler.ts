@@ -206,15 +206,15 @@ export const hub: HubData = {
     },
     {
       q: '¿Dónde consigo el valor del ICL del día?',
-      a: 'En la web oficial del BCRA, en "Principales variables": buscá "Índice para Contratos de Locación (ICL-2020=1)". Se publica todos los días hábiles y tiene serie completa desde el 01/07/2020. Este hub ya trae la serie oficial cargada, así que sólo ponés las dos fechas.',
+      a: 'Consultá la serie oficial del ICL del BCRA (en Fuentes oficiales). El Banco Central publica mensualmente los valores diarios del día 17 de un mes al 16 del siguiente: incluyen sábados, domingos y feriados. Usá las dos fechas calendario exactas. La calculadora muestra hasta qué fecha tiene datos cargados; si falta alguna fecha, no reemplaza el índice por el de un día cercano.',
     },
     {
       q: '¿Cada cuánto se actualiza un contrato por ICL?',
-      a: 'Depende de la ley aplicable. Ley 27.551 (jul 2020 a oct 2023): ajuste anual, en el aniversario. Ley 27.737 (oct a dic 2023): semestral por índice Casa Propia, no por ICL. Post DNU 70/2023: se pacta libremente, y lo más habitual pasó a ser IPC trimestral.',
+      a: 'Depende de la fecha de firma y de la normativa aplicable a la locación habitacional. Bajo la Ley 27.551 original, el ajuste era anual por ICL. La Ley 27.737 estableció ajustes con intervalos de al menos seis meses, por el coeficiente Casa Propia. Para los contratos alcanzados por el DNU 70/2023, verificá el índice y la frecuencia pactados.',
     },
     {
       q: '¿La Ley de Alquileres sigue vigente?',
-      a: 'No: el DNU 70/2023 la derogó en diciembre de 2023. Hoy rige libertad contractual: plazo, moneda, índice y frecuencia se pactan entre las partes. Los contratos firmados antes siguen con la ley de su momento hasta vencer — el último contrato Ley 27.551 vence en octubre de 2026.',
+      a: 'El DNU 70/2023 derogó la Ley 27.551 en diciembre de 2023. Para nuevas locaciones, plazo, moneda, índice y frecuencia pueden pactarse conforme al régimen vigente. Los contratos anteriores se rigen, en general, por su régimen y condiciones originales. Los tres años eran un plazo mínimo legal sujeto a excepciones, no un plazo máximo; no existe una fecha universal de vencimiento de esos contratos. Consultá las cláusulas y la normativa de tu caso.',
     },
     {
       q: '¿Conviene el ajuste trimestral o el semestral?',
@@ -253,7 +253,7 @@ export const hub: HubData = {
   sources: [
     {
       name: 'Índice para Contratos de Locación (ICL-2020=1) — serie diaria',
-      url: 'https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables_datos.asp',
+      url: 'https://www.bcra.gob.ar/principales-variables-datos/?serie=7988',
       publisher: 'Banco Central de la República Argentina',
       date: 'serie desde 01/07/2020',
     },
@@ -267,6 +267,11 @@ export const hub: HubData = {
       name: 'Ley 27.551 de Alquileres (texto original)',
       url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/231407',
       publisher: 'Boletín Oficial de la República Argentina',
+    },
+    {
+      name: 'Ley 27.737 (texto original) · plazo y ajuste de locaciones',
+      url: 'https://www.argentina.gob.ar/normativa/nacional/ley-27737-2023-391456/texto',
+      publisher: 'Argentina.gob.ar',
     },
     {
       name: 'DNU 70/2023 — deroga la Ley de Alquileres y libera plazo e índice',
