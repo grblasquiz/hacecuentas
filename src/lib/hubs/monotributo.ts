@@ -90,8 +90,8 @@ export const hub: HubData = {
         ],
         warn: [
           'Si no recategorizás, ARCA puede recategorizarte de oficio y aplicar una multa del 50% del impuesto integrado',
-          'La recategorización del segundo semestre 2026 cierra el 5 de agosto y el primer pago con valores nuevos es el 20 de agosto',
-          'Si estás en la misma categoría que ya tenías, igual conviene confirmarla en el portal',
+          'La ventana de agosto de 2026 ya cerró. Para febrero de 2027 el plazo general es el 5/2, sujeto a cambios oficiales; verificá la escala que publique ARCA para esa revisión',
+          'Si mantenés tu categoría o tenés menos de seis meses de actividad, ARCA indica que no corresponde realizar el trámite',
           'Superar el tope de la categoría K te excluye del régimen: pasás a responsable inscripto',
         ],
         plazo: 'la recategorización semestral vence el 5 de febrero y el 5 de agosto de cada año.',
@@ -239,7 +239,7 @@ export const hub: HubData = {
     },
     {
       q: '¿Cuándo hay que recategorizarse?',
-      a: 'Dos veces al año: hasta el 5 de febrero y hasta el 5 de agosto, mirando los 12 meses anteriores. El segundo período 2026 cierra el 5 de agosto y el primer pago con la escala nueva es el 20 de agosto. Si tus parámetros bajaron también puede corresponder una categoría inferior.',
+      a: 'Dos veces al año: hasta el 5 de febrero y hasta el 5 de agosto, mirando los 12 meses anteriores. La ventana de agosto de 2026 ya cerró. Para la revisión de febrero de 2027, el plazo general es el 5 de febrero, salvo modificación oficial. Si tu actividad abarcó todo el año 2026, revisá enero a diciembre de 2026 y los demás parámetros aplicables. Los valores de esta calculadora están fechados: antes de confirmar, consultá la escala que publique ARCA para esa revisión. No corresponde realizar el trámite si mantenés la categoría o llevás menos de seis meses de actividad. Si tus parámetros bajaron, también puede corresponder una categoría inferior.',
     },
     {
       q: '¿Qué pasa si no me recategorizo a tiempo?',
@@ -293,7 +293,7 @@ export const hub: HubData = {
     },
     {
       name: 'Recategorización semestral — cómo y cuándo se hace',
-      url: 'https://www.afip.gob.ar/monotributo/categorias.asp',
+      url: 'https://www.arca.gob.ar/monotributo/ayuda/recategorizacion.asp',
       publisher: 'ARCA',
     },
     {
@@ -316,8 +316,8 @@ export const hub: HubData = {
   relatedPosts: [
     {
       href: '/recategorizacion-monotributo-julio-2026',
-      title: 'Recategorización 2026: vence el 5 de agosto',
-      note: 'Nueva escala de ARCA, calculadora y trámite paso a paso.',
+      title: 'Archivo: recategorización de agosto 2026',
+      note: 'Consulta histórica del período de agosto 2026 y enlace a la calculadora vigente.',
     },
     {
       href: '/blog/guia-completa-monotributo-2026',
@@ -345,6 +345,6 @@ export const hub: HubData = {
     '/calculadora-cuanto-tengo-que-facturar-para-ganar-x-neto',
   ],
 
-  lastReviewed: '2026-11-18',
+  lastReviewed: '2027-01-02',
   audience: 'AR',
 };

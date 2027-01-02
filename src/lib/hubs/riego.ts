@@ -211,6 +211,10 @@ export const hub: HubData = {
       a: 'Se calcula dividiendo los litros que necesita la planta por el caudal del gotero. Una planta que pide 2 litros por día con un gotero de 2 L/h necesita 60 minutos. Si el gotero es de 4 L/h, 30 minutos. Por eso conviene conocer el caudal real de los goteros y no suponerlo.',
     },
     {
+      q: '¿Cómo mido el caudal equivalente de una zona con varios aspersores?',
+      a: 'Distribuí recipientes iguales de paredes rectas en una sola zona, con separación regular, poco viento y sin lluvia. Regá un tiempo conocido y medí la profundidad en milímetros de cada recipiente. Caudal equivalente aplicado (L/min) = promedio de mm × superficie de esa zona (m²) ÷ minutos medidos. No es el caudal de la bomba ni el agua absorbida por las raíces. Ejemplo: 3 mm en 10 minutos sobre 100 m² equivalen a 30 L/min. Si algunos recipientes reciben mucho menos, revisá boquillas, presión y cobertura antes de aumentar los minutos de toda la zona. Si la media es cero, no se puede estimar una duración: revisá el sistema.',
+    },
+    {
       q: '¿Cuál es el mejor horario para regar?',
       a: 'Temprano a la mañana, entre las 6 y las 9. La evaporación es mínima, la planta arranca el día hidratada y las hojas se secan antes de la noche, lo que reduce el riesgo de hongos. Regar al mediodía desperdicia agua por evaporación y regar de noche deja el follaje húmedo muchas horas.',
     },
@@ -246,6 +250,11 @@ export const hub: HubData = {
 
   sources: [
     {
+      name: 'Landscape Irrigation: System Evaluation and Management — Shaw y Pittenger, prueba de recipientes',
+      url: 'https://ucanr.edu/sites/default/files/2013-02/160836.pdf#page=8',
+      publisher: 'University of California Cooperative Extension',
+    },
+    {
       name: 'Crop evapotranspiration — guidelines for computing crop water requirements (FAO 56)',
       url: 'https://www.fao.org/4/x0490e/x0490e00.htm',
       publisher: 'FAO',
@@ -271,7 +280,7 @@ export const hub: HubData = {
     '/calculadora-captacion-agua-lluvia-m2-techo-litros',
   ],
 
-  lastReviewed: '2026-07-27',
+  lastReviewed: '2027-01-02',
   audience: 'AR',
 };
 
